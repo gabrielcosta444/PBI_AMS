@@ -51,6 +51,32 @@ table DimTorreTecnica
 			                    CONTAINSSTRING(CaminhoArea, "\gasnpsi\")
 			                        || CONTAINSSTRING(CaminhoArea, "projects mes")
 			                        || CONTAINSSTRING(CaminhoArea, "torre psi metals"), "MES/PSI",
+			                    CONTAINSSTRING(CaminhoArea, "\gapin\")
+			                        || CONTAINSSTRING(CaminhoArea, "\gapin - projetos de infraestrutura\")
+			                        || CONTAINSSTRING(CaminhoArea, "\projetos de infraestrutura\"), "Infraestrutura",
+			                    CONTAINSSTRING(CaminhoArea, "\ux team\")
+			                        || CONTAINSSTRING(CaminhoArea, "\ux\")
+			                        || CONTAINSSTRING(CaminhoArea, "\torre ux\"), "UX",
+			                    CONTAINSSTRING(CaminhoArea, "\gaspn\")
+			                        || CONTAINSSTRING(CaminhoArea, "\gaspn - sustentacao plataforma nao sap\")
+			                        || CONTAINSSTRING(CaminhoArea, "\gaspn - sustentação plataforma não sap\"), "Sustentação não SAP",
+			                    CONTAINSSTRING(CaminhoArea, "\sta\")
+			                        || CONTAINSSTRING(CaminhoArea, "\sta (serviço de transformação ágil)\")
+			                        || CONTAINSSTRING(CaminhoArea, "\sta (servico de transformacao agil)\")
+			                        || CONTAINSSTRING(CaminhoArea, "\sta - vendas\"), "Agilidade / STA",
+			                    CONTAINSSTRING(CaminhoArea, "\experiência do usuário e qualidade\")
+			                        || CONTAINSSTRING(CaminhoArea, "\experiencia do usuario e qualidade\"), "Experiência do Usuário e Qualidade",
+			                    CONTAINSSTRING(CaminhoArea, "\gseg\")
+			                        || CONTAINSSTRING(CaminhoArea, "\gseg - seguranca da informacao\")
+			                        || CONTAINSSTRING(CaminhoArea, "\gseg - segurança da informação\"), "Segurança da Informação",
+			                    CONTAINSSTRING(CaminhoArea, "\gsau\")
+			                        || CONTAINSSTRING(CaminhoArea, "\gsau - suporte ao usuario\")
+			                        || CONTAINSSTRING(CaminhoArea, "\gsau - suporte ao usuário\"), "Suporte ao Usuário",
+			                    CONTAINSSTRING(CaminhoArea, "\portfólio de projetos\")
+			                        || CONTAINSSTRING(CaminhoArea, "\portfolio de projetos\"), "Portfólio de Projetos",
+			                    CONTAINSSTRING(CaminhoArea, "\administrativo gpti\")
+			                        || CONTAINSSTRING(CaminhoArea, "\gpti administrativo\")
+			                        || CONTAINSSTRING(CaminhoArea, "\gpti - administrativo\"), "Administrativo GPTI",
 			                    "Outras áreas (revisar)"
 			                )
 			    )
