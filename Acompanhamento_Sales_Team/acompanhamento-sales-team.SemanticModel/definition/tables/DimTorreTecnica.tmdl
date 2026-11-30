@@ -1,0 +1,68 @@
+/// Agrupamento gerencial provisório de áreas técnicas; preservar AreaPath para auditoria.
+table DimTorreTecnica
+	lineageTag: e7e16e53-d238-5141-98cf-a1b37ec316da
+
+	column AreaPath
+		dataType: string
+		lineageTag: f8072ff1-f5ee-56e5-bdbc-afd971a14157
+		summarizeBy: none
+		sourceColumn: [AreaPath]
+
+	column 'Torre técnica'
+		dataType: string
+		lineageTag: f2476085-ecf7-5544-8786-f2553854fc37
+		summarizeBy: none
+		sourceColumn: [Torre técnica]
+
+	column 'Status mapeamento'
+		dataType: string
+		lineageTag: 4ad2b84a-88fd-5001-8d79-d01996f78a3c
+		summarizeBy: none
+		sourceColumn: [Status mapeamento]
+
+	partition DimTorreTecnica = calculated
+		mode: import
+		source =
+			VAR Caminhos = DISTINCT('TechnicalWorkItems'[AreaPath])
+			VAR Classificacao =
+			    SELECTCOLUMNS(
+			        Caminhos,
+			        "AreaPath", 'TechnicalWorkItems'[AreaPath],
+			        "Torre técnica",
+			            VAR CaminhoOriginal = TRIM(COALESCE('TechnicalWorkItems'[AreaPath], ""))
+			            VAR CaminhoArea = "\" & LOWER(CaminhoOriginal) & "\"
+			            RETURN
+			                SWITCH(
+			                    TRUE(),
+			                    LEN(CaminhoOriginal) = 0, "Não identificado",
+			                    CONTAINSSTRING(CaminhoArea, "\sales team\"), "Sales Team (não técnica)",
+			                    CONTAINSSTRING(CaminhoArea, "\gasap\")
+			                        || CONTAINSSTRING(CaminhoArea, "delivery funcional sap")
+			                        || CONTAINSSTRING(CaminhoArea, "gsoi - operacoes integradas sap"), "SAP",
+			                    CONTAINSSTRING(CaminhoArea, "\full stack team\")
+			                        || CONTAINSSTRING(CaminhoArea, "\rpa team\")
+			                        || CONTAINSSTRING(CaminhoArea, "torre rpa and fullstack"), "Full-Stack e RPA",
+			                    CONTAINSSTRING(CaminhoArea, "\power platform team\")
+			                        || CONTAINSSTRING(CaminhoArea, "torre power platform"), "Power Platform",
+			                    CONTAINSSTRING(CaminhoArea, "\ai team\")
+			                        || CONTAINSSTRING(CaminhoArea, "\torre ai\")
+			                        || CONTAINSSTRING(CaminhoArea, "torre ai - vendas"), "AI",
+			                    CONTAINSSTRING(CaminhoArea, "analytics team"), "Analytics",
+			                    CONTAINSSTRING(CaminhoArea, "\gasnpsi\")
+			                        || CONTAINSSTRING(CaminhoArea, "projects mes")
+			                        || CONTAINSSTRING(CaminhoArea, "torre psi metals"), "MES/PSI",
+			                    "Outras áreas (revisar)"
+			                )
+			    )
+			RETURN
+			    ADDCOLUMNS(
+			        Classificacao,
+			        "Status mapeamento",
+			            SWITCH(
+			                [Torre técnica],
+			                "Não identificado", "Sem AreaPath",
+			                "Outras áreas (revisar)", "Revisar",
+			                "Sales Team (não técnica)", "Não técnica",
+			                "Identificado"
+			            )
+			    )

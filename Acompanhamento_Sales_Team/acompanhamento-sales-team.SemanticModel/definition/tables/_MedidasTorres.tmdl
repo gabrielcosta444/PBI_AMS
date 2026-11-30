@@ -1,0 +1,282 @@
+table _MedidasTorres
+	lineageTag: 20557d86-95d8-58f9-bff3-3f5c738686c1
+
+	/// Cards distintos vinculados a propostas válidas, em qualquer State.
+	measure 'TT Cards vinculados' =
+			COALESCE(
+			    CALCULATE(
+			        DISTINCTCOUNT('ProposalTechnicalLinks'[TechnicalWorkItemId]),
+			        REMOVEFILTERS('Calendario'),
+			        KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
+			        KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
+			        KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"}),
+			        KEEPFILTERS(NOT ISBLANK('ProposalTechnicalLinks'[TechnicalWorkItemId])),
+			        KEEPFILTERS(NOT ISBLANK('ProposalTechnicalLinks'[ProposalId]))
+			    ),
+			    0
+			)
+		formatString: #,0
+		displayFolder: 'Apoio'
+		lineageTag: 3520896d-395b-5336-985d-67d520e30db1
+
+	/// Propostas distintas relacionadas aos cards do contexto, qualquer State técnico.
+	measure 'TT Propostas vinculadas' =
+			COALESCE(
+			    CALCULATE(
+			        DISTINCTCOUNT('ProposalTechnicalLinks'[ProposalId]),
+			        REMOVEFILTERS('Calendario'),
+			        KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
+			        KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
+			        KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"}),
+			        KEEPFILTERS(NOT ISBLANK('ProposalTechnicalLinks'[TechnicalWorkItemId])),
+			        KEEPFILTERS(NOT ISBLANK('ProposalTechnicalLinks'[ProposalId]))
+			    ),
+			    0
+			)
+		formatString: #,0
+		displayFolder: 'Apoio'
+		lineageTag: f6ae72f1-8c07-52d7-b801-bb2879ad0edc
+
+	/// Enabler/Demanda/Demand vinculados; State preenchido e diferente de Closed.
+	measure 'TT Cards técnicos ativos' =
+			CALCULATE(
+			    [TT Cards vinculados],
+			    KEEPFILTERS(NOT ISBLANK('TechnicalWorkItems'[State])),
+			    KEEPFILTERS('TechnicalWorkItems'[State] <> "Closed")
+			)
+		formatString: #,0
+		displayFolder: 'Indicadores'
+		lineageTag: 253988d5-6427-5b79-a376-5c96c740f508
+
+	/// Cards técnicos ativos com Blocked estritamente TRUE.
+	measure 'TT Cards bloqueados' =
+			CALCULATE(
+			    [TT Cards técnicos ativos],
+			    KEEPFILTERS('TechnicalWorkItems'[Blocked] == TRUE())
+			)
+		formatString: #,0
+		displayFolder: 'Indicadores'
+		lineageTag: a6bb9b2d-a769-5e38-8b70-6c21f0437aae
+
+	/// Cards técnicos ativos com Blocked estritamente FALSE; não inclui vazios.
+	measure 'TT Cards não bloqueados' =
+			CALCULATE(
+			    [TT Cards técnicos ativos],
+			    KEEPFILTERS('TechnicalWorkItems'[Blocked] == FALSE())
+			)
+		formatString: #,0
+		displayFolder: 'Gráficos'
+		lineageTag: 1a202f6e-497b-5634-9007-883d3ae28d5d
+
+	/// Cards ativos com Blocked em branco; não presumir FALSE.
+	measure 'TT Cards sem status de bloqueio' =
+			CALCULATE(
+			    [TT Cards técnicos ativos],
+			    KEEPFILTERS(ISBLANK('TechnicalWorkItems'[Blocked]))
+			)
+		formatString: #,0
+		displayFolder: 'Validação'
+		lineageTag: 165e7f55-3922-5d0a-83f5-ffc8a88129db
+
+	/// Percentual de cards ativos com bloqueio confirmado; denominador inclui status desconhecido.
+	measure 'TT Taxa de bloqueio' =
+			DIVIDE([TT Cards bloqueados], [TT Cards técnicos ativos])
+		formatString: 0.0%
+		displayFolder: 'Gráficos'
+		lineageTag: eb6f8481-6926-5a66-8e49-71259ebdbe38
+
+	/// Propostas válidas distintas vinculadas a pelo menos um card técnico ativo; vínculo não comprova impacto causal.
+	measure 'TT Propostas impactadas' =
+			CALCULATE(
+			    [TT Propostas vinculadas],
+			    KEEPFILTERS(NOT ISBLANK('TechnicalWorkItems'[State])),
+			    KEEPFILTERS('TechnicalWorkItems'[State] <> "Closed")
+			)
+		formatString: #,0
+		displayFolder: 'Indicadores'
+		lineageTag: 06343b61-4f03-549d-860f-02779b33d174
+
+	/// Propostas válidas distintas relacionadas a pelo menos um card ativo com bloqueio confirmado.
+	measure 'TT Propostas com cards bloqueados' =
+			CALCULATE(
+			    [TT Propostas impactadas],
+			    KEEPFILTERS('TechnicalWorkItems'[Blocked] == TRUE())
+			)
+		formatString: #,0
+		displayFolder: 'Gráficos'
+		lineageTag: 823f3b74-5f86-5cf8-a9d1-6d8416b8e190
+
+	/// Idade total de um card, desde CreatedDate; não é duração no State.
+	measure 'TT Idade do card (dias)' =
+			VAR DataCriacao = SELECTEDVALUE('TechnicalWorkItems'[CreatedDate])
+			RETURN
+			    IF(
+			        HASONEVALUE('TechnicalWorkItems'[WorkItemId])
+			            && NOT ISBLANK(DataCriacao)
+			            && INT(DataCriacao) <= TODAY(),
+			        DATEDIFF(INT(DataCriacao), TODAY(), DAY),
+			        BLANK()
+			    )
+		formatString: #,0
+		displayFolder: 'Tabela'
+		lineageTag: fc3d7c8e-562f-542a-a605-e77f02203fb5
+
+	/// Média da idade de cards técnicos ativos distintos com data de criação válida.
+	measure 'TT Aging médio (dias)' =
+			CALCULATE(
+			    AVERAGEX(
+			        FILTER(
+			            VALUES('TechnicalWorkItems'[WorkItemId]),
+			            [TT Cards técnicos ativos] > 0
+			        ),
+			        [TT Idade do card (dias)]
+			    ),
+			    REMOVEFILTERS('Calendario')
+			)
+		formatString: 0.0
+		displayFolder: 'Indicadores'
+		lineageTag: 1e57b632-17df-5a52-816d-cac508b21d58
+
+	/// Mediana da idade dos cards ativos com data válida; apoio para diagnóstico.
+	measure 'TT Aging mediano (dias)' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(
+			            VALUES('TechnicalWorkItems'[WorkItemId]),
+			            [TT Cards técnicos ativos] > 0 && NOT ISBLANK([TT Idade do card (dias)])
+			        ),
+			        [TT Idade do card (dias)]
+			    ),
+			    REMOVEFILTERS('Calendario')
+			)
+		formatString: 0.0
+		displayFolder: 'Gráficos'
+		lineageTag: e20206c0-c328-5c2b-a5d3-6478e8003bde
+
+	/// Grupos técnicos identificados com pelo menos um card ativo no contexto.
+	measure 'TT Torres ativas' =
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            CALCULATETABLE(
+			                VALUES('DimTorreTecnica'[Torre técnica]),
+			                KEEPFILTERS('DimTorreTecnica'[Status mapeamento] = "Identificado")
+			            ),
+			            [TT Cards técnicos ativos] > 0
+			        )
+			    ),
+			    0
+			)
+		formatString: #,0
+		displayFolder: 'Indicadores'
+		lineageTag: 49581fc6-0917-594d-b3ee-2165a836f402
+
+	/// Cards ativos que não têm torre mapeada como identificada (inclusive Sales Team).
+	measure 'TT Cards com torre a revisar' =
+			CALCULATE(
+			    [TT Cards técnicos ativos],
+			    KEEPFILTERS('DimTorreTecnica'[Status mapeamento] <> "Identificado")
+			)
+		formatString: #,0
+		displayFolder: 'Validação'
+		lineageTag: 33567646-0cc2-5aee-91c5-feb2f4feee7f
+
+	/// Cards vinculados com State não informado, fora do indicador de ativos.
+	measure 'TT Cards sem State' =
+			CALCULATE(
+			    [TT Cards vinculados],
+			    KEEPFILTERS(ISBLANK('TechnicalWorkItems'[State]))
+			)
+		formatString: #,0
+		displayFolder: 'Validação'
+		lineageTag: 3a49188a-0da4-5af3-b5d9-e0ed403d0b00
+
+	/// Cards ativos com CreatedDate vazia ou futura, fora do aging.
+	measure 'TT Cards sem data válida' =
+			CALCULATE(
+			    [TT Cards técnicos ativos],
+			    KEEPFILTERS(
+			        FILTER(
+			            VALUES('TechnicalWorkItems'[CreatedDate]),
+			            ISBLANK('TechnicalWorkItems'[CreatedDate])
+			                || INT('TechnicalWorkItems'[CreatedDate]) > TODAY()
+			        )
+			    )
+			)
+		formatString: #,0
+		displayFolder: 'Validação'
+		lineageTag: f99b852e-2fcf-544d-bd65-58021b39d3dc
+
+	/// Filtro de visual da tabela operacional: 1 para card único ativo e vinculado no contexto.
+	measure 'TT Exibir card ativo' =
+			IF(
+			    HASONEVALUE('TechnicalWorkItems'[WorkItemId]) && [TT Cards técnicos ativos] > 0,
+			    1,
+			    0
+			)
+		formatString: #,0
+		displayFolder: 'Tabela'
+		lineageTag: c705e6af-e84d-5376-ba5c-091370efc88d
+
+	/// Lista distinta de IDs das propostas válidas ligadas ao card; texto para tabela, não contagem.
+	measure 'TT IDs de propostas relacionadas' =
+			VAR IdsPropostas =
+			    CALCULATETABLE(
+			        FILTER(
+			            VALUES('ProposalTechnicalLinks'[ProposalId]),
+			            NOT ISBLANK('ProposalTechnicalLinks'[ProposalId])
+			        ),
+			        REMOVEFILTERS('Calendario'),
+			        KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
+			        KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
+			        KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"})
+			    )
+			RETURN
+			    IF(
+			        HASONEVALUE('TechnicalWorkItems'[WorkItemId]),
+			        CONCATENATEX(IdsPropostas, 'ProposalTechnicalLinks'[ProposalId], ", ", 'ProposalTechnicalLinks'[ProposalId], ASC),
+			        BLANK()
+			    )
+		formatString: @
+		displayFolder: 'Tabela'
+		lineageTag: f71dbb15-2de9-5cdb-9234-77bd1c95e44c
+
+	/// Clientes distintos das propostas válidas vinculadas ao card; não confundir com AMSClient do card técnico.
+	measure 'TT Clientes das propostas' =
+			VAR IdsPropostas =
+			    CALCULATETABLE(
+			        FILTER(
+			            VALUES('ProposalTechnicalLinks'[ProposalId]),
+			            NOT ISBLANK('ProposalTechnicalLinks'[ProposalId])
+			        ),
+			        REMOVEFILTERS('Calendario'),
+			        KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
+			        KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
+			        KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"})
+			    )
+			VAR ClientesVinculados =
+			    CALCULATETABLE(
+			        FILTER(VALUES('Proposals'[AMSClient]), NOT ISBLANK('Proposals'[AMSClient])),
+			        REMOVEFILTERS('Calendario'),
+			        KEEPFILTERS(TREATAS(IdsPropostas, 'Proposals'[WorkItemId]))
+			    )
+			RETURN
+			    IF(
+			        HASONEVALUE('TechnicalWorkItems'[WorkItemId]),
+			        CONCATENATEX(ClientesVinculados, 'Proposals'[AMSClient], ", ", 'Proposals'[AMSClient], ASC),
+			        BLANK()
+			    )
+		formatString: @
+		displayFolder: 'Tabela'
+		lineageTag: 63fd0b91-0b10-5c82-badc-28ba890a4d04
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 7bd1952d-dc41-5e77-b3f6-ed0805bd6efc
+		summarizeBy: none
+		sourceColumn: [Placeholder]
+
+	partition _MedidasTorres = calculated
+		mode: import
+		source = DATATABLE("Placeholder", STRING, {{""}})

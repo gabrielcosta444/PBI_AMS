@@ -35,3 +35,7 @@ relationship TechnicalWorkItems_ProposalTechnicalLinks
 	fromColumn: ProposalTechnicalLinks.TechnicalWorkItemId
 	toColumn: TechnicalWorkItems.WorkItemId
 
+relationship DimTorreTecnica_TechnicalWorkItems
+	fromColumn: TechnicalWorkItems.AreaPath
+	toColumn: DimTorreTecnica.AreaPath
+
