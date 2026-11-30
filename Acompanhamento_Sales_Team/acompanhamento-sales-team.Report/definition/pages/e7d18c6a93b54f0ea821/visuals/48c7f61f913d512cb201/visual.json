@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "48c7f61f913d512cb201",
   "position": {
-    "x": 1126,
+    "x": 325,
     "y": 304,
-    "z": 201,
-    "width": 750,
+    "z": 200,
+    "width": 749,
     "height": 161,
-    "tabOrder": 201
+    "tabOrder": 200
   },
   "visual": {
     "visualType": "barChart",
@@ -204,12 +204,69 @@
                 "color": {
                   "expr": {
                     "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'InsideCenter'"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
                       "Value": "'#222128'"
                     }
                   }
                 }
               }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'InsideCenter'"
+                }
+              }
             }
+          },
+          "selector": {
+            "metadata": "_MedidasTorres.TT Cards bloqueados"
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#222128'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'InsideCenter'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_MedidasTorres.TT Cards sem status de bloqueio"
           }
         }
       ],

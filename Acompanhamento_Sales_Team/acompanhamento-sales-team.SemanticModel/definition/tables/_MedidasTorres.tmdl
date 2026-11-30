@@ -270,6 +270,52 @@ table _MedidasTorres
 		displayFolder: 'Tabela'
 		lineageTag: 63fd0b91-0b10-5c82-badc-28ba890a4d04
 
+
+	/// Cards ativos vinculados a propostas válidas, com prazo preenchido e anterior a hoje.
+	measure 'TT Cards em atraso' =
+			VAR Hoje = TODAY()
+			RETURN
+			    COALESCE(
+			        CALCULATE(
+			            [TT Cards técnicos ativos],
+			            KEEPFILTERS(
+			                FILTER(
+			                    VALUES('TechnicalWorkItems'[TargetDate]),
+			                    NOT ISBLANK('TechnicalWorkItems'[TargetDate])
+			                        && INT('TechnicalWorkItems'[TargetDate]) < Hoje
+			                )
+			            )
+			        ),
+			        0
+			    )
+		formatString: #,0
+		displayFolder: 'Indicadores'
+		lineageTag: 65aa6065-1580-5723-aa00-d22aca25b145
+
+	/// Média de dias desde a última mudança de State, somente cards ativos e datas válidas.
+	measure 'TT Tempo médio no State atual (dias)' =
+			VAR Hoje = TODAY()
+			RETURN
+			    CALCULATE(
+			        AVERAGEX(
+			            FILTER(
+			                VALUES('TechnicalWorkItems'[WorkItemId]),
+			                [TT Cards técnicos ativos] > 0
+			            ),
+			            VAR DataEntrada = CALCULATE(SELECTEDVALUE('TechnicalWorkItems'[StateChangeDate]))
+			            RETURN
+			                IF(
+			                    NOT ISBLANK(DataEntrada) && INT(DataEntrada) <= Hoje,
+			                    DATEDIFF(INT(DataEntrada), Hoje, DAY),
+			                    BLANK()
+			                )
+			        ),
+			        REMOVEFILTERS('Calendario')
+			    )
+		formatString: 0.0
+		displayFolder: 'Gráficos'
+		lineageTag: 8fa36976-bc79-5ad2-bd89-29fd770fb74a
+
 	column Placeholder
 		dataType: string
 		isHidden

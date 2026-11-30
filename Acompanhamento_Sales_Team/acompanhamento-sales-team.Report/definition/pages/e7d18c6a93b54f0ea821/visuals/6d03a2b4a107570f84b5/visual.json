@@ -3,14 +3,14 @@
   "name": "6d03a2b4a107570f84b5",
   "position": {
     "x": 325,
-    "y": 304,
-    "z": 200,
+    "y": 550,
+    "z": 202,
     "width": 749,
     "height": 161,
-    "tabOrder": 200
+    "tabOrder": 202
   },
   "visual": {
-    "visualType": "barChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimTorreTecnica"
+                      "Entity": "TechnicalWorkItems"
                     }
                   },
-                  "Property": "Torre técnica"
+                  "Property": "State"
                 }
               },
-              "queryRef": "DimTorreTecnica.Torre técnica",
-              "nativeQueryRef": "Torre técnica"
+              "queryRef": "TechnicalWorkItems.State",
+              "nativeQueryRef": "State",
+              "active": true
             }
           ]
         },
@@ -41,12 +42,12 @@
                       "Entity": "_MedidasTorres"
                     }
                   },
-                  "Property": "TT Cards técnicos ativos"
+                  "Property": "TT Tempo médio no State atual (dias)"
                 }
               },
-              "queryRef": "_MedidasTorres.TT Cards técnicos ativos",
-              "nativeQueryRef": "Cards ativos",
-              "displayName": "Cards ativos"
+              "queryRef": "_MedidasTorres.TT Tempo médio no State atual (dias)",
+              "nativeQueryRef": "Média de dias",
+              "displayName": "Média de dias"
             }
           ]
         },
@@ -60,12 +61,11 @@
                       "Entity": "_MedidasTorres"
                     }
                   },
-                  "Property": "TT Cards bloqueados"
+                  "Property": "TT Cards técnicos ativos"
                 }
               },
-              "queryRef": "_MedidasTorres.TT Cards bloqueados",
-              "nativeQueryRef": "Bloqueados",
-              "displayName": "Bloqueados"
+              "queryRef": "_MedidasTorres.TT Cards técnicos ativos",
+              "nativeQueryRef": "TT Cards técnicos ativos"
             },
             {
               "field": {
@@ -75,12 +75,11 @@
                       "Entity": "_MedidasTorres"
                     }
                   },
-                  "Property": "TT Taxa de bloqueio"
+                  "Property": "TT Aging médio (dias)"
                 }
               },
-              "queryRef": "_MedidasTorres.TT Taxa de bloqueio",
-              "nativeQueryRef": "Taxa de bloqueio",
-              "displayName": "Taxa de bloqueio"
+              "queryRef": "_MedidasTorres.TT Aging médio (dias)",
+              "nativeQueryRef": "TT Aging médio (dias)"
             }
           ]
         }
@@ -95,7 +94,7 @@
                     "Entity": "_MedidasTorres"
                   }
                 },
-                "Property": "TT Cards técnicos ativos"
+                "Property": "TT Tempo médio no State atual (dias)"
               }
             },
             "direction": "Descending"
@@ -177,6 +176,13 @@
                       "Value": "'#222128'"
                     }
                   }
+                }
+              }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'OutsideEnd'"
                 }
               }
             }
