@@ -5,8 +5,8 @@
     "x": 323,
     "y": 325,
     "z": 200,
-    "height": 164,
     "width": 741,
+    "height": 164,
     "tabOrder": 200
   },
   "visual": {
@@ -29,80 +29,6 @@
               "queryRef": "Proposals.State",
               "nativeQueryRef": "State",
               "active": true
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Propostas abertas"
-                }
-              },
-              "queryRef": "_Medidas.Propostas abertas",
-              "nativeQueryRef": "Propostas abertas"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Tempo médio no State atual (dias)"
-                }
-              },
-              "queryRef": "_Medidas.Tempo médio no State atual (dias)",
-              "nativeQueryRef": "Tempo médio no State atual (dias)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Mediana dias no State atual"
-                }
-              },
-              "queryRef": "_Medidas.Mediana dias no State atual",
-              "nativeQueryRef": "Mediana dias no State atual"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Maior permanência no State atual (dias)"
-                }
-              },
-              "queryRef": "_Medidas.Maior permanência no State atual (dias)",
-              "nativeQueryRef": "Maior permanência no State atual (dias)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Propostas acima de 60 dias no State atual"
-                }
-              },
-              "queryRef": "_Medidas.Propostas acima de 60 dias no State atual",
-              "nativeQueryRef": "Propostas acima de 60 dias no State atual"
             }
           ]
         },
@@ -179,7 +105,124 @@
               "nativeQueryRef": "State >60 dias"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Propostas abertas"
+                }
+              },
+              "queryRef": "_Medidas.Propostas abertas",
+              "nativeQueryRef": "Propostas abertas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tempo médio no State atual (dias)"
+                }
+              },
+              "queryRef": "_Medidas.Tempo médio no State atual (dias)",
+              "nativeQueryRef": "Tempo médio no State atual (dias)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Mediana dias no State atual"
+                }
+              },
+              "queryRef": "_Medidas.Mediana dias no State atual",
+              "nativeQueryRef": "Mediana dias no State atual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Maior permanência no State atual (dias)"
+                }
+              },
+              "queryRef": "_Medidas.Maior permanência no State atual (dias)",
+              "nativeQueryRef": "Maior permanência no State atual (dias)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Propostas acima de 60 dias no State atual"
+                }
+              },
+              "queryRef": "_Medidas.Propostas acima de 60 dias no State atual",
+              "nativeQueryRef": "Propostas acima de 60 dias no State atual"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Proposals"
+                        }
+                      },
+                      "Property": "OrdemState"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(Proposals.OrdemState)",
+              "nativeQueryRef": "Ordem da etapa",
+              "displayName": "Ordem da etapa"
+            }
+          ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Proposals"
+                      }
+                    },
+                    "Property": "OrdemState"
+                  }
+                },
+                "Function": 3
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
