@@ -10,7 +10,7 @@
     "tabOrder": 201
   },
   "visual": {
-    "visualType": "donutChart",
+    "visualType": "pieChart",
     "query": {
       "queryState": {
         "Category": {
