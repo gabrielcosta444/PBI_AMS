@@ -75,6 +75,26 @@
               },
               "queryRef": "_Medidas.% de bloqueio por State",
               "nativeQueryRef": "% de bloqueio por State"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Proposals"
+                        }
+                      },
+                      "Property": "OrdemState"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(Proposals.OrdemState)",
+              "nativeQueryRef": "Ordem da etapa",
+              "displayName": "Ordem da etapa"
             }
           ]
         },
@@ -102,19 +122,24 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Aggregation": {
                 "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Medidas"
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Proposals"
+                      }
+                    },
+                    "Property": "OrdemState"
                   }
                 },
-                "Property": "Propostas com bloqueio no modo selecionado"
+                "Function": 3
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
-        "isDefaultSort": true
+        "isDefaultSort": false
       }
     },
     "objects": {

@@ -63,6 +63,13 @@ table Calendario
 
 		annotation SummarizationSetBy = User
 
+	/// Data real do primeiro dia do mês, exclusiva do eixo da evolução.
+	column MesInicioEvolucao = DATE(YEAR([Date]), MONTH([Date]), 1)
+		dataType: dateTime
+		formatString: MMM/yy
+		lineageTag: 83397fd8-86ad-4304-8819-5dfb7c7b0440
+		summarizeBy: none
+
 	hierarchy 'Hierarquia de datas'
 		lineageTag: 87ec26de-ece8-4fcb-b853-2a4b1a8e4e8d
 

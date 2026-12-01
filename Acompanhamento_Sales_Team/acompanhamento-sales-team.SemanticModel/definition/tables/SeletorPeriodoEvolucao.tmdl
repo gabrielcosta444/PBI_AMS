@@ -1,0 +1,57 @@
+/// Janela temporal local da evolução mensal. Sem relacionamentos físicos.
+table SeletorPeriodoEvolucao
+	lineageTag: e3b4ef31-3a29-4d14-9843-4e7f1ed5e8af
+
+	measure 'EV Exibir mês' =
+			VAR Meses = SELECTEDVALUE('SeletorPeriodoEvolucao'[Meses], 12)
+			VAR DatasExternas = FILTER(ALLSELECTED('Calendario'), 'Calendario'[Date] <= TODAY())
+			VAR Fim = MAXX(DatasExternas, 'Calendario'[Date])
+			VAR InicioMes = IF(NOT ISBLANK(Fim), IF(Meses = 0, MINX(DatasExternas, 'Calendario'[Date]), EOMONTH(Fim, -Meses) + 1))
+			VAR MesEixo = SELECTEDVALUE('Calendario'[MesInicioEvolucao])
+			RETURN
+			    IF(
+			        NOT ISBLANK(Fim) && NOT ISBLANK(MesEixo)
+			            && MesEixo >= DATE(YEAR(InicioMes), MONTH(InicioMes), 1)
+			            && MesEixo <= DATE(YEAR(Fim), MONTH(Fim), 1),
+			        1,
+			        0
+			    )
+		formatString: 0
+		lineageTag: 4d9d63ab-05a3-434e-8b0b-8a7b562d53e7
+
+	measure 'EV Intervalo exibido' =
+			VAR Meses = SELECTEDVALUE('SeletorPeriodoEvolucao'[Meses], 12)
+			VAR DatasExternas = FILTER(ALLSELECTED('Calendario'), 'Calendario'[Date] <= TODAY())
+			VAR Fim = MAXX(DatasExternas, 'Calendario'[Date])
+			VAR InicioMes = IF(NOT ISBLANK(Fim), IF(Meses = 0, MINX(DatasExternas, 'Calendario'[Date]), EOMONTH(Fim, -Meses) + 1))
+			VAR InicioEfetivo = MINX(FILTER(DatasExternas, 'Calendario'[Date] >= InicioMes), 'Calendario'[Date])
+			RETURN
+			    IF(ISBLANK(Fim), "Sem período disponível", FORMAT(InicioEfetivo, "MMM/yy", "pt-BR") & " – " & FORMAT(Fim, "MMM/yy", "pt-BR"))
+		lineageTag: 21b8a3d2-3415-49ae-a8e8-485232d95368
+
+	column Periodo
+		dataType: string
+		lineageTag: 1e811369-b56c-4bce-ae86-d7435576e2a8
+		summarizeBy: none
+		sourceColumn: [Periodo]
+		sortByColumn: Ordem
+
+	column Meses
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0a141747-9024-4530-9c62-8f601d58e557
+		summarizeBy: none
+		sourceColumn: [Meses]
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 97e3f79b-a05f-4181-8af9-724e45035db2
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+	partition SeletorPeriodoEvolucao = calculated
+		mode: import
+		source = DATATABLE("Periodo", STRING, "Meses", INTEGER, "Ordem", INTEGER, {{"3M", 3, 1}, {"6M", 6, 2}, {"12M", 12, 3}, {"Tudo", 0, 4}})

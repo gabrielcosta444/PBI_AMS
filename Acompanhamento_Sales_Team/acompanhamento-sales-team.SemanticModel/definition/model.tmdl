@@ -25,6 +25,7 @@ ref table ModoBloqueio
 ref table FiltroRapidoCarteira
 ref table DimTorreTecnica
 ref table _MedidasTorres
+ref table SeletorPeriodoEvolucao
 
 ref cultureInfo pt-BR
 
