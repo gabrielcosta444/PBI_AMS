@@ -53,7 +53,10 @@ table DimTorreTecnica
 			                        || CONTAINSSTRING(CaminhoArea, "torre psi metals"), "MES/PSI",
 			                    CONTAINSSTRING(CaminhoArea, "\gapin\")
 			                        || CONTAINSSTRING(CaminhoArea, "\gapin - projetos de infraestrutura\")
-			                        || CONTAINSSTRING(CaminhoArea, "\projetos de infraestrutura\"), "Infraestrutura",
+			                        || CONTAINSSTRING(CaminhoArea, "\projetos de infraestrutura\")
+			                        || CONTAINSSTRING(CaminhoArea, "\ggsup\ggsup - rt infra\")
+			                        || CONTAINSSTRING(CaminhoArea, "\ggsup\grte - redes telecom enduser\grte - enduser\")
+			                        || CONTAINSSTRING(CaminhoArea, "\ggsup\gsci - cloud e infraestrutura\"), "Infraestrutura",
 			                    CONTAINSSTRING(CaminhoArea, "\ux team\")
 			                        || CONTAINSSTRING(CaminhoArea, "\ux\")
 			                        || CONTAINSSTRING(CaminhoArea, "\torre ux\"), "UX",
@@ -76,7 +79,8 @@ table DimTorreTecnica
 			                        || CONTAINSSTRING(CaminhoArea, "\portfolio de projetos\"), "Portfólio de Projetos",
 			                    CONTAINSSTRING(CaminhoArea, "\administrativo gpti\")
 			                        || CONTAINSSTRING(CaminhoArea, "\gpti administrativo\")
-			                        || CONTAINSSTRING(CaminhoArea, "\gpti - administrativo\"), "Administrativo GPTI",
+			                        || CONTAINSSTRING(CaminhoArea, "\gpti - administrativo\")
+			                        || CONTAINSSTRING(CaminhoArea, "\gpti administrative\"), "Administrativo GPTI",
 			                    "Outras áreas (revisar)"
 			                )
 			    )
@@ -89,6 +93,7 @@ table DimTorreTecnica
 			                "Não identificado", "Sem AreaPath",
 			                "Outras áreas (revisar)", "Revisar",
 			                "Sales Team (não técnica)", "Não técnica",
+			                "Administrativo GPTI", "Não técnica",
 			                "Identificado"
 			            )
 			    )
