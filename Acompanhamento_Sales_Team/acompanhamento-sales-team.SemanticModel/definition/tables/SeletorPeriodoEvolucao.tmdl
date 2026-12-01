@@ -55,3 +55,4 @@ table SeletorPeriodoEvolucao
 	partition SeletorPeriodoEvolucao = calculated
 		mode: import
 		source = DATATABLE("Periodo", STRING, "Meses", INTEGER, "Ordem", INTEGER, {{"3M", 3, 1}, {"6M", 6, 2}, {"12M", 12, 3}, {"Tudo", 0, 4}})
+

@@ -4,10 +4,10 @@
   "position": {
     "x": 1562,
     "y": 319,
-    "z": 7001,
+    "z": 22000,
     "height": 42,
     "width": 307,
-    "tabOrder": 6001
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -426,23 +426,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "bb6012a6f93a54f0ea81",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "SeletorPeriodoEvolucao"
-              }
-            },
-            "Property": "Periodo"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

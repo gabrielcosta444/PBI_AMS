@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 631,
-    "z": 314,
-    "width": 236,
+    "z": 16000,
     "height": 48,
-    "tabOrder": 314
+    "width": 236,
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "TechnicalWorkItems.Blocked",
-              "nativeQueryRef": "Blocked"
+              "nativeQueryRef": "Blocked",
+              "active": true
             }
           ]
         }

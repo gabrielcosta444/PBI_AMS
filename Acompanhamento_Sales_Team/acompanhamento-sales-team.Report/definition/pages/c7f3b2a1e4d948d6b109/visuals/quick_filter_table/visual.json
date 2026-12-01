@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "quick_filter_table",
   "position": {
-    "x": 703,
-    "y": 825,
-    "z": 410,
-    "height": 56,
-    "width": 1165,
-    "tabOrder": 410
+    "x": 722.21674876847283,
+    "y": 799.35960591133,
+    "z": 20000,
+    "height": 42.5615763546798,
+    "width": 1145.1724137931035,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -376,7 +376,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Atrasadas'"
+                                "Value": "'Sem avanço'"
                               }
                             }
                           ]
@@ -480,37 +480,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "856236860c5293fce4fc",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FiltroRapidoCarteira"
-              }
-            },
-            "Property": "Opção"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "85e343956a9a69dbe67a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FiltroRapidoCarteira"
-              }
-            },
-            "Property": "CG Contagem do filtro rápido"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

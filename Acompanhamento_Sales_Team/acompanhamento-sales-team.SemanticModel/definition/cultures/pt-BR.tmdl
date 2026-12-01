@@ -298,6 +298,457 @@ cultureInfo pt-BR
 			          }
 			        }
 			      ]
+			    },
+			    "table_medidastorres.tt_aging_médio_dias": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Aging médio (dias)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Média (dias)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_aging_mediano_dias": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Aging mediano (dias)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mediana (dias)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_cards_técnicos_ativos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Cards técnicos ativos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cards ativos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Total ativo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_cards_sem_data_válida": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Cards sem data válida"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sem data válida": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_cards_não_bloqueados": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Cards não bloqueados"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Não bloqueados": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_cards_bloqueados": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Cards bloqueados"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bloqueados": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_cards_sem_status_de_bloqueio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Cards sem status de bloqueio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Não informado": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_taxa_de_bloqueio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Taxa de bloqueio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Taxa de bloqueio": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_tempo_médio_no_state_atual_dias": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Tempo médio no State atual (dias)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Média de dias": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_idade_do_card_dias": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Idade do card (dias)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Idade (dias)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_ids_de_propostas_relacionadas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT IDs de propostas relacionadas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Propostas relacionadas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_clientes_das_propostas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Clientes das propostas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cliente(s)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_propostas_impactadas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Propostas impactadas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Propostas vinculadas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_propostas_com_cards_bloqueados": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Propostas com cards bloqueados"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Com card bloqueado": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "technicalworkitems.workitemid": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TechnicalWorkItems",
+			          "ConceptualProperty": "WorkItemId"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ID do card": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "technicalworkitems.title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TechnicalWorkItems",
+			          "ConceptualProperty": "Title"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Título": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "technicalworkitems.workitemtype": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TechnicalWorkItems",
+			          "ConceptualProperty": "WorkItemType"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tipo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "technicalworkitems.state": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TechnicalWorkItems",
+			          "ConceptualProperty": "State"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "State": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "technicalworkitems.assignedtousername": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TechnicalWorkItems",
+			          "ConceptualProperty": "AssignedToUserName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Responsável": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "technicalworkitems.blocked": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TechnicalWorkItems",
+			          "ConceptualProperty": "Blocked"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bloqueado?": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimtorretecnica.torre_técnica": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimTorreTecnica",
+			          "ConceptualProperty": "Torre técnica"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Torre": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  }
 			}

@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 724,
-    "z": 315,
-    "width": 236,
+    "z": 17000,
     "height": 48,
-    "tabOrder": 315
+    "width": 236,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Proposals.AMSClient",
-              "nativeQueryRef": "AMSClient"
+              "nativeQueryRef": "AMSClient",
+              "active": true
             }
           ]
         }

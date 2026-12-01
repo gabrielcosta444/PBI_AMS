@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 259,
-    "z": 310,
-    "width": 236,
+    "z": 12000,
     "height": 48,
-    "tabOrder": 310
+    "width": 236,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimTorreTecnica.Torre técnica",
-              "nativeQueryRef": "Torre técnica"
+              "nativeQueryRef": "Torre técnica",
+              "active": true
             }
           ]
         }

@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 352,
-    "z": 311,
-    "width": 236,
+    "z": 13000,
     "height": 48,
-    "tabOrder": 311
+    "width": 236,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "TechnicalWorkItems.State",
-              "nativeQueryRef": "State"
+              "nativeQueryRef": "State",
+              "active": true
             }
           ]
         }

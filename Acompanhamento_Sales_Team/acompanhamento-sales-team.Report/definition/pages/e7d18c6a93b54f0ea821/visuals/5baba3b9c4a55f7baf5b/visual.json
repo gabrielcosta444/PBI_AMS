@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 445,
-    "z": 312,
-    "width": 236,
+    "z": 14000,
     "height": 48,
-    "tabOrder": 312
+    "width": 236,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "TechnicalWorkItems.AssignedToUserName",
-              "nativeQueryRef": "AssignedToUserName"
+              "nativeQueryRef": "AssignedToUserName",
+              "active": true
             }
           ]
         }

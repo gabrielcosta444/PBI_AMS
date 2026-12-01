@@ -23,77 +23,78 @@ table DimTorreTecnica
 	partition DimTorreTecnica = calculated
 		mode: import
 		source =
-			VAR Caminhos = DISTINCT('TechnicalWorkItems'[AreaPath])
-			VAR Classificacao =
-			    SELECTCOLUMNS(
-			        Caminhos,
-			        "AreaPath", 'TechnicalWorkItems'[AreaPath],
-			        "Torre técnica",
-			            VAR CaminhoOriginal = TRIM(COALESCE('TechnicalWorkItems'[AreaPath], ""))
-			            VAR CaminhoArea = "\" & LOWER(CaminhoOriginal) & "\"
-			            RETURN
-			                SWITCH(
-			                    TRUE(),
-			                    LEN(CaminhoOriginal) = 0, "Não identificado",
-			                    CONTAINSSTRING(CaminhoArea, "\sales team\"), "Sales Team (não técnica)",
-			                    CONTAINSSTRING(CaminhoArea, "\gasap\")
-			                        || CONTAINSSTRING(CaminhoArea, "delivery funcional sap")
-			                        || CONTAINSSTRING(CaminhoArea, "gsoi - operacoes integradas sap"), "SAP",
-			                    CONTAINSSTRING(CaminhoArea, "\full stack team\")
-			                        || CONTAINSSTRING(CaminhoArea, "\rpa team\")
-			                        || CONTAINSSTRING(CaminhoArea, "torre rpa and fullstack"), "Full-Stack e RPA",
-			                    CONTAINSSTRING(CaminhoArea, "\power platform team\")
-			                        || CONTAINSSTRING(CaminhoArea, "torre power platform"), "Power Platform",
-			                    CONTAINSSTRING(CaminhoArea, "\ai team\")
-			                        || CONTAINSSTRING(CaminhoArea, "\torre ai\")
-			                        || CONTAINSSTRING(CaminhoArea, "torre ai - vendas"), "AI",
-			                    CONTAINSSTRING(CaminhoArea, "analytics team"), "Analytics",
-			                    CONTAINSSTRING(CaminhoArea, "\gasnpsi\")
-			                        || CONTAINSSTRING(CaminhoArea, "projects mes")
-			                        || CONTAINSSTRING(CaminhoArea, "torre psi metals"), "MES/PSI",
-			                    CONTAINSSTRING(CaminhoArea, "\gapin\")
-			                        || CONTAINSSTRING(CaminhoArea, "\gapin - projetos de infraestrutura\")
-			                        || CONTAINSSTRING(CaminhoArea, "\projetos de infraestrutura\")
-			                        || CONTAINSSTRING(CaminhoArea, "\ggsup\ggsup - rt infra\")
-			                        || CONTAINSSTRING(CaminhoArea, "\ggsup\grte - redes telecom enduser\grte - enduser\")
-			                        || CONTAINSSTRING(CaminhoArea, "\ggsup\gsci - cloud e infraestrutura\"), "Infraestrutura",
-			                    CONTAINSSTRING(CaminhoArea, "\ux team\")
-			                        || CONTAINSSTRING(CaminhoArea, "\ux\")
-			                        || CONTAINSSTRING(CaminhoArea, "\torre ux\"), "UX",
-			                    CONTAINSSTRING(CaminhoArea, "\gaspn\")
-			                        || CONTAINSSTRING(CaminhoArea, "\gaspn - sustentacao plataforma nao sap\")
-			                        || CONTAINSSTRING(CaminhoArea, "\gaspn - sustentação plataforma não sap\"), "Sustentação não SAP",
-			                    CONTAINSSTRING(CaminhoArea, "\sta\")
-			                        || CONTAINSSTRING(CaminhoArea, "\sta (serviço de transformação ágil)\")
-			                        || CONTAINSSTRING(CaminhoArea, "\sta (servico de transformacao agil)\")
-			                        || CONTAINSSTRING(CaminhoArea, "\sta - vendas\"), "Agilidade / STA",
-			                    CONTAINSSTRING(CaminhoArea, "\experiência do usuário e qualidade\")
-			                        || CONTAINSSTRING(CaminhoArea, "\experiencia do usuario e qualidade\"), "Experiência do Usuário e Qualidade",
-			                    CONTAINSSTRING(CaminhoArea, "\gseg\")
-			                        || CONTAINSSTRING(CaminhoArea, "\gseg - seguranca da informacao\")
-			                        || CONTAINSSTRING(CaminhoArea, "\gseg - segurança da informação\"), "Segurança da Informação",
-			                    CONTAINSSTRING(CaminhoArea, "\gsau\")
-			                        || CONTAINSSTRING(CaminhoArea, "\gsau - suporte ao usuario\")
-			                        || CONTAINSSTRING(CaminhoArea, "\gsau - suporte ao usuário\"), "Suporte ao Usuário",
-			                    CONTAINSSTRING(CaminhoArea, "\portfólio de projetos\")
-			                        || CONTAINSSTRING(CaminhoArea, "\portfolio de projetos\"), "Portfólio de Projetos",
-			                    CONTAINSSTRING(CaminhoArea, "\administrativo gpti\")
-			                        || CONTAINSSTRING(CaminhoArea, "\gpti administrativo\")
-			                        || CONTAINSSTRING(CaminhoArea, "\gpti - administrativo\")
-			                        || CONTAINSSTRING(CaminhoArea, "\gpti administrative\"), "Administrativo GPTI",
-			                    "Outras áreas (revisar)"
-			                )
-			    )
-			RETURN
-			    ADDCOLUMNS(
-			        Classificacao,
-			        "Status mapeamento",
-			            SWITCH(
-			                [Torre técnica],
-			                "Não identificado", "Sem AreaPath",
-			                "Outras áreas (revisar)", "Revisar",
-			                "Sales Team (não técnica)", "Não técnica",
-			                "Administrativo GPTI", "Não técnica",
-			                "Identificado"
-			            )
-			    )
+				VAR Caminhos = DISTINCT('TechnicalWorkItems'[AreaPath])
+				VAR Classificacao =
+				    SELECTCOLUMNS(
+				        Caminhos,
+				        "AreaPath", 'TechnicalWorkItems'[AreaPath],
+				        "Torre técnica",
+				            VAR CaminhoOriginal = TRIM(COALESCE('TechnicalWorkItems'[AreaPath], ""))
+				            VAR CaminhoArea = "\" & LOWER(CaminhoOriginal) & "\"
+				            RETURN
+				                SWITCH(
+				                    TRUE(),
+				                    LEN(CaminhoOriginal) = 0, "Não identificado",
+				                    CONTAINSSTRING(CaminhoArea, "\sales team\"), "Sales Team (não técnica)",
+				                    CONTAINSSTRING(CaminhoArea, "\gasap\")
+				                        || CONTAINSSTRING(CaminhoArea, "delivery funcional sap")
+				                        || CONTAINSSTRING(CaminhoArea, "gsoi - operacoes integradas sap"), "SAP",
+				                    CONTAINSSTRING(CaminhoArea, "\full stack team\")
+				                        || CONTAINSSTRING(CaminhoArea, "\rpa team\")
+				                        || CONTAINSSTRING(CaminhoArea, "torre rpa and fullstack"), "Full-Stack e RPA",
+				                    CONTAINSSTRING(CaminhoArea, "\power platform team\")
+				                        || CONTAINSSTRING(CaminhoArea, "torre power platform"), "Power Platform",
+				                    CONTAINSSTRING(CaminhoArea, "\ai team\")
+				                        || CONTAINSSTRING(CaminhoArea, "\torre ai\")
+				                        || CONTAINSSTRING(CaminhoArea, "torre ai - vendas"), "AI",
+				                    CONTAINSSTRING(CaminhoArea, "analytics team"), "Analytics",
+				                    CONTAINSSTRING(CaminhoArea, "\gasnpsi\")
+				                        || CONTAINSSTRING(CaminhoArea, "projects mes")
+				                        || CONTAINSSTRING(CaminhoArea, "torre psi metals"), "MES/PSI",
+				                    CONTAINSSTRING(CaminhoArea, "\gapin\")
+				                        || CONTAINSSTRING(CaminhoArea, "\gapin - projetos de infraestrutura\")
+				                        || CONTAINSSTRING(CaminhoArea, "\projetos de infraestrutura\")
+				                        || CONTAINSSTRING(CaminhoArea, "\ggsup\ggsup - rt infra\")
+				                        || CONTAINSSTRING(CaminhoArea, "\ggsup\grte - redes telecom enduser\grte - enduser\")
+				                        || CONTAINSSTRING(CaminhoArea, "\ggsup\gsci - cloud e infraestrutura\"), "Infraestrutura",
+				                    CONTAINSSTRING(CaminhoArea, "\ux team\")
+				                        || CONTAINSSTRING(CaminhoArea, "\ux\")
+				                        || CONTAINSSTRING(CaminhoArea, "\torre ux\"), "UX",
+				                    CONTAINSSTRING(CaminhoArea, "\gaspn\")
+				                        || CONTAINSSTRING(CaminhoArea, "\gaspn - sustentacao plataforma nao sap\")
+				                        || CONTAINSSTRING(CaminhoArea, "\gaspn - sustentação plataforma não sap\"), "Sustentação não SAP",
+				                    CONTAINSSTRING(CaminhoArea, "\sta\")
+				                        || CONTAINSSTRING(CaminhoArea, "\sta (serviço de transformação ágil)\")
+				                        || CONTAINSSTRING(CaminhoArea, "\sta (servico de transformacao agil)\")
+				                        || CONTAINSSTRING(CaminhoArea, "\sta - vendas\"), "Agilidade / STA",
+				                    CONTAINSSTRING(CaminhoArea, "\experiência do usuário e qualidade\")
+				                        || CONTAINSSTRING(CaminhoArea, "\experiencia do usuario e qualidade\"), "Experiência do Usuário e Qualidade",
+				                    CONTAINSSTRING(CaminhoArea, "\gseg\")
+				                        || CONTAINSSTRING(CaminhoArea, "\gseg - seguranca da informacao\")
+				                        || CONTAINSSTRING(CaminhoArea, "\gseg - segurança da informação\"), "Segurança da Informação",
+				                    CONTAINSSTRING(CaminhoArea, "\gsau\")
+				                        || CONTAINSSTRING(CaminhoArea, "\gsau - suporte ao usuario\")
+				                        || CONTAINSSTRING(CaminhoArea, "\gsau - suporte ao usuário\"), "Suporte ao Usuário",
+				                    CONTAINSSTRING(CaminhoArea, "\portfólio de projetos\")
+				                        || CONTAINSSTRING(CaminhoArea, "\portfolio de projetos\"), "Portfólio de Projetos",
+				                    CONTAINSSTRING(CaminhoArea, "\administrativo gpti\")
+				                        || CONTAINSSTRING(CaminhoArea, "\gpti administrativo\")
+				                        || CONTAINSSTRING(CaminhoArea, "\gpti - administrativo\")
+				                        || CONTAINSSTRING(CaminhoArea, "\gpti administrative\"), "Administrativo GPTI",
+				                    "Outras áreas (revisar)"
+				                )
+				    )
+				RETURN
+				    ADDCOLUMNS(
+				        Classificacao,
+				        "Status mapeamento",
+				            SWITCH(
+				                [Torre técnica],
+				                "Não identificado", "Sem AreaPath",
+				                "Outras áreas (revisar)", "Revisar",
+				                "Sales Team (não técnica)", "Não técnica",
+				                "Administrativo GPTI", "Não técnica",
+				                "Identificado"
+				            )
+				    )
+

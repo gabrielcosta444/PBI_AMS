@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "mode_bloqueio",
   "position": {
-    "x": 1581,
-    "y": 529,
-    "z": 409,
-    "height": 52,
-    "width": 285,
-    "tabOrder": 409
+    "x": 1593.399014778325,
+    "y": 529.35960591133,
+    "z": 18000,
+    "height": 42.5615763546798,
+    "width": 275.320197044335,
+    "tabOrder": 18000
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -358,7 +358,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Interno'"
+                                "Value": "'Externo'"
                               }
                             }
                           ]
@@ -462,23 +462,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "3076d92c404ddeb3f01c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ModoBloqueio"
-              }
-            },
-            "Property": "Modo"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

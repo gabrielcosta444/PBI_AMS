@@ -1,74 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect x="0" y="0" width="1920" height="1080" fill="#F6F5F7"/>
+<rect x="0" y="0" width="284" height="185" fill="#343339"/>
+<rect x="284" y="0" width="1636" height="86" fill="url(#amsHeader)"/>
 <defs><linearGradient id="amsHeader" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FF7B1D"/><stop offset="53%" stop-color="#EE285B"/><stop offset="100%" stop-color="#78008E"/></linearGradient></defs>
-<rect x="0" y="0" width="1920" height="1080" rx="0" fill="#F6F5F7"/>
-<rect x="0" y="0" width="284" height="1080" rx="0" fill="#343339"/>
-<rect x="284" y="0" width="1636" height="86" rx="0" fill="url(#amsHeader)"/>
 <path d="M322 165 L319 168 L319 206 L321 209 L324 209 L326 207 L326 169 L325 166 Z M240 165 L236 165 L232 168 L229 168 L225 165 L222 166 L222 169 L221 170 L222 172 L222 199 L221 200 L221 205 L223 209 L226 209 L228 207 L228 182 L229 179 L232 175 L241 170 L241 166 Z M75 165 L71 165 L67 168 L63 168 L59 165 L56 169 L56 204 L58 209 L61 209 L63 206 L63 181 L65 177 L68 174 L76 170 L76 166 Z M388 168 L385 171 L381 178 L381 185 L380 186 L381 196 L384 202 L389 207 L395 210 L402 210 L408 206 L410 206 L414 209 L417 209 L418 207 L418 167 L416 165 L414 165 L411 168 L407 168 L401 164 L396 164 Z M398 170 L403 171 L408 175 L411 180 L411 184 L412 185 L412 189 L411 190 L410 197 L402 204 L397 204 L395 203 L389 197 L387 192 L387 183 L388 182 L388 179 L394 172 Z M192 164 L191 165 L188 165 L186 167 L183 168 L179 172 L175 181 L175 193 L178 199 L178 201 L184 207 L191 210 L198 210 L201 208 L203 208 L207 205 L210 201 L213 194 L213 180 L211 177 L210 173 L204 167 L197 164 Z M193 170 L198 171 L203 175 L206 180 L206 185 L207 186 L206 194 L204 198 L199 203 L196 204 L192 204 L188 202 L184 197 L182 192 L182 182 L183 179 L190 171 Z M131 164 L122 168 L117 174 L114 180 L114 194 L117 201 L124 208 L126 208 L129 210 L138 210 L146 207 L150 203 L150 201 L147 199 L138 204 L131 204 L127 202 L122 197 L121 193 L123 190 L147 190 L150 189 L152 187 L152 182 L151 181 L150 175 L144 168 L141 167 L139 165 Z M121 179 L127 172 L132 170 L135 170 L139 172 L143 176 L145 182 L143 184 L140 185 L137 185 L136 184 L127 184 L124 185 L121 182 Z M96 164 L88 167 L82 173 L81 177 L79 180 L78 189 L79 190 L79 195 L85 205 L89 208 L95 210 L102 210 L107 208 L109 206 L109 203 L108 202 L105 202 L101 204 L96 204 L92 202 L88 198 L85 189 L85 185 L86 184 L87 178 L91 173 L97 170 L103 171 L104 172 L108 172 L109 171 L109 168 L101 164 Z M365 152 L363 153 L363 157 L362 158 L363 161 L362 163 L357 167 L357 169 L363 174 L363 202 L362 205 L364 209 L368 209 L370 205 L370 177 L369 175 L372 171 L375 170 L375 166 L372 165 L370 163 L369 160 L370 158 L369 157 L369 153 L368 152 Z M342 152 L340 153 L339 156 L339 162 L335 165 L334 169 L339 173 L339 205 L341 209 L345 209 L347 204 L346 203 L346 174 L352 169 L352 167 L346 161 L346 154 L344 152 Z M319 153 L319 158 L320 159 L325 159 L327 155 L325 152 L321 152 Z M431 150 L429 154 L429 205 L431 209 L434 209 L436 207 L436 152 L434 150 Z M162 150 L160 154 L160 206 L162 209 L165 209 L167 207 L167 153 L165 150 Z M256 152 L254 157 L253 169 L252 170 L251 180 L249 186 L247 208 L248 209 L251 209 L254 205 L254 196 L255 195 L255 190 L256 189 L257 180 L258 179 L258 169 L260 166 L265 172 L266 180 L270 190 L270 194 L274 206 L276 209 L280 209 L283 204 L286 190 L291 176 L291 173 L292 170 L295 167 L297 169 L298 172 L299 184 L300 185 L301 197 L302 198 L302 204 L303 207 L305 209 L308 209 L310 204 L309 203 L309 199 L307 194 L306 180 L305 179 L305 174 L303 169 L302 158 L300 152 L298 150 L295 149 L293 150 L291 153 L288 164 L286 167 L285 176 L282 182 L281 190 L279 192 L275 188 L273 178 L270 172 L269 163 L267 160 L266 155 L263 150 L260 149 Z M27 150 L24 149 L22 150 L18 156 L18 158 L14 166 L14 169 L11 174 L10 180 L7 185 L5 193 L0 204 L1 209 L5 209 L9 202 L10 196 L13 193 L16 192 L33 192 L38 196 L41 202 L42 207 L44 209 L47 209 L48 208 L48 203 L45 194 L43 191 L41 183 L37 175 L30 154 Z M23 161 L24 161 L28 166 L31 177 L33 179 L33 185 L31 187 L18 187 L15 185 L15 182 L17 179 L21 167 L21 164 Z M229 104 L232 108 L236 110 L240 110 L267 91 L270 90 L277 85 L279 85 L281 83 L293 77 L295 77 L297 75 L302 74 L309 70 L314 69 L317 67 L320 67 L330 63 L334 63 L335 62 L339 62 L341 61 L347 66 L355 79 L358 82 L362 89 L370 98 L372 102 L380 110 L382 111 L386 111 L392 106 L393 104 L393 100 L365 62 L365 59 L367 57 L391 57 L392 58 L409 59 L418 62 L429 63 L432 65 L435 65 L439 67 L443 67 L446 69 L462 74 L489 87 L496 87 L498 86 L502 82 L503 76 L501 72 L493 64 L481 55 L474 51 L471 48 L468 47 L460 41 L445 33 L443 31 L419 19 L417 19 L403 12 L400 12 L395 9 L389 7 L386 7 L379 4 L371 3 L370 2 L359 1 L358 0 L352 0 L351 1 L345 1 L342 3 L340 3 L336 5 L331 10 L328 18 L328 27 L329 28 L330 35 L332 38 L337 40 L341 37 L347 36 L349 34 L347 30 L347 24 L352 19 L362 18 L363 19 L374 20 L379 22 L384 22 L405 29 L412 33 L415 33 L424 38 L426 38 L440 45 L442 47 L446 48 L447 50 L445 52 L441 52 L436 49 L429 48 L422 45 L417 45 L416 44 L412 44 L411 43 L403 42 L402 41 L392 41 L391 40 L353 40 L352 41 L343 41 L335 44 L327 45 L319 48 L316 48 L307 52 L304 52 L297 56 L292 57 L287 60 L285 60 L279 64 L277 64 L275 66 L256 76 L240 87 L230 96 L229 98 Z" transform="translate(29.00 44) scale(0.448413)" fill="#FFFFFF" fill-rule="evenodd"/>
-<line x1="22" y1="185" x2="262" y2="185" stroke="#77757D" stroke-width="1.5"/>
-<text x="26" y="219" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">FILTROS</text>
-<text x="26" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#ECE9EF">Responsável</text>
-<rect x="22" y="257" width="240" height="52" rx="7" fill="#FFFFFF" stroke="#BBB9C0" stroke-width="1.1"/>
-<text x="26" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#ECE9EF">State</text>
-<rect x="22" y="350" width="240" height="52" rx="7" fill="#FFFFFF" stroke="#BBB9C0" stroke-width="1.1"/>
-<text x="26" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#ECE9EF">Torre associada</text>
-<rect x="22" y="443" width="240" height="52" rx="7" fill="#FFFFFF" stroke="#BBB9C0" stroke-width="1.1"/>
-<text x="26" y="527" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#ECE9EF">Cliente</text>
-<rect x="22" y="536" width="240" height="52" rx="7" fill="#FFFFFF" stroke="#BBB9C0" stroke-width="1.1"/>
-<text x="26" y="620" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#ECE9EF">Tipo de projeto</text>
-<rect x="22" y="629" width="240" height="52" rx="7" fill="#FFFFFF" stroke="#BBB9C0" stroke-width="1.1"/>
-<text x="26" y="713" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#ECE9EF">Tipo de dependência</text>
-<rect x="22" y="722" width="240" height="52" rx="7" fill="#FFFFFF" stroke="#BBB9C0" stroke-width="1.1"/>
-<rect x="22" y="891" width="240" height="57" rx="10" fill="#F7F6F9"/>
-<text x="25" y="1048" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#BFBCC7">AMS</text>
-<text x="313" y="54" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">Acompanhamento Vendas AMS — Carteira e Gargalos</text>
-<rect x="309" y="110" width="297" height="114" rx="13" fill="#FFFFFF" stroke="#DEDCE1" stroke-width="1.5"/>
-<rect x="322" y="126" width="4" height="22" rx="2" fill="#6C087F"/>
-<text x="336" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#222128">Em andamento</text>
-<text x="336" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#716F78">Next · Triage · Planning · Build</text>
-<rect x="621" y="110" width="297" height="114" rx="13" fill="#FFFFFF" stroke="#DEDCE1" stroke-width="1.5"/>
-<rect x="634" y="126" width="4" height="22" rx="2" fill="#6C087F"/>
-<text x="648" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#222128">Com bloqueio</text>
-<text x="648" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#716F78">Interno ou externo</text>
-<rect x="933" y="110" width="297" height="114" rx="13" fill="#FFFFFF" stroke="#DEDCE1" stroke-width="1.5"/>
-<rect x="946" y="126" width="4" height="22" rx="2" fill="#6C087F"/>
-<text x="960" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#222128">Em atraso</text>
-<text x="960" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#716F78">Prazo vencido · pré-Approval</text>
-<rect x="1245" y="110" width="297" height="114" rx="13" fill="#FFFFFF" stroke="#DEDCE1" stroke-width="1.5"/>
-<rect x="1258" y="126" width="4" height="22" rx="2" fill="#6C087F"/>
-<text x="1272" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#222128">Sem avanço &gt; 15 dias</text>
-<text x="1272" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#716F78">Sem mudança de State</text>
-<rect x="1557" y="110" width="334" height="114" rx="13" fill="#FFFFFF" stroke="#DEDCE1" stroke-width="1.5"/>
-<rect x="1570" y="126" width="4" height="22" rx="2" fill="#6C087F"/>
-<text x="1584" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#222128">Idade mediana</text>
-<text x="1584" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#716F78">Propostas abertas · dias</text>
-<rect x="309" y="248" width="773" height="252" rx="14" fill="#FFFFFF" stroke="#DEDCE1" stroke-width="1.5"/>
-<text x="332" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#222128">Idade das propostas por State</text>
-<text x="332" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#73717A">Distribuição de dias no State atual</text>
-<rect x="1100" y="248" width="790" height="252" rx="14" fill="#FFFFFF" stroke="#DEDCE1" stroke-width="1.5"/>
-<text x="1123" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#222128">Dependências nas propostas bloqueadas</text>
-<text x="1123" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#73717A">Comparativo interno × externo</text>
-<rect x="309" y="515" width="773" height="257" rx="14" fill="#FFFFFF" stroke="#DEDCE1" stroke-width="1.5"/>
-<text x="332" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#222128">Carteira por responsável</text>
-<text x="332" y="565" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#73717A">Propostas abertas por pessoa</text>
-<rect x="1100" y="515" width="790" height="257" rx="14" fill="#FFFFFF" stroke="#DEDCE1" stroke-width="1.5"/>
-<text x="1123" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#222128">Bloqueios por State</text>
-<text x="1123" y="565" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#73717A">Quantidade de propostas · alterne o tipo</text>
-<rect x="346" y="307" width="11" height="11" rx="3" fill="#551177"/>
-<text x="363" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#57545F">0–7</text>
-<rect x="451" y="307" width="11" height="11" rx="3" fill="#822A9C"/>
-<text x="468" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#57545F">8–15</text>
-<rect x="556" y="307" width="11" height="11" rx="3" fill="#AC5EB9"/>
-<text x="573" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#57545F">16–30</text>
-<rect x="661" y="307" width="11" height="11" rx="3" fill="#D8B0DE"/>
-<text x="678" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#57545F">31–60</text>
-<rect x="766" y="307" width="11" height="11" rx="3" fill="#EF7A2E"/>
-<text x="783" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#57545F">&gt; 60 dias</text>
-<rect x="1146" y="307" width="11" height="11" rx="3" fill="#6C087F"/>
-<text x="1163" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B5861">Bloqueio interno</text>
-<rect x="1338" y="307" width="11" height="11" rx="3" fill="#F47A28"/>
-<text x="1355" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B5861">Bloqueio externo</text>
-<rect x="309" y="789" width="1581" height="264" rx="14" fill="#FFFFFF" stroke="#DEDCE1" stroke-width="1.5"/>
-<text x="332" y="820" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#222128">Propostas que exigem ação</text>
-<text x="332" y="849" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#73717A">Selecione uma situação para filtrar a tabela</text>
-<line x1="332" y1="882" x2="1867" y2="882" stroke="#ECEAED" stroke-width="1.0"/>
 </svg>

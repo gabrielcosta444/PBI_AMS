@@ -79,8 +79,7 @@ table _MedidasTorres
 		lineageTag: 165e7f55-3922-5d0a-83f5-ffc8a88129db
 
 	/// Percentual de cards ativos com bloqueio confirmado; denominador inclui status desconhecido.
-	measure 'TT Taxa de bloqueio' =
-			DIVIDE([TT Cards bloqueados], [TT Cards técnicos ativos])
+	measure 'TT Taxa de bloqueio' = DIVIDE([TT Cards bloqueados], [TT Cards técnicos ativos])
 		formatString: 0.0%
 		displayFolder: 'Gráficos'
 		lineageTag: eb6f8481-6926-5a66-8e49-71259ebdbe38
@@ -270,7 +269,6 @@ table _MedidasTorres
 		displayFolder: 'Tabela'
 		lineageTag: 63fd0b91-0b10-5c82-badc-28ba890a4d04
 
-
 	/// Cards ativos vinculados a propostas válidas, com prazo preenchido e anterior a hoje.
 	measure 'TT Cards em atraso' =
 			VAR Hoje = TODAY()
@@ -326,3 +324,4 @@ table _MedidasTorres
 	partition _MedidasTorres = calculated
 		mode: import
 		source = DATATABLE("Placeholder", STRING, {{""}})
+

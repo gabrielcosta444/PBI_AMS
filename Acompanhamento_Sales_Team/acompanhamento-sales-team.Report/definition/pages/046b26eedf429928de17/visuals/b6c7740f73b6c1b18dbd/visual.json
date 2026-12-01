@@ -4,10 +4,10 @@
   "position": {
     "x": 1108,
     "y": 305,
-    "z": 7000,
+    "z": 21000,
     "height": 350,
     "width": 786,
-    "tabOrder": 6000
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "lineChart",
@@ -94,8 +94,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -674,62 +673,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "a251e6dd98228741f3e8",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendario"
-              }
-            },
-            "Property": "MesInicioEvolucao"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e51afd3dffd5da114a19",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Solicitações recebidas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "4e3f3c5e2c32e486da53",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Propostas submetidas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0b5af0e8af1e23fe2366",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Propostas aceitas"
-          }
-        },
-        "type": "Advanced"
-      },
       {
         "name": "aa6012a6f93a54f0ea81",
         "field": {
