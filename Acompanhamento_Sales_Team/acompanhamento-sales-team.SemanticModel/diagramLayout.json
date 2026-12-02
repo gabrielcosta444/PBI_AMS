@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 298,
-        "y": 77
+        "x": 298.39999389648438,
+        "y": 76.800003051757813
       },
       "nodes": [
         {
@@ -108,6 +108,71 @@
           "nodeLineageTag": "bde541d3-8d1b-4a35-9fad-8432f0607468",
           "size": {
             "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1815.0651395005693,
+            "y": 291.37936749809739
+          },
+          "nodeIndex": "_MedidasTorres",
+          "nodeLineageTag": "20557d86-95d8-58f9-bff3-3f5c738686c1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2099.0651395005693,
+            "y": 365.37936749809739
+          },
+          "nodeIndex": "DimTorreTecnica",
+          "nodeLineageTag": "e7e16e53-d238-5141-98cf-a1b37ec316da",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2383.0651395005693,
+            "y": 293.37936749809739
+          },
+          "nodeIndex": "FiltroRapidoCarteira",
+          "nodeLineageTag": "53cfeacf-094b-4a5a-84b8-e17168d86037",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2667.0651395005693,
+            "y": 377.37936749809739
+          },
+          "nodeIndex": "ModoBloqueio",
+          "nodeLineageTag": "48e7731a-bf44-4c12-8f04-9431ef2d1781",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2951.0651395005693,
+            "y": 341.37936749809739
+          },
+          "nodeIndex": "SeletorPeriodoEvolucao",
+          "nodeLineageTag": "e3b4ef31-3a29-4d14-9843-4e7f1ed5e8af",
+          "size": {
+            "height": 200,
             "width": 234
           },
           "zIndex": 0
