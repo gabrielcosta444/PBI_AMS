@@ -1,0 +1,19 @@
+/// Dimensão de seleção comercial; não relacionada à dimensão operacional de torres.
+table DimTorreVinculada
+	lineageTag: 15697221-f65e-4914-8aa7-03a980a693ad
+
+	column 'Torre técnica vinculada'
+		dataType: string
+		lineageTag: 368609c6-a86a-4155-a05d-c168cb7f9de8
+		summarizeBy: none
+		sourceColumn: [Torre técnica vinculada]
+
+	partition DimTorreVinculada = calculated
+		mode: import
+		source =
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        FILTER('DimTorreTecnica', 'DimTorreTecnica'[Status mapeamento] <> "Não técnica"),
+				        "Torre técnica vinculada", COALESCE('DimTorreTecnica'[Torre técnica], "Não identificado")
+				    )
+				)

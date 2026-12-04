@@ -4,10 +4,10 @@
   "position": {
     "x": 26,
     "y": 415,
-    "z": 31000,
+    "z": 20012,
     "height": 27,
     "width": 232,
-    "tabOrder": 31000
+    "tabOrder": 20012
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Torre associada",
+                    "value": "Classificação do projeto",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "17px",

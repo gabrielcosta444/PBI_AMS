@@ -1,0 +1,9 @@
+// Total sem filtro deve ser idêntico com e sem o relacionamento adicional.
+EVALUATE
+ROW(
+    "Propostas sem filtro", DISTINCTCOUNT('Proposals'[WorkItemId]),
+    "Propostas sem relacionamento", CALCULATE(DISTINCTCOUNT('Proposals'[WorkItemId]), CROSSFILTER('ProposalTowerLinks'[ProposalId], 'Proposals'[WorkItemId], NONE)),
+    "Carteira sem filtro", [Carteira atual],
+    "Carteira sem relacionamento", CALCULATE([Carteira atual], CROSSFILTER('ProposalTowerLinks'[ProposalId], 'Proposals'[WorkItemId], NONE)),
+    "Duplicidades na ponte", COUNTROWS('ProposalTowerLinks') - COUNTROWS(SUMMARIZE('ProposalTowerLinks', 'ProposalTowerLinks'[ProposalId], 'ProposalTowerLinks'[Torre técnica vinculada]))
+)

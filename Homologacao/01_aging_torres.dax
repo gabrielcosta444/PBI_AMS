@@ -1,0 +1,13 @@
+// Executar na Exibição de consulta DAX do Power BI Desktop.
+// Resultado de uma linha: proposta elegível, cards e cobertura do aging.
+EVALUATE
+ROW(
+    "Propostas em Technical Proposal", CALCULATE(DISTINCTCOUNT('Proposals'[WorkItemId]), 'Proposals'[State] = "Build", 'Proposals'[CurrentBoardColumn] = "Technical Proposal"),
+    "Propostas elegíveis sem entrada em Build", COALESCE(CALCULATE(COUNTROWS('Proposals'), 'Proposals'[State] = "Build", 'Proposals'[CurrentBoardColumn] = "Technical Proposal", ISBLANK('Proposals'[DataEntradaTechnicalProposal])), 0),
+    "Cards monitorados", [TT Cards técnicos ativos],
+    "Cards sem aging válido", [TT Cards sem data válida],
+    "Cards bloqueados", [TT Cards bloqueados],
+    "Cards acima de 30 dias", CALCULATE([TT Cards acima do limite], TREATAS({30}, 'LimiteAgingTorres'[Dias])),
+    "Cards acima de 60 dias", CALCULATE([TT Cards acima do limite], TREATAS({60}, 'LimiteAgingTorres'[Dias])),
+    "Aging médio", [TT Aging médio (dias)]
+)

@@ -39,3 +39,12 @@ relationship DimTorreTecnica_TechnicalWorkItems
 	fromColumn: TechnicalWorkItems.AreaPath
 	toColumn: DimTorreTecnica.AreaPath
 
+relationship ProposalTowerLinks_Proposals
+	crossFilteringBehavior: bothDirections
+	fromColumn: ProposalTowerLinks.ProposalId
+	toColumn: Proposals.WorkItemId
+
+relationship ProposalTowerLinks_DimTorreVinculada
+	fromColumn: ProposalTowerLinks.'Torre técnica vinculada'
+	toColumn: DimTorreVinculada.'Torre técnica vinculada'
+

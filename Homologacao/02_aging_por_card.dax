@@ -1,0 +1,9 @@
+// Conferência dos cards por proposta elegível e data de entrada no Build vigente.
+EVALUATE
+VAR Cards = FILTER(ADDCOLUMNS(DISTINCT('TechnicalWorkItems'[WorkItemId]),
+    "Monitorado", [TT Cards técnicos ativos],
+    "Aging", [TT Idade do card (dias)],
+    "Propostas", [TT IDs de propostas relacionadas]), [Monitorado] > 0)
+RETURN ADDCOLUMNS(Cards,
+    "Data mais antiga inferida", IF(NOT ISBLANK([Aging]), TODAY() - [Aging], BLANK()))
+ORDER BY [Aging] DESC

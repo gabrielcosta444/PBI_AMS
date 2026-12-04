@@ -1,0 +1,38 @@
+/// Uma linha por proposta e torre técnica vinculada; sem filtro de State técnico ou comercial.
+table ProposalTowerLinks
+	isHidden
+	lineageTag: 03bd72b5-87a5-4498-aae4-93411ea95a5b
+
+	column ProposalId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 835c62f4-55e2-4c39-9e07-0f37fb121499
+		summarizeBy: none
+		sourceColumn: [ProposalId]
+
+	column 'Torre técnica vinculada'
+		dataType: string
+		isHidden
+		lineageTag: a6de526e-fb0a-47db-8280-5fbccda497f5
+		summarizeBy: none
+		sourceColumn: [Torre técnica vinculada]
+
+	partition ProposalTowerLinks = calculated
+		mode: import
+		source =
+				VAR Pares = DISTINCT(SELECTCOLUMNS('ProposalTechnicalLinks',
+				    "@ProposalId", 'ProposalTechnicalLinks'[ProposalId],
+				    "@CardId", 'ProposalTechnicalLinks'[TechnicalWorkItemId]))
+				VAR Cards = ADDCOLUMNS(Pares,
+				    "@Tipo", VAR IdCard = [@CardId] RETURN LOOKUPVALUE('TechnicalWorkItems'[WorkItemType], 'TechnicalWorkItems'[WorkItemId], IdCard),
+				    "@Area", VAR IdCard = [@CardId] RETURN LOOKUPVALUE('TechnicalWorkItems'[AreaPath], 'TechnicalWorkItems'[WorkItemId], IdCard))
+				VAR Torres = ADDCOLUMNS(Cards,
+				    "@Torre", VAR AreaCard = [@Area] RETURN LOOKUPVALUE('DimTorreTecnica'[Torre técnica], 'DimTorreTecnica'[AreaPath], AreaCard),
+				    "@Status", VAR AreaCard = [@Area] RETURN LOOKUPVALUE('DimTorreTecnica'[Status mapeamento], 'DimTorreTecnica'[AreaPath], AreaCard))
+				RETURN DISTINCT(SELECTCOLUMNS(
+				    FILTER(Torres, NOT ISBLANK([@ProposalId]) && NOT ISBLANK([@CardId])
+				        && [@Tipo] IN {"Enabler", "Demanda", "Demand"}
+				        && [@Status] <> "Não técnica" && NOT ISBLANK([@Torre])),
+				    "ProposalId", [@ProposalId],
+				    "Torre técnica vinculada", [@Torre]))

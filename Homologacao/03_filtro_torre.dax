@@ -1,0 +1,8 @@
+// Comparação entre filtragem física e IDs distintos diretamente da ponte.
+EVALUATE
+ADDCOLUMNS(DISTINCT('DimTorreVinculada'[Torre técnica vinculada]),
+    "Propostas via relacionamento", CALCULATE(DISTINCTCOUNT('Proposals'[WorkItemId])),
+    "Propostas via ponte", CALCULATE(DISTINCTCOUNT('ProposalTowerLinks'[ProposalId])),
+    "Carteira atual", [Carteira atual],
+    "Solicitações recebidas", [Solicitações recebidas])
+ORDER BY 'DimTorreVinculada'[Torre técnica vinculada]
