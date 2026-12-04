@@ -314,7 +314,7 @@ table _MedidasTorres
 		lineageTag: 8fa36976-bc79-5ad2-bd89-29fd770fb74a
 
 	measure 'TT Limite aging (dias)' =
-			SELECTEDVALUE('LimiteAgingTorres'[Dias], 30)
+			SELECTEDVALUE('LimiteAgingTorres'[Dias], 10)
 		formatString: #,0
 		displayFolder: 'Apoio'
 		lineageTag: 1fb79766-6464-53d6-85d8-f54e1fa8f6c3
@@ -335,6 +335,22 @@ table _MedidasTorres
 			"Cards com aging > " & FORMAT([TT Limite aging (dias)], "0") & " dias"
 		displayFolder: 'Apoio'
 		lineageTag: d20126a4-3410-59fa-a796-f1df3b29fd70
+
+	/// Filtro da tabela operacional; mesma condição de aging do gráfico e mesmo limite selecionado.
+	measure 'TT Exibir card acima do limite' =
+			VAR Dias = [TT Idade do card (dias)]
+			RETURN IF(
+			    [TT Exibir card ativo] = 1 && NOT ISBLANK(Dias) && Dias > [TT Limite aging (dias)],
+			    1, 0)
+		formatString: 0
+		displayFolder: 'Tabela'
+		lineageTag: f6956182-146d-50ed-98df-9c72302b0863
+
+	/// Título da tabela explicita o limite aplicado, mesmo quando o seletor está sem seleção.
+	measure 'TT Título tabela aging' =
+			"Cards técnicos com aging > " & FORMAT([TT Limite aging (dias)], "0") & " dias"
+		displayFolder: 'Tabela'
+		lineageTag: e9f4035c-5e2f-5ef8-851a-4918f62cb2f6
 
 	column Placeholder
 		dataType: string

@@ -1,4 +1,4 @@
-/// Parâmetro desconectado; afeta somente o gráfico de aging acima do limite.
+/// Parâmetro desconectado; controla o gráfico de aging acima do limite e a tabela operacional.
 table LimiteAgingTorres
 	lineageTag: 0b306239-611a-58f6-959f-164e47719cef
 

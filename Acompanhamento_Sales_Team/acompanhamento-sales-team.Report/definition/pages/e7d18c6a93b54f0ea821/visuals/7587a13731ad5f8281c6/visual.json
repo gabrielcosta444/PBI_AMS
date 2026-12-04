@@ -348,8 +348,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Cards técnicos em acompanhamento'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Título tabela aging"
                 }
               }
             },
@@ -448,7 +453,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aging comercial · propostas em Technical Proposal'"
+                  "Value": "'Aging comercial · mesmo limite do gráfico acima · propostas em Technical Proposal'"
                 }
               }
             },
@@ -500,7 +505,7 @@
                 "Entity": "_MedidasTorres"
               }
             },
-            "Property": "TT Exibir card ativo"
+            "Property": "TT Exibir card acima do limite"
           }
         },
         "type": "Advanced",
@@ -525,7 +530,7 @@
                           "Source": "f"
                         }
                       },
-                      "Property": "TT Exibir card ativo"
+                      "Property": "TT Exibir card acima do limite"
                     }
                   },
                   "Right": {
