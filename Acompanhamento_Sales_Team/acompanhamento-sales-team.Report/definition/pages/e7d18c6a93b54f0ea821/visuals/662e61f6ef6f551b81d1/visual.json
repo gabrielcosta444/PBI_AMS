@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "662e61f6ef6f551b81d1",
   "position": {
-    "x": 1367,
+    "x": 1267,
     "y": 106,
     "z": 23000,
     "height": 122,
-    "width": 250,
+    "width": 305,
     "tabOrder": 23000
   },
   "visual": {
@@ -169,7 +169,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aging médio'"
+                  "Value": "'Aging médio (dias)'"
                 }
               }
             },

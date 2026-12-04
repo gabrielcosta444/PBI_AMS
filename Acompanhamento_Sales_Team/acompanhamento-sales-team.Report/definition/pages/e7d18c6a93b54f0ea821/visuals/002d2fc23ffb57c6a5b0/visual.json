@@ -334,7 +334,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aging por torre'"
+                  "Value": "'Aging médio por torre'"
                 }
               }
             },
@@ -426,14 +426,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Média de idade dos cards ativos · dias'"
+                  "Value": "'Dias desde entrada da proposta em Build'"
                 }
               }
             },

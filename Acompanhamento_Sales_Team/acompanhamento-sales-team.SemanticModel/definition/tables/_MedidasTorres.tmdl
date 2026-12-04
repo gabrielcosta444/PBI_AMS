@@ -37,12 +37,13 @@ table _MedidasTorres
 		displayFolder: 'Apoio'
 		lineageTag: f6ae72f1-8c07-52d7-b801-bb2879ad0edc
 
-	/// Enabler/Demanda/Demand vinculados; State preenchido e diferente de Closed.
+	/// Cards distintos vinculados a propostas em Build / Technical Proposal; independe do State técnico.
 	measure 'TT Cards técnicos ativos' =
 			CALCULATE(
 			    [TT Cards vinculados],
-			    KEEPFILTERS(NOT ISBLANK('TechnicalWorkItems'[State])),
-			    KEEPFILTERS('TechnicalWorkItems'[State] <> "Closed")
+			    KEEPFILTERS('Proposals'[State] = "Build"),
+			KEEPFILTERS('Proposals'[CurrentBoardColumn] = "Technical Proposal"),
+			KEEPFILTERS('DimTorreTecnica'[Status mapeamento] <> "Não técnica")
 			)
 		formatString: #,0
 		displayFolder: 'Indicadores'
@@ -84,12 +85,13 @@ table _MedidasTorres
 		displayFolder: 'Gráficos'
 		lineageTag: eb6f8481-6926-5a66-8e49-71259ebdbe38
 
-	/// Propostas válidas distintas vinculadas a pelo menos um card técnico ativo; vínculo não comprova impacto causal.
+	/// Propostas distintas em Technical Proposal com vínculo técnico; não implica impacto causal.
 	measure 'TT Propostas impactadas' =
 			CALCULATE(
 			    [TT Propostas vinculadas],
-			    KEEPFILTERS(NOT ISBLANK('TechnicalWorkItems'[State])),
-			    KEEPFILTERS('TechnicalWorkItems'[State] <> "Closed")
+			    KEEPFILTERS('Proposals'[State] = "Build"),
+			KEEPFILTERS('Proposals'[CurrentBoardColumn] = "Technical Proposal"),
+			KEEPFILTERS('DimTorreTecnica'[Status mapeamento] <> "Não técnica")
 			)
 		formatString: #,0
 		displayFolder: 'Indicadores'
@@ -105,22 +107,35 @@ table _MedidasTorres
 		displayFolder: 'Gráficos'
 		lineageTag: 823f3b74-5f86-5cf8-a9d1-6d8416b8e190
 
-	/// Idade total de um card, desde CreatedDate; não é duração no State.
+	/// Aging comercial herdado: maior tempo desde entrada em Build das propostas elegíveis vinculadas.
 	measure 'TT Idade do card (dias)' =
-			VAR DataCriacao = SELECTEDVALUE('TechnicalWorkItems'[CreatedDate])
-			RETURN
-			    IF(
-			        HASONEVALUE('TechnicalWorkItems'[WorkItemId])
-			            && NOT ISBLANK(DataCriacao)
-			            && INT(DataCriacao) <= TODAY(),
-			        DATEDIFF(INT(DataCriacao), TODAY(), DAY),
-			        BLANK()
+			VAR IdsPropostas = CALCULATETABLE(
+			    FILTER(VALUES('ProposalTechnicalLinks'[ProposalId]), NOT ISBLANK('ProposalTechnicalLinks'[ProposalId])),
+			    REMOVEFILTERS('Calendario'),
+			    KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
+			    KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
+			    KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"}),
+			    KEEPFILTERS(NOT ISBLANK('ProposalTechnicalLinks'[TechnicalWorkItemId])),
+			    KEEPFILTERS('Proposals'[State] = "Build"),
+			KEEPFILTERS('Proposals'[CurrentBoardColumn] = "Technical Proposal"),
+			KEEPFILTERS('DimTorreTecnica'[Status mapeamento] <> "Não técnica")
+			)
+			VAR DataMaisAntiga =
+			    CALCULATE(
+			        MIN('Proposals'[DataEntradaTechnicalProposal]),
+			        REMOVEFILTERS('Calendario'),
+			        KEEPFILTERS(TREATAS(IdsPropostas, 'Proposals'[WorkItemId])),
+			        KEEPFILTERS(NOT ISBLANK('Proposals'[DataEntradaTechnicalProposal])),
+			        KEEPFILTERS('Proposals'[DataEntradaTechnicalProposal] < TODAY() + 1)
 			    )
+			RETURN
+			    IF(HASONEVALUE('TechnicalWorkItems'[WorkItemId]) && NOT ISBLANK(DataMaisAntiga),
+			        DATEDIFF(INT(DataMaisAntiga), TODAY(), DAY), BLANK())
 		formatString: #,0
 		displayFolder: 'Tabela'
 		lineageTag: fc3d7c8e-562f-542a-a605-e77f02203fb5
 
-	/// Média da idade de cards técnicos ativos distintos com data de criação válida.
+	/// Aging herdado da Proposal, por card técnico distinto; datas ausentes não entram no cálculo.
 	measure 'TT Aging médio (dias)' =
 			CALCULATE(
 			    AVERAGEX(
@@ -136,7 +151,7 @@ table _MedidasTorres
 		displayFolder: 'Indicadores'
 		lineageTag: 1e57b632-17df-5a52-816d-cac508b21d58
 
-	/// Mediana da idade dos cards ativos com data válida; apoio para diagnóstico.
+	/// Aging herdado da Proposal, por card técnico distinto; datas ausentes não entram no cálculo.
 	measure 'TT Aging mediano (dias)' =
 			CALCULATE(
 			    MEDIANX(
@@ -190,18 +205,11 @@ table _MedidasTorres
 		displayFolder: 'Validação'
 		lineageTag: 3a49188a-0da4-5af3-b5d9-e0ed403d0b00
 
-	/// Cards ativos com CreatedDate vazia ou futura, fora do aging.
+	/// Cards em acompanhamento sem data válida de entrada em Build em nenhuma proposta elegível.
 	measure 'TT Cards sem data válida' =
-			CALCULATE(
-			    [TT Cards técnicos ativos],
-			    KEEPFILTERS(
-			        FILTER(
-			            VALUES('TechnicalWorkItems'[CreatedDate]),
-			            ISBLANK('TechnicalWorkItems'[CreatedDate])
-			                || INT('TechnicalWorkItems'[CreatedDate]) > TODAY()
-			        )
-			    )
-			)
+			COALESCE(
+			    COUNTROWS(FILTER(VALUES('TechnicalWorkItems'[WorkItemId]),
+			        [TT Cards técnicos ativos] > 0 && ISBLANK([TT Idade do card (dias)]))), 0)
 		formatString: #,0
 		displayFolder: 'Validação'
 		lineageTag: f99b852e-2fcf-544d-bd65-58021b39d3dc
@@ -217,54 +225,45 @@ table _MedidasTorres
 		displayFolder: 'Tabela'
 		lineageTag: c705e6af-e84d-5376-ba5c-091370efc88d
 
-	/// Lista distinta de IDs das propostas válidas ligadas ao card; texto para tabela, não contagem.
+	/// IDs distintos somente de propostas elegíveis vinculadas ao card.
 	measure 'TT IDs de propostas relacionadas' =
-			VAR IdsPropostas =
-			    CALCULATETABLE(
-			        FILTER(
-			            VALUES('ProposalTechnicalLinks'[ProposalId]),
-			            NOT ISBLANK('ProposalTechnicalLinks'[ProposalId])
-			        ),
-			        REMOVEFILTERS('Calendario'),
-			        KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
-			        KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
-			        KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"})
-			    )
-			RETURN
-			    IF(
-			        HASONEVALUE('TechnicalWorkItems'[WorkItemId]),
-			        CONCATENATEX(IdsPropostas, 'ProposalTechnicalLinks'[ProposalId], ", ", 'ProposalTechnicalLinks'[ProposalId], ASC),
-			        BLANK()
-			    )
+			VAR IdsPropostas = CALCULATETABLE(
+			    FILTER(VALUES('ProposalTechnicalLinks'[ProposalId]), NOT ISBLANK('ProposalTechnicalLinks'[ProposalId])),
+			    REMOVEFILTERS('Calendario'),
+			    KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
+			    KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
+			    KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"}),
+			    KEEPFILTERS(NOT ISBLANK('ProposalTechnicalLinks'[TechnicalWorkItemId])),
+			    KEEPFILTERS('Proposals'[State] = "Build"),
+			KEEPFILTERS('Proposals'[CurrentBoardColumn] = "Technical Proposal"),
+			KEEPFILTERS('DimTorreTecnica'[Status mapeamento] <> "Não técnica")
+			)
+			RETURN IF(HASONEVALUE('TechnicalWorkItems'[WorkItemId]),
+			    CONCATENATEX(IdsPropostas, 'ProposalTechnicalLinks'[ProposalId], ", ", 'ProposalTechnicalLinks'[ProposalId], ASC), BLANK())
 		formatString: @
 		displayFolder: 'Tabela'
 		lineageTag: f71dbb15-2de9-5cdb-9234-77bd1c95e44c
 
-	/// Clientes distintos das propostas válidas vinculadas ao card; não confundir com AMSClient do card técnico.
+	/// Clientes distintos das propostas elegíveis relacionadas.
 	measure 'TT Clientes das propostas' =
-			VAR IdsPropostas =
-			    CALCULATETABLE(
-			        FILTER(
-			            VALUES('ProposalTechnicalLinks'[ProposalId]),
-			            NOT ISBLANK('ProposalTechnicalLinks'[ProposalId])
-			        ),
-			        REMOVEFILTERS('Calendario'),
-			        KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
-			        KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
-			        KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"})
-			    )
-			VAR ClientesVinculados =
-			    CALCULATETABLE(
-			        FILTER(VALUES('Proposals'[AMSClient]), NOT ISBLANK('Proposals'[AMSClient])),
-			        REMOVEFILTERS('Calendario'),
-			        KEEPFILTERS(TREATAS(IdsPropostas, 'Proposals'[WorkItemId]))
-			    )
-			RETURN
-			    IF(
-			        HASONEVALUE('TechnicalWorkItems'[WorkItemId]),
-			        CONCATENATEX(ClientesVinculados, 'Proposals'[AMSClient], ", ", 'Proposals'[AMSClient], ASC),
-			        BLANK()
-			    )
+			VAR IdsPropostas = CALCULATETABLE(
+			    FILTER(VALUES('ProposalTechnicalLinks'[ProposalId]), NOT ISBLANK('ProposalTechnicalLinks'[ProposalId])),
+			    REMOVEFILTERS('Calendario'),
+			    KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
+			    KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
+			    KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"}),
+			    KEEPFILTERS(NOT ISBLANK('ProposalTechnicalLinks'[TechnicalWorkItemId])),
+			    KEEPFILTERS('Proposals'[State] = "Build"),
+			KEEPFILTERS('Proposals'[CurrentBoardColumn] = "Technical Proposal"),
+			KEEPFILTERS('DimTorreTecnica'[Status mapeamento] <> "Não técnica")
+			)
+			VAR Clientes = CALCULATETABLE(
+			    FILTER(VALUES('Proposals'[AMSClient]), NOT ISBLANK('Proposals'[AMSClient])),
+			    REMOVEFILTERS('Calendario'),
+			    KEEPFILTERS(TREATAS(IdsPropostas, 'Proposals'[WorkItemId]))
+			)
+			RETURN IF(HASONEVALUE('TechnicalWorkItems'[WorkItemId]),
+			    CONCATENATEX(Clientes, 'Proposals'[AMSClient], ", ", 'Proposals'[AMSClient], ASC), BLANK())
 		formatString: @
 		displayFolder: 'Tabela'
 		lineageTag: 63fd0b91-0b10-5c82-badc-28ba890a4d04
@@ -313,6 +312,29 @@ table _MedidasTorres
 		formatString: 0.0
 		displayFolder: 'Gráficos'
 		lineageTag: 8fa36976-bc79-5ad2-bd89-29fd770fb74a
+
+	measure 'TT Limite aging (dias)' =
+			SELECTEDVALUE('LimiteAgingTorres'[Dias], 30)
+		formatString: #,0
+		displayFolder: 'Apoio'
+		lineageTag: 1fb79766-6464-53d6-85d8-f54e1fa8f6c3
+
+	/// Contagem distinta de cards com aging herdado estritamente maior que o limite escolhido.
+	measure 'TT Cards acima do limite' =
+			VAR Limite = [TT Limite aging (dias)]
+			RETURN COALESCE(COUNTROWS(
+			    FILTER(VALUES('TechnicalWorkItems'[WorkItemId]),
+			        VAR Dias = [TT Idade do card (dias)]
+			        RETURN [TT Cards técnicos ativos] > 0 && NOT ISBLANK(Dias) && Dias > Limite
+			    )), 0)
+		formatString: #,0
+		displayFolder: 'Gráficos'
+		lineageTag: f4fa5a96-6c19-58b4-a14b-4dc073d6511a
+
+	measure 'TT Título limite aging' =
+			"Cards com aging > " & FORMAT([TT Limite aging (dias)], "0") & " dias"
+		displayFolder: 'Apoio'
+		lineageTag: d20126a4-3410-59fa-a796-f1df3b29fd70
 
 	column Placeholder
 		dataType: string

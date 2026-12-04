@@ -1,0 +1,14 @@
+/// Parâmetro desconectado; afeta somente o gráfico de aging acima do limite.
+table LimiteAgingTorres
+	lineageTag: 0b306239-611a-58f6-959f-164e47719cef
+
+	column Dias
+		dataType: int64
+		formatString: 0
+		lineageTag: 4331df2a-2f29-5458-8781-7a5e70e61b2b
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition LimiteAgingTorres = calculated
+		mode: import
+		source = GENERATESERIES(0, 365, 1)

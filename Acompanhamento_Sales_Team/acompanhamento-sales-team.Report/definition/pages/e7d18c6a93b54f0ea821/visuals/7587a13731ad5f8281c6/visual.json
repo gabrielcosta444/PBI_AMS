@@ -83,21 +83,6 @@
                       "Entity": "TechnicalWorkItems"
                     }
                   },
-                  "Property": "State"
-                }
-              },
-              "queryRef": "TechnicalWorkItems.State",
-              "nativeQueryRef": "State",
-              "displayName": "State"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "TechnicalWorkItems"
-                    }
-                  },
                   "Property": "AssignedToUserName"
                 }
               },
@@ -117,8 +102,8 @@
                 }
               },
               "queryRef": "_MedidasTorres.TT Idade do card (dias)",
-              "nativeQueryRef": "Idade (dias)",
-              "displayName": "Idade (dias)"
+              "nativeQueryRef": "Aging (dias)",
+              "displayName": "Aging (dias)"
             },
             {
               "field": {
@@ -364,7 +349,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cards técnicos ativos'"
+                  "Value": "'Cards técnicos em acompanhamento'"
                 }
               }
             },
@@ -456,14 +441,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Uma linha por card · propostas e clientes relacionados'"
+                  "Value": "'Aging comercial · propostas em Technical Proposal'"
                 }
               }
             },

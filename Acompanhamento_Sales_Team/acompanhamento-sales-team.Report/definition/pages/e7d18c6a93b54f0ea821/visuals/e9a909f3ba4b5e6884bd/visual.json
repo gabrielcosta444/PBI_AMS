@@ -6,7 +6,7 @@
     "y": 106,
     "z": 19000,
     "height": 122,
-    "width": 250,
+    "width": 305,
     "tabOrder": 19000
   },
   "visual": {
@@ -169,7 +169,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cards ativos'"
+                  "Value": "'Cards em acompanhamento'"
                 }
               }
             },

@@ -27,5 +27,7 @@ ref table DimTorreTecnica
 ref table _MedidasTorres
 ref table SeletorPeriodoEvolucao
 
+ref table LimiteAgingTorres
+
 ref cultureInfo pt-BR
 

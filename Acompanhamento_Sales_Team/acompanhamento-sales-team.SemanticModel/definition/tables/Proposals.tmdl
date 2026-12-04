@@ -363,6 +363,21 @@ table Proposals
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Aproximação: entrada no período vigente de Build, somente na coluna atual Technical Proposal.
+	column DataEntradaTechnicalProposal =
+			IF(
+			    'Proposals'[State] = "Build" && 'Proposals'[CurrentBoardColumn] = "Technical Proposal",
+			    MAXX(
+			        FILTER(RELATEDTABLE('ProposalStateHistory'),
+			            'ProposalStateHistory'[State] = "Build" && 'ProposalStateHistory'[EmAndamento] = TRUE()),
+			        'ProposalStateHistory'[DataEntrada]
+			    ), BLANK()
+			)
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: 95efa4a7-c286-502b-bc9b-6baf2aa02ce6
+
 	partition Proposals = m
 		mode: import
 		source =
