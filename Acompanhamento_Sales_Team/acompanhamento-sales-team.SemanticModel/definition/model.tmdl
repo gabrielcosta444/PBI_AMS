@@ -32,5 +32,7 @@ ref table LimiteAgingTorres
 ref table DimTorreVinculada
 ref table ProposalTowerLinks
 
+ref table LimiteSemAvanco
+
 ref cultureInfo pt-BR
 

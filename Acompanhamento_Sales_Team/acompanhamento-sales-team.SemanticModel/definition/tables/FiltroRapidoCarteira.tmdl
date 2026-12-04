@@ -113,7 +113,7 @@ table FiltroRapidoCarteira
 			VAR SemAvanco =
 			    EtapaAntesAprovacao
 			        && NOT ISBLANK(DataAlteracaoEtapa)
-			        && DATEVALUE(DataAlteracaoEtapa) < Hoje - 15
+			        && DATEVALUE(DataAlteracaoEtapa) < Hoje - [CG Limite sem avanço (dias)]
 			
 			VAR VencimentoProximo =
 			    EtapaAntesAprovacao
@@ -166,6 +166,27 @@ table FiltroRapidoCarteira
 		formatString: #,0
 		displayFolder: 'Carteira e Gargalos\Apoio UI'
 		lineageTag: ff50020f-258a-4828-91a5-331b1ebcb93b
+
+	/// Limite em dias corridos, independente dos filtros de aging das Torres Técnicas.
+	measure 'CG Limite sem avanço (dias)' = SELECTEDVALUE('LimiteSemAvanco'[Dias], 15)
+		formatString: 0
+		displayFolder: 'Carteira e Gargalos\Apoio UI'
+		lineageTag: 0d5343f0-2054-4f8e-b90b-c5b4e407f573
+
+	/// Usa exatamente a mesma contagem do botão Sem avanço, qualquer que seja a opção rápida selecionada.
+	measure 'CG Sem avanço dinâmico' =
+			CALCULATE(
+			    [CG Contagem do filtro rápido],
+			    REMOVEFILTERS('FiltroRapidoCarteira'),
+			    'FiltroRapidoCarteira'[Opção] = "Sem avanço"
+			)
+		formatString: #,0
+		displayFolder: 'Carteira e Gargalos\Apoio UI'
+		lineageTag: b6c432ba-7e1e-4285-b3e2-0a6f3bb2300d
+
+	measure 'CG Título sem avanço' = "Sem avanço > " & FORMAT([CG Limite sem avanço (dias)], "0") & " dias"
+		displayFolder: 'Carteira e Gargalos\Apoio UI'
+		lineageTag: 76c1e33b-99a2-43a0-95f8-c6df82b9ea1d
 
 	column Opção
 		dataType: string

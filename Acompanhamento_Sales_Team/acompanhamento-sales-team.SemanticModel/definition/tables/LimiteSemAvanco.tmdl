@@ -1,0 +1,14 @@
+/// Parâmetro desconectado para o KPI e o filtro rápido Sem avanço.
+table LimiteSemAvanco
+	lineageTag: 8de36264-97ef-4b4f-a5e7-c963330a11e9
+
+	column Dias
+		dataType: int64
+		formatString: 0
+		lineageTag: c43dff67-2b73-4eb9-b8c6-bda501e7fdac
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition LimiteSemAvanco = calculated
+		mode: import
+		source = GENERATESERIES(0, 365, 1)

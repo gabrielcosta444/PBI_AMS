@@ -23,11 +23,11 @@
                       "Entity": "FiltroRapidoCarteira"
                     }
                   },
-                  "Property": "CG Sem avanço >15 dias"
+                  "Property": "CG Sem avanço dinâmico"
                 }
               },
-              "queryRef": "FiltroRapidoCarteira.CG Sem avanço >15 dias",
-              "nativeQueryRef": "CG Sem avanço >15 dias"
+              "queryRef": "FiltroRapidoCarteira.CG Sem avanço dinâmico",
+              "nativeQueryRef": "CG Sem avanço dinâmico"
             }
           ]
         }
@@ -168,8 +168,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Sem avanço > 15 dias'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FiltroRapidoCarteira"
+                    }
+                  },
+                  "Property": "CG Título sem avanço"
                 }
               }
             },
