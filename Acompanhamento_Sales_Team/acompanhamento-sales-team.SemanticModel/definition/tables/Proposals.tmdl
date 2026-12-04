@@ -355,17 +355,27 @@ table Proposals
 
 		annotation SummarizationSetBy = User
 
+	column CurrentBoardColumn
+		dataType: string
+		lineageTag: 3d959c6c-394d-4884-bd8f-b6d02c7fbfa6
+		summarizeBy: none
+		sourceColumn: CurrentBoardColumn
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Proposals = m
 		mode: import
 		source =
 				let
 				    Fonte = PowerPlatform.Dataflows(null),
 				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
-				    #"ee4dc9af-9392-4a69-b183-bc4d97f16312" = Workspaces{[workspaceId="ee4dc9af-9392-4a69-b183-bc4d97f16312"]}[Data],
-				    #"a2146cf5-2069-49b7-ac14-5e90241faa15" = #"ee4dc9af-9392-4a69-b183-bc4d97f16312"{[dataflowId="a2146cf5-2069-49b7-ac14-5e90241faa15"]}[Data],
-				    Proposals_ = #"a2146cf5-2069-49b7-ac14-5e90241faa15"{[entity="Proposals",version=""]}[Data]
+				    Workspace = Workspaces{[workspaceId="ee4dc9af-9392-4a69-b183-bc4d97f16312"]}[Data],
+				    Dataflow = Workspace{[dataflowId="f64af376-3174-4dc4-90a4-afc3ec72cd16"]}[Data],
+				    Proposals = Dataflow{[entity="Proposals", version=""]}[Data]
 				in
-				    Proposals_
+				    Proposals
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
 

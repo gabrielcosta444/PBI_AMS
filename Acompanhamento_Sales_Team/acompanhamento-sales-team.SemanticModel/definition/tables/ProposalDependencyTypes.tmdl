@@ -26,11 +26,11 @@ table ProposalDependencyTypes
 				let
 				    Fonte = PowerPlatform.Dataflows(null),
 				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
-				    #"ee4dc9af-9392-4a69-b183-bc4d97f16312" = Workspaces{[workspaceId="ee4dc9af-9392-4a69-b183-bc4d97f16312"]}[Data],
-				    #"a2146cf5-2069-49b7-ac14-5e90241faa15" = #"ee4dc9af-9392-4a69-b183-bc4d97f16312"{[dataflowId="a2146cf5-2069-49b7-ac14-5e90241faa15"]}[Data],
-				    ProposalDependencyTypes_ = #"a2146cf5-2069-49b7-ac14-5e90241faa15"{[entity="ProposalDependencyTypes",version=""]}[Data]
+				    Workspace = Workspaces{[workspaceId="ee4dc9af-9392-4a69-b183-bc4d97f16312"]}[Data],
+				    Dataflow = Workspace{[dataflowId="f64af376-3174-4dc4-90a4-afc3ec72cd16"]}[Data],
+				    ProposalDependencyTypes = Dataflow{[entity="ProposalDependencyTypes", version=""]}[Data]
 				in
-				    ProposalDependencyTypes_
+				    ProposalDependencyTypes
 
 	annotation PBI_NavigationStepName = Navegação
 
