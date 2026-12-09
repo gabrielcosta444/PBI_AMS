@@ -375,8 +375,8 @@ table Proposals
 			)
 		dataType: dateTime
 		formatString: General Date
-		summarizeBy: none
 		lineageTag: 95efa4a7-c286-502b-bc9b-6baf2aa02ce6
+		summarizeBy: none
 
 	partition Proposals = m
 		mode: import

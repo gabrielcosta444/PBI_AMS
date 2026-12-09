@@ -12,3 +12,4 @@ table LimiteAgingTorres
 	partition LimiteAgingTorres = calculated
 		mode: import
 		source = GENERATESERIES(0, 365, 1)
+

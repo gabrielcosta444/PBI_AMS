@@ -36,3 +36,4 @@ table ProposalTowerLinks
 				        && [@Status] <> "Não técnica" && NOT ISBLANK([@Torre])),
 				    "ProposalId", [@ProposalId],
 				    "Torre técnica vinculada", [@Torre]))
+

@@ -26,12 +26,9 @@ ref table FiltroRapidoCarteira
 ref table DimTorreTecnica
 ref table _MedidasTorres
 ref table SeletorPeriodoEvolucao
-
 ref table LimiteAgingTorres
-
 ref table DimTorreVinculada
 ref table ProposalTowerLinks
-
 ref table LimiteSemAvanco
 
 ref cultureInfo pt-BR

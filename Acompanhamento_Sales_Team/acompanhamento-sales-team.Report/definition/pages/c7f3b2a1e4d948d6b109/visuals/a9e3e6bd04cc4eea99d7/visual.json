@@ -5,8 +5,8 @@
     "x": 1445,
     "y": 115,
     "z": 41000,
-    "width": 83,
     "height": 33,
+    "width": 83,
     "tabOrder": 41000
   },
   "visual": {
@@ -114,7 +114,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "15L"
+                                "Value": "35L"
                               }
                             }
                           ]

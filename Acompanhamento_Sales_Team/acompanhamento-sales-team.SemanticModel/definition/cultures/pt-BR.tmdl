@@ -484,19 +484,7 @@ cultureInfo pt-BR
 			          "ConceptualProperty": "TT Tempo médio no State atual (dias)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Média de dias": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_medidastorres.tt_idade_do_card_dias": {
 			      "Definition": {
@@ -508,7 +496,7 @@ cultureInfo pt-BR
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Idade (dias)": {
+			          "Aging (dias)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -673,19 +661,7 @@ cultureInfo pt-BR
 			          "ConceptualProperty": "State"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "State": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "technicalworkitems.assignedtousername": {
 			      "Definition": {
@@ -740,6 +716,27 @@ cultureInfo pt-BR
 			      "Terms": [
 			        {
 			          "Torre": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_medidastorres.tt_cards_acima_do_limite": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_MedidasTorres",
+			          "ConceptualProperty": "TT Cards acima do limite"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cards": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

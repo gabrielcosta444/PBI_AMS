@@ -17,3 +17,4 @@ table DimTorreVinculada
 				        "Torre técnica vinculada", COALESCE('DimTorreTecnica'[Torre técnica], "Não identificado")
 				    )
 				)
+
