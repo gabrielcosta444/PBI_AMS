@@ -4,13 +4,13 @@
   "position": {
     "x": 307,
     "y": 490,
-    "z": 202,
+    "z": 10000,
     "width": 785,
     "height": 231,
-    "tabOrder": 202
+    "tabOrder": 10000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "barChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "TechnicalWorkItems"
+                      "Entity": "DimTorreTecnica"
                     }
                   },
-                  "Property": "State"
+                  "Property": "Torre técnica"
                 }
               },
-              "queryRef": "TechnicalWorkItems.State",
-              "nativeQueryRef": "State",
+              "queryRef": "DimTorreTecnica.Torre técnica",
+              "nativeQueryRef": "Torre técnica",
               "active": true
             }
           ]
@@ -42,12 +42,12 @@
                       "Entity": "_MedidasTorres"
                     }
                   },
-                  "Property": "TT Tempo médio no State atual (dias)"
+                  "Property": "TT Cards acima do limite"
                 }
               },
-              "queryRef": "_MedidasTorres.TT Tempo médio no State atual (dias)",
-              "nativeQueryRef": "Média de dias",
-              "displayName": "Média de dias"
+              "queryRef": "_MedidasTorres.TT Cards acima do limite",
+              "nativeQueryRef": "Cards",
+              "displayName": "Cards"
             }
           ]
         },
@@ -80,6 +80,20 @@
               },
               "queryRef": "_MedidasTorres.TT Aging médio (dias)",
               "nativeQueryRef": "TT Aging médio (dias)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Cards sem data válida"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Cards sem data válida",
+              "nativeQueryRef": "TT Cards sem data válida"
             }
           ]
         }
@@ -94,13 +108,13 @@
                     "Entity": "_MedidasTorres"
                   }
                 },
-                "Property": "TT Tempo médio no State atual (dias)"
+                "Property": "TT Cards acima do limite"
               }
             },
             "direction": "Descending"
           }
         ],
-        "isDefaultSort": true
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -345,8 +359,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Tempo médio no State atual'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Título limite aging"
                 }
               }
             },
@@ -438,7 +457,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

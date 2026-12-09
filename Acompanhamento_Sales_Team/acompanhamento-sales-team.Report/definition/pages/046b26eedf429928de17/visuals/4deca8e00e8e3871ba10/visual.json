@@ -4,13 +4,13 @@
   "position": {
     "x": 307,
     "y": 305,
-    "z": 5000,
+    "z": 12000,
     "height": 350,
     "width": 786,
-    "tabOrder": 5000
+    "tabOrder": 12000
   },
   "visual": {
-    "visualType": "barChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -47,6 +47,26 @@
               },
               "queryRef": "_Medidas.Carteira atual (% por State)",
               "nativeQueryRef": "Carteira atual (% por State)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Proposals"
+                        }
+                      },
+                      "Property": "OrdemState"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(Proposals.OrdemState)",
+              "nativeQueryRef": "Ordem da etapa",
+              "displayName": "Ordem da etapa"
             }
           ]
         },
@@ -73,19 +93,23 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Aggregation": {
                 "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Medidas"
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Proposals"
+                      }
+                    },
+                    "Property": "OrdemState"
                   }
                 },
-                "Property": "Carteira atual"
+                "Function": 3
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -254,6 +278,13 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'OutsideEnd'"
                 }
               }
             }
@@ -447,35 +478,81 @@
             "Property": "State"
           }
         },
-        "type": "Categorical"
-      },
-      {
-        "name": "6a560522476c4c447a7d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "Proposals",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "State"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'New'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Next'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Triage'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Planning'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Build'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Approval'"
+                        }
+                      }
+                    ]
+                  ]
+                }
               }
-            },
-            "Property": "Carteira atual (% por State)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "221627d5c4038b34cb3b",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Carteira atual"
-          }
-        },
-        "type": "Advanced"
+            }
+          ]
+        }
       }
     ]
   }

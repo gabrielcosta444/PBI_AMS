@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["CardFields","ProposalDependencyTypes","Proposals","ProposalStateHistory","ProposalTechnicalLinks","TechnicalWorkItems","_UX_UI"]
+annotation PBI_QueryOrder = ["CardFields","ProposalDependencyTypes","Proposals","ProposalStateHistory","ProposalTechnicalLinks","TechnicalWorkItems"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -33,6 +33,8 @@ ref table DimTorreVinculada
 ref table ProposalTowerLinks
 
 ref table LimiteSemAvanco
+
+ref table _UX_UI
 
 ref cultureInfo pt-BR
 

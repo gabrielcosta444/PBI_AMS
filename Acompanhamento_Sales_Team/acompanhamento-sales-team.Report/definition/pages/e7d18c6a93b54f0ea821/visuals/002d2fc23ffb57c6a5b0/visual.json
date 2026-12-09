@@ -4,10 +4,10 @@
   "position": {
     "x": 1108,
     "y": 490,
-    "z": 203,
+    "z": 11000,
     "width": 786,
     "height": 231,
-    "tabOrder": 203
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "barChart",
@@ -362,7 +362,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aging por torre'"
+                  "Value": "'Aging médio por torre'"
                 }
               }
             },
@@ -461,7 +461,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Média de idade dos cards ativos · dias'"
+                  "Value": "'Dias desde entrada da proposta em Build'"
                 }
               }
             },

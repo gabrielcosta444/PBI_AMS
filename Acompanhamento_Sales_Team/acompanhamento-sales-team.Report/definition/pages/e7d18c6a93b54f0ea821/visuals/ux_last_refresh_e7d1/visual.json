@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_UX_UI.Última atualização do relatório",
-              "nativeQueryRef": "Última atualização do relatório"
+              "nativeQueryRef": "Última atualização do relatório",
+              "displayName": "Referência dos dados"
             }
           ]
         }

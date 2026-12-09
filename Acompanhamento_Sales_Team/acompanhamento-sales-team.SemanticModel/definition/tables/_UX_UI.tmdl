@@ -2,24 +2,32 @@
 table _UX_UI
 	lineageTag: 5c1fc6b2-1cbe-4c70-b1ea-5405cb8e8b9d
 
-	measure 'Última atualização do relatório' = NOW()
+	measure 'Última atualização do relatório' =
+			CALCULATE(
+			    MAX('ProposalStateHistory'[DataReferencia]),
+			    REMOVEFILTERS()
+			)
 		formatString: dd/MM/yyyy HH:mm
 		displayFolder: 'UX UI'
 		lineageTag: a02152f6-65d8-4b91-9294-949f4b03d9f2
 
 	measure 'Link da proposta no DevOps' =
-			"https://dev.azure.com/tfsams/ArcelorMittal%20Sistemas/_workitems/edit/"
-				& FORMAT(SELECTEDVALUE('Proposals'[WorkItemId]), "0")
-		formatString: 
-		dataCategory: webUrl
+			VAR Id = SELECTEDVALUE('Proposals'[WorkItemId])
+			RETURN
+			    IF(
+			        NOT ISBLANK(Id),
+			        "https://dev.azure.com/tfsams/ArcelorMittal%20Sistemas/_workitems/edit/" & FORMAT(Id, "0")
+			    )
 		displayFolder: 'UX UI'
 		lineageTag: 72545b5d-4b95-4fa8-bc35-1fd8a8efc20f
 
 	measure 'Link do card técnico no DevOps' =
-			"https://dev.azure.com/tfsams/ArcelorMittal%20Sistemas/_workitems/edit/"
-				& FORMAT(SELECTEDVALUE('TechnicalWorkItems'[WorkItemId]), "0")
-		formatString: 
-		dataCategory: webUrl
+			VAR Id = SELECTEDVALUE('TechnicalWorkItems'[WorkItemId])
+			RETURN
+			    IF(
+			        NOT ISBLANK(Id),
+			        "https://dev.azure.com/tfsams/ArcelorMittal%20Sistemas/_workitems/edit/" & FORMAT(Id, "0")
+			    )
 		displayFolder: 'UX UI'
 		lineageTag: 02b7df0f-7335-45d4-b42f-f2e0c348c321
 

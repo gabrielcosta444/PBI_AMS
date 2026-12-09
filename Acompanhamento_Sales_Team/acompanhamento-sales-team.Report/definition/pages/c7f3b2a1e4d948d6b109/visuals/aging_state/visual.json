@@ -4,10 +4,10 @@
   "position": {
     "x": 309,
     "y": 248,
-    "z": 200,
+    "z": 8000,
     "width": 773,
     "height": 252,
-    "tabOrder": 200
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "hundredPercentStackedBarChart",
@@ -221,8 +221,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -765,8 +764,7 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
+        }
       }
     ]
   }

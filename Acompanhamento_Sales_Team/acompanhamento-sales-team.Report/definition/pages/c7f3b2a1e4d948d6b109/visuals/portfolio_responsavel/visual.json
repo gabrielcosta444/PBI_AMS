@@ -4,10 +4,10 @@
   "position": {
     "x": 309,
     "y": 515,
-    "z": 202,
+    "z": 10000,
     "height": 257,
     "width": 773,
-    "tabOrder": 202
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "barChart",
@@ -446,37 +446,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "41d73a81e0f433aa66f9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Proposals"
-              }
-            },
-            "Property": "AssignedToUserName"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "cdecdab289974c7ce2ac",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Propostas abertas"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
