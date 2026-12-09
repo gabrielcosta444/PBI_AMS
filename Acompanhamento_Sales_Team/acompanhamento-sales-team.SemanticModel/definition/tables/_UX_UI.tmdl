@@ -47,8 +47,7 @@ table _UX_UI
 		lineageTag: c34888f2-cc8d-4118-9d44-783e3a037c53
 
 	/// Formatação por situação; não altera os dados.
-	measure 'CG Cor prazo' =
-			SWITCH([CG Situação do prazo], "Vencido", "#B12F36", "Próximo", "#B85A16", "#74717A")
+	measure 'CG Cor prazo' = SWITCH([CG Situação do prazo], "Vencido", "#B12F36", "Próximo", "#B85A16", "#74717A")
 		displayFolder: 'UX UI\Tabelas'
 		lineageTag: 71f34801-b3f3-41d5-a824-cd246cce4332
 
@@ -78,3 +77,4 @@ table _UX_UI
 	partition _UX_UI = calculated
 		mode: import
 		source = DATATABLE("Auxiliar", INTEGER, {{1}})
+

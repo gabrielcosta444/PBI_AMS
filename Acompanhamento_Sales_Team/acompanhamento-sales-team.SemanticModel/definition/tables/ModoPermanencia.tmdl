@@ -20,6 +20,7 @@ table ModoPermanencia
 			RETURN IF([CG Modo permanência] = "Qtd.", Qtd, DIVIDE(100.0 * Qtd, [CG Total faixas permanência]))
 		displayFolder: 'Permanência por State'
 		lineageTag: 447147c2-30af-4d0f-aa27-247ab6127529
+
 		formatStringDefinition = IF([CG Modo permanência] = "Qtd.", "#,0", "0.0\%")
 
 	measure 'CG Faixa 2' =
@@ -27,6 +28,7 @@ table ModoPermanencia
 			RETURN IF([CG Modo permanência] = "Qtd.", Qtd, DIVIDE(100.0 * Qtd, [CG Total faixas permanência]))
 		displayFolder: 'Permanência por State'
 		lineageTag: 5a40f886-6a39-458f-a9d4-adceead4ec04
+
 		formatStringDefinition = IF([CG Modo permanência] = "Qtd.", "#,0", "0.0\%")
 
 	measure 'CG Faixa 3' =
@@ -34,6 +36,7 @@ table ModoPermanencia
 			RETURN IF([CG Modo permanência] = "Qtd.", Qtd, DIVIDE(100.0 * Qtd, [CG Total faixas permanência]))
 		displayFolder: 'Permanência por State'
 		lineageTag: b3c8dc06-1c35-409a-9214-e791fb3ef820
+
 		formatStringDefinition = IF([CG Modo permanência] = "Qtd.", "#,0", "0.0\%")
 
 	measure 'CG Faixa 4' =
@@ -41,6 +44,7 @@ table ModoPermanencia
 			RETURN IF([CG Modo permanência] = "Qtd.", Qtd, DIVIDE(100.0 * Qtd, [CG Total faixas permanência]))
 		displayFolder: 'Permanência por State'
 		lineageTag: 4ed48c4f-64b4-43f6-8a84-fac60912273d
+
 		formatStringDefinition = IF([CG Modo permanência] = "Qtd.", "#,0", "0.0\%")
 
 	measure 'CG Faixa 5' =
@@ -48,6 +52,7 @@ table ModoPermanencia
 			RETURN IF([CG Modo permanência] = "Qtd.", Qtd, DIVIDE(100.0 * Qtd, [CG Total faixas permanência]))
 		displayFolder: 'Permanência por State'
 		lineageTag: 001d718b-2364-4da2-8298-aaaca2284fb1
+
 		formatStringDefinition = IF([CG Modo permanência] = "Qtd.", "#,0", "0.0\%")
 
 	column Modo
@@ -68,3 +73,4 @@ table ModoPermanencia
 	partition ModoPermanencia = calculated
 		mode: import
 		source = DATATABLE("Modo", STRING, "Ordem", INTEGER, {{"Qtd.", 1}, {"%", 2}})
+

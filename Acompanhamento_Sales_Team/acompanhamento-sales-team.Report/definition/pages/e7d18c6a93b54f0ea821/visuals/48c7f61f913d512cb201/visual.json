@@ -5,8 +5,8 @@
     "x": 307,
     "y": 244,
     "z": 8000,
-    "width": 785,
     "height": 231,
+    "width": 785,
     "tabOrder": 8000
   },
   "visual": {
@@ -27,7 +27,42 @@
                 }
               },
               "queryRef": "DimTorreTecnica.Torre técnica",
-              "nativeQueryRef": "Torre técnica"
+              "nativeQueryRef": "Torre técnica",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Cards técnicos ativos"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Cards técnicos ativos",
+              "nativeQueryRef": "Total ativo",
+              "displayName": "Total ativo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Taxa de bloqueio"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Taxa de bloqueio",
+              "nativeQueryRef": "Taxa de bloqueio",
+              "displayName": "Taxa de bloqueio"
             }
           ]
         },
@@ -77,40 +112,6 @@
               "queryRef": "_MedidasTorres.TT Cards sem status de bloqueio",
               "nativeQueryRef": "Não informado",
               "displayName": "Não informado"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Cards técnicos ativos"
-                }
-              },
-              "queryRef": "_MedidasTorres.TT Cards técnicos ativos",
-              "nativeQueryRef": "Total ativo",
-              "displayName": "Total ativo"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Taxa de bloqueio"
-                }
-              },
-              "queryRef": "_MedidasTorres.TT Taxa de bloqueio",
-              "nativeQueryRef": "Taxa de bloqueio",
-              "displayName": "Taxa de bloqueio"
             }
           ]
         }

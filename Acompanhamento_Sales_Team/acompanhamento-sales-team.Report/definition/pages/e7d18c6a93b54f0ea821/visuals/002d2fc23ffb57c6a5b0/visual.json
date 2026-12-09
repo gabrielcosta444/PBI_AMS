@@ -5,8 +5,8 @@
     "x": 1108,
     "y": 490,
     "z": 11000,
-    "width": 786,
     "height": 231,
+    "width": 786,
     "tabOrder": 11000
   },
   "visual": {
@@ -27,26 +27,8 @@
                 }
               },
               "queryRef": "DimTorreTecnica.Torre técnica",
-              "nativeQueryRef": "Torre técnica"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Aging médio (dias)"
-                }
-              },
-              "queryRef": "_MedidasTorres.TT Aging médio (dias)",
-              "nativeQueryRef": "Média (dias)",
-              "displayName": "Média (dias)"
+              "nativeQueryRef": "Torre técnica",
+              "active": true
             }
           ]
         },
@@ -96,6 +78,25 @@
               "queryRef": "_MedidasTorres.TT Cards sem data válida",
               "nativeQueryRef": "Sem data válida",
               "displayName": "Sem data válida"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Aging médio (dias)"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Aging médio (dias)",
+              "nativeQueryRef": "Média (dias)",
+              "displayName": "Média (dias)"
             }
           ]
         }

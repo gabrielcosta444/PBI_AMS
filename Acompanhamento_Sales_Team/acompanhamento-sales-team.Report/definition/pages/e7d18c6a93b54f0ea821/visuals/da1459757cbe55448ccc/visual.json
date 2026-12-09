@@ -5,8 +5,8 @@
     "x": 1108,
     "y": 244,
     "z": 9000,
-    "width": 786,
     "height": 231,
+    "width": 786,
     "tabOrder": 9000
   },
   "visual": {
@@ -27,26 +27,8 @@
                 }
               },
               "queryRef": "DimTorreTecnica.Torre técnica",
-              "nativeQueryRef": "Torre técnica"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Propostas impactadas"
-                }
-              },
-              "queryRef": "_MedidasTorres.TT Propostas impactadas",
-              "nativeQueryRef": "Propostas vinculadas",
-              "displayName": "Propostas vinculadas"
+              "nativeQueryRef": "Torre técnica",
+              "active": true
             }
           ]
         },
@@ -66,6 +48,25 @@
               "queryRef": "_MedidasTorres.TT Propostas com cards bloqueados",
               "nativeQueryRef": "Com card bloqueado",
               "displayName": "Com card bloqueado"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Propostas impactadas"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Propostas impactadas",
+              "nativeQueryRef": "Propostas vinculadas",
+              "displayName": "Propostas vinculadas"
             }
           ]
         }

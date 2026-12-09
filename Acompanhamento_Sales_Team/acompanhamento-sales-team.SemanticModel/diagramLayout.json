@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 298.39999389648438,
-        "y": 76.800003051757813
+        "x": 298,
+        "y": 77
       },
       "nodes": [
         {
@@ -173,6 +173,84 @@
           "nodeLineageTag": "e3b4ef31-3a29-4d14-9843-4e7f1ed5e8af",
           "size": {
             "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3753.0651395005693,
+            "y": 316.37936749809739
+          },
+          "nodeIndex": "_UX_UI",
+          "nodeLineageTag": "5c1fc6b2-1cbe-4c70-b1ea-5405cb8e8b9d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3519.0651395005693,
+            "y": 316.37936749809739
+          },
+          "nodeIndex": "DimTorreVinculada",
+          "nodeLineageTag": "15697221-f65e-4914-8aa7-03a980a693ad",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4037.0651395005693,
+            "y": 366.37936749809739
+          },
+          "nodeIndex": "LimiteAgingTorres",
+          "nodeLineageTag": "0b306239-611a-58f6-959f-164e47719cef",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4321.06513950057,
+            "y": 366.37936749809739
+          },
+          "nodeIndex": "LimiteSemAvanco",
+          "nodeLineageTag": "8de36264-97ef-4b4f-a5e7-c963330a11e9",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4605.06513950057,
+            "y": 316.37936749809739
+          },
+          "nodeIndex": "ModoPermanencia",
+          "nodeLineageTag": "ed08c577-8af2-4bf8-b048-7b066b990747",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3235.0651395005693,
+            "y": 352.37936749809739
+          },
+          "nodeIndex": "ProposalTowerLinks",
+          "nodeLineageTag": "03bd72b5-87a5-4498-aae4-93411ea95a5b",
+          "size": {
+            "height": 128,
             "width": 234
           },
           "zIndex": 0

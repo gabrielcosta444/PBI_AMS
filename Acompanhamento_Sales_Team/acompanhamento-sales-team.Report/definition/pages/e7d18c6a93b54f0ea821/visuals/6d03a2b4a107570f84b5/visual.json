@@ -5,8 +5,8 @@
     "x": 307,
     "y": 490,
     "z": 10000,
-    "width": 785,
     "height": 231,
+    "width": 785,
     "tabOrder": 10000
   },
   "visual": {
@@ -29,25 +29,6 @@
               "queryRef": "DimTorreTecnica.Torre técnica",
               "nativeQueryRef": "Torre técnica",
               "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Cards acima do limite"
-                }
-              },
-              "queryRef": "_MedidasTorres.TT Cards acima do limite",
-              "nativeQueryRef": "Cards",
-              "displayName": "Cards"
             }
           ]
         },
@@ -96,6 +77,25 @@
               "nativeQueryRef": "TT Cards sem data válida"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Cards acima do limite"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Cards acima do limite",
+              "nativeQueryRef": "Cards",
+              "displayName": "Cards"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -113,8 +113,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
