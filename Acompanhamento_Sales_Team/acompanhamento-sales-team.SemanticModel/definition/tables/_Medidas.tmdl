@@ -226,7 +226,7 @@ table _Medidas
 			    [Carteira atual],
 			    CALCULATE(
 			        [Carteira atual],
-			        REMOVEFILTERS('Proposals'[State])
+			        REMOVEFILTERS('Proposals'[State], 'Proposals'[OrdemState])
 			    )
 			)
 		formatString: 0.0%

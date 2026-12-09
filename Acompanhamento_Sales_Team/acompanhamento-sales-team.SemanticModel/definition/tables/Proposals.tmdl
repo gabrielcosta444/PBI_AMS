@@ -30,6 +30,7 @@ table Proposals
 
 	column State
 		dataType: string
+		sortByColumn: OrdemState
 		displayFolder: 'Visão Geral'
 		lineageTag: f69bb2a6-8a6e-4050-877d-49b51dfb4a20
 		summarizeBy: none
@@ -338,12 +339,13 @@ table Proposals
 
 		annotation SummarizationSetBy = Automatic
 
-	column OrdemState = SWITCH([State], "New", 1, "Next", 2, "Triage", 3, "Planning", 4, "Build", 5, "Approval", 6, "Closed", 7, 99)
+	column OrdemState
 		dataType: int64
 		isHidden
 		formatString: 0
 		lineageTag: 3db75a45-8a19-440f-8f0e-703899b42df4
 		summarizeBy: none
+		sourceColumn: OrdemState
 
 		annotation SummarizationSetBy = User
 
@@ -392,9 +394,15 @@ table Proposals
 				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
 				    Workspace = Workspaces{[workspaceId="ee4dc9af-9392-4a69-b183-bc4d97f16312"]}[Data],
 				    Dataflow = Workspace{[dataflowId="f64af376-3174-4dc4-90a4-afc3ec72cd16"]}[Data],
-				    Proposals = Dataflow{[entity="Proposals", version=""]}[Data]
+				    Proposals = Dataflow{[entity="Proposals", version=""]}[Data],
+				    OrdemPorState = [NEW=1, NEXT=2, TRIAGE=3, PLANNING=4, BUILD=5, APPROVAL=6, CLOSED=7],
+				    ComOrdemState = Table.AddColumn(
+				        Proposals, "OrdemState",
+				        each if [State] = null then 99 else Record.FieldOrDefault(OrdemPorState, Text.Upper(Text.From([State]), "en-US"), 99),
+				        Int64.Type
+				    )
 				in
-				    Proposals
+				    ComOrdemState
 
 	annotation PBI_ResultType = Table
 

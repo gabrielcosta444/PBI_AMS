@@ -251,23 +251,19 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Column": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Proposals"
-                      }
-                    },
-                    "Property": "OrdemState"
+                  "SourceRef": {
+                    "Entity": "Proposals"
                   }
                 },
-                "Function": 3
+                "Property": "State"
               }
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
