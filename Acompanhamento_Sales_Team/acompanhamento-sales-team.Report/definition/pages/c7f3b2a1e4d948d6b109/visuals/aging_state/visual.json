@@ -5,8 +5,8 @@
     "x": 309,
     "y": 248,
     "z": 8000,
-    "height": 252,
     "width": 773,
+    "height": 252,
     "tabOrder": 8000
   },
   "visual": {
@@ -29,6 +29,85 @@
               "queryRef": "Proposals.State",
               "nativeQueryRef": "State",
               "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModoPermanencia"
+                    }
+                  },
+                  "Property": "CG Faixa 1"
+                }
+              },
+              "queryRef": "ModoPermanencia.CG Faixa 1",
+              "nativeQueryRef": "0–7d",
+              "displayName": "0–7d"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModoPermanencia"
+                    }
+                  },
+                  "Property": "CG Faixa 2"
+                }
+              },
+              "queryRef": "ModoPermanencia.CG Faixa 2",
+              "nativeQueryRef": "8–15d",
+              "displayName": "8–15d"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModoPermanencia"
+                    }
+                  },
+                  "Property": "CG Faixa 3"
+                }
+              },
+              "queryRef": "ModoPermanencia.CG Faixa 3",
+              "nativeQueryRef": "16–30d",
+              "displayName": "16–30d"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModoPermanencia"
+                    }
+                  },
+                  "Property": "CG Faixa 4"
+                }
+              },
+              "queryRef": "ModoPermanencia.CG Faixa 4",
+              "nativeQueryRef": "31–60d",
+              "displayName": "31–60d"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModoPermanencia"
+                    }
+                  },
+                  "Property": "CG Faixa 5"
+                }
+              },
+              "queryRef": "ModoPermanencia.CG Faixa 5",
+              "nativeQueryRef": ">60d",
+              "displayName": ">60d"
             }
           ]
         },
@@ -200,85 +279,6 @@
               "displayName": ">60d · qtd."
             }
           ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ModoPermanencia"
-                    }
-                  },
-                  "Property": "CG Faixa 1"
-                }
-              },
-              "queryRef": "ModoPermanencia.CG Faixa 1",
-              "nativeQueryRef": "0–7d",
-              "displayName": "0–7d"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ModoPermanencia"
-                    }
-                  },
-                  "Property": "CG Faixa 2"
-                }
-              },
-              "queryRef": "ModoPermanencia.CG Faixa 2",
-              "nativeQueryRef": "8–15d",
-              "displayName": "8–15d"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ModoPermanencia"
-                    }
-                  },
-                  "Property": "CG Faixa 3"
-                }
-              },
-              "queryRef": "ModoPermanencia.CG Faixa 3",
-              "nativeQueryRef": "16–30d",
-              "displayName": "16–30d"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ModoPermanencia"
-                    }
-                  },
-                  "Property": "CG Faixa 4"
-                }
-              },
-              "queryRef": "ModoPermanencia.CG Faixa 4",
-              "nativeQueryRef": "31–60d",
-              "displayName": "31–60d"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ModoPermanencia"
-                    }
-                  },
-                  "Property": "CG Faixa 5"
-                }
-              },
-              "queryRef": "ModoPermanencia.CG Faixa 5",
-              "nativeQueryRef": ">60d",
-              "displayName": ">60d"
-            }
-          ]
         }
       },
       "sortDefinition": {
@@ -299,9 +299,10 @@
                 "Function": 3
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -318,7 +319,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12L"
+                  "Value": "11L"
                 }
               }
             },
@@ -330,6 +331,13 @@
                       "Value": "'#4E4B52'"
                     }
                   }
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
@@ -398,14 +406,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11L"
+                  "Value": "10L"
                 }
               }
             },
@@ -415,6 +423,49 @@
                   "expr": {
                     "Literal": {
                       "Value": "'#222128'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "ModoPermanencia.CG Faixa 3"
+          },
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "ModoPermanencia.CG Faixa 4"
+          },
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -443,7 +494,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11L"
+                  "Value": "10L"
                 }
               }
             },
@@ -698,7 +749,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "4D"
                 }
               }
             },
@@ -725,7 +776,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
