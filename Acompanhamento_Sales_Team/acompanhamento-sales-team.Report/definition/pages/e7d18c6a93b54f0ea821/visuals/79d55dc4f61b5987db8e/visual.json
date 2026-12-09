@@ -3,11 +3,11 @@
   "name": "79d55dc4f61b5987db8e",
   "position": {
     "x": 26,
-    "y": 508,
-    "z": 32000,
+    "y": 601,
+    "z": 20014,
     "height": 27,
     "width": 232,
-    "tabOrder": 32000
+    "tabOrder": 20014
   },
   "visual": {
     "visualType": "textbox",
@@ -22,8 +22,8 @@
                     "value": "Bloqueado",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "17px",
-                      "color": "#ECE9EF"
+                      "fontSize": "14px",
+                      "color": "#F47A28"
                     }
                   }
                 ],

@@ -62,6 +62,21 @@
             },
             {
               "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Idade do card (dias)"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Idade do card (dias)",
+              "nativeQueryRef": "Aging (dias)",
+              "displayName": "Aging (dias)"
+            },
+            {
+              "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
@@ -89,21 +104,6 @@
               "queryRef": "TechnicalWorkItems.AssignedToUserName",
               "nativeQueryRef": "Responsável",
               "displayName": "Responsável"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Idade do card (dias)"
-                }
-              },
-              "queryRef": "_MedidasTorres.TT Idade do card (dias)",
-              "nativeQueryRef": "Aging (dias)",
-              "displayName": "Aging (dias)"
             },
             {
               "field": {
@@ -179,7 +179,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "4L"
+                  "Value": "7L"
                 }
               }
             },
@@ -191,6 +191,13 @@
                       "Value": "'#ECE9F0'"
                     }
                   }
+                }
+              }
+            },
+            "horizontalGrid": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -212,7 +219,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4B4851'"
+                      "Value": "'#3F3C45'"
                     }
                   }
                 }

@@ -4,10 +4,10 @@
   "position": {
     "x": 1100,
     "y": 248,
-    "z": 9000,
-    "height": 252,
+    "z": 201,
     "width": 790,
-    "tabOrder": 9000
+    "height": 252,
+    "tabOrder": 201
   },
   "visual": {
     "visualType": "barChart",
@@ -29,24 +29,6 @@
               "queryRef": "ProposalDependencyTypes.DependencyType",
               "nativeQueryRef": "DependencyType",
               "active": true
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FiltroRapidoCarteira"
-                    }
-                  },
-                  "Property": "CG Ocorrências de bloqueio por dependência"
-                }
-              },
-              "queryRef": "FiltroRapidoCarteira.CG Ocorrências de bloqueio por dependência",
-              "nativeQueryRef": "CG Ocorrências de bloqueio por dependência"
             }
           ]
         },
@@ -81,6 +63,24 @@
               "queryRef": "_Medidas.Propostas com bloqueio externo por dependência",
               "nativeQueryRef": "Bloqueio externo",
               "displayName": "Bloqueio externo"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FiltroRapidoCarteira"
+                    }
+                  },
+                  "Property": "CG Ocorrências de bloqueio por dependência"
+                }
+              },
+              "queryRef": "FiltroRapidoCarteira.CG Ocorrências de bloqueio por dependência",
+              "nativeQueryRef": "CG Ocorrências de bloqueio por dependência"
             }
           ]
         }
@@ -118,7 +118,18 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11L"
+                  "Value": "12L"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4E4B52'"
+                    }
+                  }
                 }
               }
             }
@@ -145,7 +156,18 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10L"
+                  "Value": "11L"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6E6D73'"
+                    }
+                  }
                 }
               }
             }
@@ -165,7 +187,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10L"
+                  "Value": "11L"
                 }
               }
             },
@@ -208,6 +230,13 @@
                   "Value": "'InsideCenter'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11L"
+                }
+              }
             }
           },
           "selector": {
@@ -235,7 +264,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10L"
+                  "Value": "11L"
                 }
               }
             },
@@ -463,7 +492,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },

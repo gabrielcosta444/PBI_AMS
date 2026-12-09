@@ -4,13 +4,13 @@
   "position": {
     "x": 307,
     "y": 490,
-    "z": 10000,
-    "height": 231,
+    "z": 202,
     "width": 785,
-    "tabOrder": 10000
+    "height": 231,
+    "tabOrder": 202
   },
   "visual": {
-    "visualType": "barChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,15 +20,34 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimTorreTecnica"
+                      "Entity": "TechnicalWorkItems"
                     }
                   },
-                  "Property": "Torre técnica"
+                  "Property": "State"
                 }
               },
-              "queryRef": "DimTorreTecnica.Torre técnica",
-              "nativeQueryRef": "Torre técnica",
+              "queryRef": "TechnicalWorkItems.State",
+              "nativeQueryRef": "State",
               "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Tempo médio no State atual (dias)"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Tempo médio no State atual (dias)",
+              "nativeQueryRef": "Média de dias",
+              "displayName": "Média de dias"
             }
           ]
         },
@@ -61,39 +80,6 @@
               },
               "queryRef": "_MedidasTorres.TT Aging médio (dias)",
               "nativeQueryRef": "TT Aging médio (dias)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Cards sem data válida"
-                }
-              },
-              "queryRef": "_MedidasTorres.TT Cards sem data válida",
-              "nativeQueryRef": "TT Cards sem data válida"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Cards acima do limite"
-                }
-              },
-              "queryRef": "_MedidasTorres.TT Cards acima do limite",
-              "nativeQueryRef": "Cards",
-              "displayName": "Cards"
             }
           ]
         }
@@ -108,12 +94,13 @@
                     "Entity": "_MedidasTorres"
                   }
                 },
-                "Property": "TT Cards acima do limite"
+                "Property": "TT Tempo médio no State atual (dias)"
               }
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -130,7 +117,18 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11L"
+                  "Value": "12L"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4E4B52'"
+                    }
+                  }
                 }
               }
             }
@@ -160,6 +158,17 @@
                   "Value": "11L"
                 }
               }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6E6D73'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -177,7 +186,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12L"
+                  "Value": "11L"
                 }
               }
             },
@@ -223,6 +232,13 @@
               "expr": {
                 "Literal": {
                   "Value": "11L"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -329,13 +345,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Título limite aging"
+                "Literal": {
+                  "Value": "'Tempo médio no State atual'"
                 }
               }
             },
@@ -427,7 +438,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },

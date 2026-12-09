@@ -4,10 +4,10 @@
   "position": {
     "x": 309,
     "y": 789,
-    "z": 19000,
+    "z": 420,
     "height": 264,
     "width": 1581,
-    "tabOrder": 20000
+    "tabOrder": 420
   },
   "visual": {
     "visualType": "tableEx",
@@ -53,21 +53,6 @@
                       "Entity": "Proposals"
                     }
                   },
-                  "Property": "AMSClient"
-                }
-              },
-              "queryRef": "Proposals.AMSClient",
-              "nativeQueryRef": "AMSClient",
-              "displayName": "Cliente"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Proposals"
-                    }
-                  },
                   "Property": "State"
                 }
               },
@@ -98,12 +83,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Idade proposta (dias)"
+                  "Property": "Dias no State atual"
                 }
               },
-              "queryRef": "_Medidas.Idade proposta (dias)",
-              "nativeQueryRef": "Idade (dias)",
-              "displayName": "Idade (dias)"
+              "queryRef": "_Medidas.Dias no State atual",
+              "nativeQueryRef": "Dias no State",
+              "displayName": "Dias no State"
             },
             {
               "field": {
@@ -113,12 +98,57 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Dias no State atual"
+                  "Property": "Idade proposta (dias)"
                 }
               },
-              "queryRef": "_Medidas.Dias no State atual",
-              "nativeQueryRef": "Dias no State",
-              "displayName": "Dias no State"
+              "queryRef": "_Medidas.Idade proposta (dias)",
+              "nativeQueryRef": "Idade (dias)",
+              "displayName": "Idade (dias)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Proposals"
+                    }
+                  },
+                  "Property": "TargetDate"
+                }
+              },
+              "queryRef": "Proposals.TargetDate",
+              "nativeQueryRef": "TargetDate",
+              "displayName": "Prazo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Proposals"
+                    }
+                  },
+                  "Property": "AMSClient"
+                }
+              },
+              "queryRef": "Proposals.AMSClient",
+              "nativeQueryRef": "AMSClient",
+              "displayName": "Cliente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Proposals"
+                    }
+                  },
+                  "Property": "DependencyType"
+                }
+              },
+              "queryRef": "Proposals.DependencyType",
+              "nativeQueryRef": "DependencyType",
+              "displayName": "Dependência"
             },
             {
               "field": {
@@ -152,36 +182,6 @@
             },
             {
               "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Proposals"
-                    }
-                  },
-                  "Property": "TargetDate"
-                }
-              },
-              "queryRef": "Proposals.TargetDate",
-              "nativeQueryRef": "TargetDate",
-              "displayName": "Prazo"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Proposals"
-                    }
-                  },
-                  "Property": "DependencyType"
-                }
-              },
-              "queryRef": "Proposals.DependencyType",
-              "nativeQueryRef": "DependencyType",
-              "displayName": "Dependência"
-            },
-            {
-              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
@@ -205,7 +205,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5L"
+                  "Value": "7L"
                 }
               }
             },
@@ -219,6 +219,13 @@
                   }
                 }
               }
+            },
+            "horizontalGrid": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -229,7 +236,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12L"
+                  "Value": "13L"
                 }
               }
             },
@@ -238,7 +245,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4B4851'"
+                      "Value": "'#3F3C45'"
                     }
                   }
                 }
@@ -260,7 +267,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11L"
+                  "Value": "12L"
                 }
               }
             },
@@ -467,7 +474,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -519,6 +526,160 @@
   "filterConfig": {
     "filters": [
       {
+        "name": "06492471cca7a865485c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Proposals"
+              }
+            },
+            "Property": "WorkItemId"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7a9360cde80666f52333",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Proposals"
+              }
+            },
+            "Property": "Title"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e0543a74958eef609c84",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Proposals"
+              }
+            },
+            "Property": "AMSClient"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4d67ebd4f193c4b6c886",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Proposals"
+              }
+            },
+            "Property": "State"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "96ea5c3a45d91c1a29c3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Proposals"
+              }
+            },
+            "Property": "AssignedToUserName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b51cd0ff25c9d1abadb4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Idade proposta (dias)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8a7331eeeef42539fc54",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Dias no State atual"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cdf062b885956b13c939",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Proposals"
+              }
+            },
+            "Property": "Blocked"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "802a98ca3842b62cfdba",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Proposals"
+              }
+            },
+            "Property": "InternalBlock"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3f18b4aaf3f56b11728b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Proposals"
+              }
+            },
+            "Property": "TargetDate"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "907ab6bb61c708c9cacc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Proposals"
+              }
+            },
+            "Property": "DependencyType"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
         "name": "97fb6306f200de112fe7",
         "field": {
           "Measure": {
@@ -565,160 +726,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "8958d8d4cdc170439cd6",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Proposals"
-              }
-            },
-            "Property": "WorkItemId"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e80dcc2dbdcd8d577359",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Proposals"
-              }
-            },
-            "Property": "Title"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "57167f99616ba14d7076",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Proposals"
-              }
-            },
-            "Property": "AMSClient"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "bf2204cce65a612ef929",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Proposals"
-              }
-            },
-            "Property": "State"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "dd5989b993d3e0a2e4e5",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Proposals"
-              }
-            },
-            "Property": "AssignedToUserName"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "3c6b0d8ba34e5636dae3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Idade proposta (dias)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "1bd3a3fc46b2fd842cc7",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Dias no State atual"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "d2b5586bdcb00d3a1575",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Proposals"
-              }
-            },
-            "Property": "Blocked"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e9567c576a8dfa00c70f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Proposals"
-              }
-            },
-            "Property": "InternalBlock"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "c6d1c715df9ba8df6c3f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Proposals"
-              }
-            },
-            "Property": "TargetDate"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "088fa5a837f54f3e2d5c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Proposals"
-              }
-            },
-            "Property": "DependencyType"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

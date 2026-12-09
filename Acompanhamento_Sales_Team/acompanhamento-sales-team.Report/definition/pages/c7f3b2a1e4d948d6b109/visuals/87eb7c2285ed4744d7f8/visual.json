@@ -4,10 +4,10 @@
   "position": {
     "x": 26,
     "y": 694,
-    "z": 34000,
+    "z": 20015,
     "height": 27,
     "width": 232,
-    "tabOrder": 34000
+    "tabOrder": 20015
   },
   "visual": {
     "visualType": "textbox",
@@ -22,8 +22,8 @@
                     "value": "Tipo de dependência",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "17px",
-                      "color": "#ECE9EF"
+                      "fontSize": "14px",
+                      "color": "#F47A28"
                     }
                   }
                 ],

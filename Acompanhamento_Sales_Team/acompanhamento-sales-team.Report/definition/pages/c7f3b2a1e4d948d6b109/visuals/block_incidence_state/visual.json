@@ -4,10 +4,10 @@
   "position": {
     "x": 1100,
     "y": 515,
-    "z": 11000,
+    "z": 203,
     "height": 257,
     "width": 790,
-    "tabOrder": 11000
+    "tabOrder": 203
   },
   "visual": {
     "visualType": "columnChart",
@@ -138,7 +138,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -156,6 +157,17 @@
               "expr": {
                 "Literal": {
                   "Value": "12L"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4E4B52'"
+                    }
+                  }
                 }
               }
             }
@@ -182,7 +194,18 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10L"
+                  "Value": "11L"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6E6D73'"
+                    }
+                  }
                 }
               }
             }
@@ -202,7 +225,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10L"
+                  "Value": "11L"
                 }
               }
             },
@@ -234,6 +257,27 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11L"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'TopCenter'"
                 }
               }
             }
@@ -433,7 +477,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -571,6 +615,62 @@
             }
           ]
         }
+      },
+      {
+        "name": "d6fe16105e641a86c17f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Propostas com bloqueio no modo selecionado"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "953a11217ca957b49c8b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Tipo de bloqueio selecionado"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f9041782d43d63f99ee3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Propostas abertas"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "04e573fe7e4ece7aebea",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "% de bloqueio por State"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

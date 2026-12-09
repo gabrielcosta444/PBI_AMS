@@ -4,10 +4,10 @@
   "position": {
     "x": 26,
     "y": 229,
-    "z": 29000,
+    "z": 20010,
     "height": 27,
     "width": 232,
-    "tabOrder": 29000
+    "tabOrder": 20010
   },
   "visual": {
     "visualType": "textbox",
@@ -22,8 +22,8 @@
                     "value": "Responsável",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "17px",
-                      "color": "#ECE9EF"
+                      "fontSize": "14px",
+                      "color": "#F47A28"
                     }
                   }
                 ],

@@ -4,10 +4,10 @@
   "position": {
     "x": 307,
     "y": 682,
-    "z": 23000,
+    "z": 8000,
     "height": 351,
     "width": 786,
-    "tabOrder": 22000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "barChart",
@@ -116,7 +116,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12L"
                 }
               }
             },
@@ -125,7 +125,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#535258'"
+                      "Value": "'#4E4B52'"
                     }
                   }
                 }
@@ -154,7 +154,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "11L"
                 }
               }
             },
@@ -163,7 +163,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#78777D'"
+                      "Value": "'#6E6D73'"
                     }
                   }
                 }
@@ -199,7 +199,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "11L"
                 }
               }
             },
@@ -428,19 +428,6 @@
               "expr": {
                 "Literal": {
                   "Value": "18D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }

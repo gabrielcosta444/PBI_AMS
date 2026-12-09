@@ -4,10 +4,10 @@
   "position": {
     "x": 307,
     "y": 244,
-    "z": 8000,
-    "height": 231,
+    "z": 200,
     "width": 785,
-    "tabOrder": 8000
+    "height": 231,
+    "tabOrder": 200
   },
   "visual": {
     "visualType": "barChart",
@@ -27,42 +27,7 @@
                 }
               },
               "queryRef": "DimTorreTecnica.Torre técnica",
-              "nativeQueryRef": "Torre técnica",
-              "active": true
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Cards técnicos ativos"
-                }
-              },
-              "queryRef": "_MedidasTorres.TT Cards técnicos ativos",
-              "nativeQueryRef": "Total ativo",
-              "displayName": "Total ativo"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Taxa de bloqueio"
-                }
-              },
-              "queryRef": "_MedidasTorres.TT Taxa de bloqueio",
-              "nativeQueryRef": "Taxa de bloqueio",
-              "displayName": "Taxa de bloqueio"
+              "nativeQueryRef": "Torre técnica"
             }
           ]
         },
@@ -114,6 +79,40 @@
               "displayName": "Não informado"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Cards técnicos ativos"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Cards técnicos ativos",
+              "nativeQueryRef": "Total ativo",
+              "displayName": "Total ativo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Taxa de bloqueio"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Taxa de bloqueio",
+              "nativeQueryRef": "Taxa de bloqueio",
+              "displayName": "Taxa de bloqueio"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -152,6 +151,17 @@
                   "Value": "12L"
                 }
               }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4E4B52'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -179,6 +189,17 @@
                   "Value": "11L"
                 }
               }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6E6D73'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -196,7 +217,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12L"
+                  "Value": "11L"
                 }
               }
             },
@@ -239,6 +260,13 @@
                   "Value": "'InsideCenter'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11L"
+                }
+              }
             }
           },
           "selector": {
@@ -262,6 +290,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'InsideCenter'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11L"
                 }
               }
             }
@@ -292,6 +327,13 @@
               "expr": {
                 "Literal": {
                   "Value": "11L"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -530,7 +572,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },

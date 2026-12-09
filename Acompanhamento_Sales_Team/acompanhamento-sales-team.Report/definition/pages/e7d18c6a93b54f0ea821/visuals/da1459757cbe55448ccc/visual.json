@@ -4,10 +4,10 @@
   "position": {
     "x": 1108,
     "y": 244,
-    "z": 9000,
-    "height": 231,
+    "z": 201,
     "width": 786,
-    "tabOrder": 9000
+    "height": 231,
+    "tabOrder": 201
   },
   "visual": {
     "visualType": "pieChart",
@@ -27,27 +27,7 @@
                 }
               },
               "queryRef": "DimTorreTecnica.Torre técnica",
-              "nativeQueryRef": "Torre técnica",
-              "active": true
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Propostas com cards bloqueados"
-                }
-              },
-              "queryRef": "_MedidasTorres.TT Propostas com cards bloqueados",
-              "nativeQueryRef": "Com card bloqueado",
-              "displayName": "Com card bloqueado"
+              "nativeQueryRef": "Torre técnica"
             }
           ]
         },
@@ -67,6 +47,25 @@
               "queryRef": "_MedidasTorres.TT Propostas impactadas",
               "nativeQueryRef": "Propostas vinculadas",
               "displayName": "Propostas vinculadas"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Propostas com cards bloqueados"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Propostas com cards bloqueados",
+              "nativeQueryRef": "Com card bloqueado",
+              "displayName": "Com card bloqueado"
             }
           ]
         }
@@ -104,7 +103,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'RightCenter'"
+                  "Value": "'TopCenter'"
                 }
               }
             },
@@ -112,6 +111,13 @@
               "expr": {
                 "Literal": {
                   "Value": "11L"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -125,6 +131,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11L"
                 }
               }
             }
@@ -307,7 +320,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },

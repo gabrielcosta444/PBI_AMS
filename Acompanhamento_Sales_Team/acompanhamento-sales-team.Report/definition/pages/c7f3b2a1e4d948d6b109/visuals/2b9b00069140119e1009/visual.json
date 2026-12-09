@@ -4,10 +4,10 @@
   "position": {
     "x": 26,
     "y": 508,
-    "z": 32000,
+    "z": 20013,
     "height": 27,
     "width": 232,
-    "tabOrder": 32000
+    "tabOrder": 20013
   },
   "visual": {
     "visualType": "textbox",
@@ -22,8 +22,8 @@
                     "value": "Cliente",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "17px",
-                      "color": "#ECE9EF"
+                      "fontSize": "14px",
+                      "color": "#F47A28"
                     }
                   }
                 ],

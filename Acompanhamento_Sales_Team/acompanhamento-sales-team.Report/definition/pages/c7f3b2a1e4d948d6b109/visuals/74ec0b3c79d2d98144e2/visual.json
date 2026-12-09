@@ -4,10 +4,10 @@
   "position": {
     "x": 26,
     "y": 322,
-    "z": 30000,
+    "z": 20011,
     "height": 27,
     "width": 232,
-    "tabOrder": 30000
+    "tabOrder": 20011
   },
   "visual": {
     "visualType": "textbox",
@@ -22,8 +22,8 @@
                     "value": "State",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "17px",
-                      "color": "#ECE9EF"
+                      "fontSize": "14px",
+                      "color": "#F47A28"
                     }
                   }
                 ],

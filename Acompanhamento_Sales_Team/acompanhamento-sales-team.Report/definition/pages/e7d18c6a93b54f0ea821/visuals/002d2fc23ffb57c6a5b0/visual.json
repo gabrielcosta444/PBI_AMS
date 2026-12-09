@@ -4,10 +4,10 @@
   "position": {
     "x": 1108,
     "y": 490,
-    "z": 11000,
-    "height": 231,
+    "z": 203,
     "width": 786,
-    "tabOrder": 11000
+    "height": 231,
+    "tabOrder": 203
   },
   "visual": {
     "visualType": "barChart",
@@ -27,8 +27,26 @@
                 }
               },
               "queryRef": "DimTorreTecnica.Torre técnica",
-              "nativeQueryRef": "Torre técnica",
-              "active": true
+              "nativeQueryRef": "Torre técnica"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Aging médio (dias)"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Aging médio (dias)",
+              "nativeQueryRef": "Média (dias)",
+              "displayName": "Média (dias)"
             }
           ]
         },
@@ -80,25 +98,6 @@
               "displayName": "Sem data válida"
             }
           ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_MedidasTorres"
-                    }
-                  },
-                  "Property": "TT Aging médio (dias)"
-                }
-              },
-              "queryRef": "_MedidasTorres.TT Aging médio (dias)",
-              "nativeQueryRef": "Média (dias)",
-              "displayName": "Média (dias)"
-            }
-          ]
         }
       },
       "sortDefinition": {
@@ -137,6 +136,17 @@
                   "Value": "12L"
                 }
               }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4E4B52'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -164,6 +174,17 @@
                   "Value": "11L"
                 }
               }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6E6D73'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -181,7 +202,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12L"
+                  "Value": "11L"
                 }
               }
             },
@@ -227,6 +248,13 @@
               "expr": {
                 "Literal": {
                   "Value": "11L"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -334,7 +362,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aging médio por torre'"
+                  "Value": "'Aging por torre'"
                 }
               }
             },
@@ -433,7 +461,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dias desde entrada da proposta em Build'"
+                  "Value": "'Média de idade dos cards ativos · dias'"
                 }
               }
             },
