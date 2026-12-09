@@ -1091,6 +1091,48 @@ cultureInfo pt-BR
 			          }
 			        }
 			      ]
+			    },
+			    "proposals.devopsurl": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Proposals",
+			          "ConceptualProperty": "DevOpsUrl"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DevOps": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "technicalworkitems.devopsurl": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TechnicalWorkItems",
+			          "ConceptualProperty": "DevOpsUrl"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DevOps": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  }
 			}

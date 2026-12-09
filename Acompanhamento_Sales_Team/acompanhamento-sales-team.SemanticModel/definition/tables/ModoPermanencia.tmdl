@@ -18,37 +18,37 @@ table ModoPermanencia
 	measure 'CG Faixa 1' =
 			VAR Qtd = '_Medidas'[State 0-7 dias]
 			RETURN DIVIDE(100.0 * Qtd, [CG Total faixas permanência])
+		formatString: 0.0\%
 		displayFolder: 'Permanência por State'
 		lineageTag: 447147c2-30af-4d0f-aa27-247ab6127529
-		formatString: 0.0\%
 
 	measure 'CG Faixa 2' =
 			VAR Qtd = '_Medidas'[State 8-15 dias]
 			RETURN DIVIDE(100.0 * Qtd, [CG Total faixas permanência])
+		formatString: 0.0\%
 		displayFolder: 'Permanência por State'
 		lineageTag: 5a40f886-6a39-458f-a9d4-adceead4ec04
-		formatString: 0.0\%
 
 	measure 'CG Faixa 3' =
 			VAR Qtd = '_Medidas'[State 16-30 dias]
 			RETURN DIVIDE(100.0 * Qtd, [CG Total faixas permanência])
+		formatString: 0.0\%
 		displayFolder: 'Permanência por State'
 		lineageTag: b3c8dc06-1c35-409a-9214-e791fb3ef820
-		formatString: 0.0\%
 
 	measure 'CG Faixa 4' =
 			VAR Qtd = '_Medidas'[State 31-60 dias]
 			RETURN DIVIDE(100.0 * Qtd, [CG Total faixas permanência])
+		formatString: 0.0\%
 		displayFolder: 'Permanência por State'
 		lineageTag: 4ed48c4f-64b4-43f6-8a84-fac60912273d
-		formatString: 0.0\%
 
 	measure 'CG Faixa 5' =
 			VAR Qtd = '_Medidas'[State >60 dias]
 			RETURN DIVIDE(100.0 * Qtd, [CG Total faixas permanência])
+		formatString: 0.0\%
 		displayFolder: 'Permanência por State'
 		lineageTag: 001d718b-2364-4da2-8298-aaaca2284fb1
-		formatString: 0.0\%
 
 	column Modo
 		dataType: string
@@ -68,3 +68,4 @@ table ModoPermanencia
 	partition ModoPermanencia = calculated
 		mode: import
 		source = DATATABLE("Modo", STRING, "Ordem", INTEGER, {{"%", 1}})
+

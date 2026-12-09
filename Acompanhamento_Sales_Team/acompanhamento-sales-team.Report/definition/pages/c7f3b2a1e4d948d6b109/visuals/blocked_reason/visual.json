@@ -5,8 +5,8 @@
     "x": 1100,
     "y": 248,
     "z": 9000,
-    "width": 790,
     "height": 252,
+    "width": 790,
     "tabOrder": 9000
   },
   "visual": {
@@ -29,6 +29,24 @@
               "queryRef": "ProposalDependencyTypes.DependencyType",
               "nativeQueryRef": "DependencyType",
               "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FiltroRapidoCarteira"
+                    }
+                  },
+                  "Property": "CG Ocorrências de bloqueio por dependência"
+                }
+              },
+              "queryRef": "FiltroRapidoCarteira.CG Ocorrências de bloqueio por dependência",
+              "nativeQueryRef": "CG Ocorrências de bloqueio por dependência"
             }
           ]
         },
@@ -63,24 +81,6 @@
               "queryRef": "_Medidas.Propostas com bloqueio externo por dependência",
               "nativeQueryRef": "Bloqueio externo",
               "displayName": "Bloqueio externo"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FiltroRapidoCarteira"
-                    }
-                  },
-                  "Property": "CG Ocorrências de bloqueio por dependência"
-                }
-              },
-              "queryRef": "FiltroRapidoCarteira.CG Ocorrências de bloqueio por dependência",
-              "nativeQueryRef": "CG Ocorrências de bloqueio por dependência"
             }
           ]
         }
@@ -492,7 +492,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
