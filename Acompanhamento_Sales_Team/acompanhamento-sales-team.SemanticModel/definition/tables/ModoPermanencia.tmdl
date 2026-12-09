@@ -1,0 +1,70 @@
+/// Seletor desconectado para o gráfico de permanência por State.
+table ModoPermanencia
+	lineageTag: ed08c577-8af2-4bf8-b048-7b066b990747
+
+	measure 'CG Modo permanência' = SELECTEDVALUE('ModoPermanencia'[Modo], "%")
+		displayFolder: 'Permanência por State'
+		lineageTag: 4372cb74-29ff-40ee-b8cf-e9d4dcd5dc02
+
+	measure 'CG Total faixas permanência' = '_Medidas'[State 0-7 dias] + '_Medidas'[State 8-15 dias] + '_Medidas'[State 16-30 dias] + '_Medidas'[State 31-60 dias] + '_Medidas'[State >60 dias]
+		formatString: #,0
+		displayFolder: 'Permanência por State'
+		lineageTag: 1a4fb9aa-f07d-458d-936c-f45a79ac1dcd
+
+	measure 'CG Unidade permanência' = IF([CG Modo permanência] = "Qtd.", "Quantidade de propostas", "Percentual por State (%)") & " · datas válidas"
+		displayFolder: 'Permanência por State'
+		lineageTag: e64812ce-e1de-4447-b90c-bd8cbea9b68e
+
+	measure 'CG Faixa 1' =
+			VAR Qtd = '_Medidas'[State 0-7 dias]
+			RETURN IF([CG Modo permanência] = "Qtd.", Qtd, DIVIDE(100.0 * Qtd, [CG Total faixas permanência]))
+		displayFolder: 'Permanência por State'
+		lineageTag: 447147c2-30af-4d0f-aa27-247ab6127529
+		formatStringDefinition = IF([CG Modo permanência] = "Qtd.", "#,0", "0.0\%")
+
+	measure 'CG Faixa 2' =
+			VAR Qtd = '_Medidas'[State 8-15 dias]
+			RETURN IF([CG Modo permanência] = "Qtd.", Qtd, DIVIDE(100.0 * Qtd, [CG Total faixas permanência]))
+		displayFolder: 'Permanência por State'
+		lineageTag: 5a40f886-6a39-458f-a9d4-adceead4ec04
+		formatStringDefinition = IF([CG Modo permanência] = "Qtd.", "#,0", "0.0\%")
+
+	measure 'CG Faixa 3' =
+			VAR Qtd = '_Medidas'[State 16-30 dias]
+			RETURN IF([CG Modo permanência] = "Qtd.", Qtd, DIVIDE(100.0 * Qtd, [CG Total faixas permanência]))
+		displayFolder: 'Permanência por State'
+		lineageTag: b3c8dc06-1c35-409a-9214-e791fb3ef820
+		formatStringDefinition = IF([CG Modo permanência] = "Qtd.", "#,0", "0.0\%")
+
+	measure 'CG Faixa 4' =
+			VAR Qtd = '_Medidas'[State 31-60 dias]
+			RETURN IF([CG Modo permanência] = "Qtd.", Qtd, DIVIDE(100.0 * Qtd, [CG Total faixas permanência]))
+		displayFolder: 'Permanência por State'
+		lineageTag: 4ed48c4f-64b4-43f6-8a84-fac60912273d
+		formatStringDefinition = IF([CG Modo permanência] = "Qtd.", "#,0", "0.0\%")
+
+	measure 'CG Faixa 5' =
+			VAR Qtd = '_Medidas'[State >60 dias]
+			RETURN IF([CG Modo permanência] = "Qtd.", Qtd, DIVIDE(100.0 * Qtd, [CG Total faixas permanência]))
+		displayFolder: 'Permanência por State'
+		lineageTag: 001d718b-2364-4da2-8298-aaaca2284fb1
+		formatStringDefinition = IF([CG Modo permanência] = "Qtd.", "#,0", "0.0\%")
+
+	column Modo
+		dataType: string
+		lineageTag: a34d5764-ee4c-4b53-9359-702ed8c959c3
+		summarizeBy: none
+		sourceColumn: [Modo]
+		sortByColumn: Ordem
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 50384bd0-37b2-4eac-b643-891a1ef65fce
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+	partition ModoPermanencia = calculated
+		mode: import
+		source = DATATABLE("Modo", STRING, "Ordem", INTEGER, {{"Qtd.", 1}, {"%", 2}})

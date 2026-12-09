@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "quick_filter_table",
   "position": {
-    "x": 722.21674876847283,
-    "y": 799.35960591133,
+    "x": 720,
+    "y": 793,
     "z": 20000,
-    "height": 42.5615763546798,
-    "width": 1145.1724137931035,
+    "height": 49,
+    "width": 1148,
     "tabOrder": 19000
   },
   "visual": {
@@ -217,7 +217,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11L"
+                  "Value": "12L"
                 }
               }
             },
@@ -249,7 +249,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11L"
+                  "Value": "12L"
                 }
               }
             },
@@ -290,7 +290,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10L"
+                  "Value": "11L"
                 }
               }
             },
@@ -322,7 +322,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10L"
+                  "Value": "11L"
                 }
               }
             },

@@ -47,6 +47,21 @@
             },
             {
               "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_MedidasTorres"
+                    }
+                  },
+                  "Property": "TT Idade do card (dias)"
+                }
+              },
+              "queryRef": "_MedidasTorres.TT Idade do card (dias)",
+              "nativeQueryRef": "Aging (dias)",
+              "displayName": "Aging (dias)"
+            },
+            {
+              "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
@@ -65,15 +80,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_MedidasTorres"
+                      "Entity": "_UX_UI"
                     }
                   },
-                  "Property": "TT Idade do card (dias)"
+                  "Property": "TT Bloqueio exibido"
                 }
               },
-              "queryRef": "_MedidasTorres.TT Idade do card (dias)",
-              "nativeQueryRef": "Aging (dias)",
-              "displayName": "Aging (dias)"
+              "queryRef": "_UX_UI.TT Bloqueio exibido",
+              "nativeQueryRef": "Bloqueado?",
+              "displayName": "Bloqueado?"
             },
             {
               "field": {
@@ -104,21 +119,6 @@
               "queryRef": "TechnicalWorkItems.AssignedToUserName",
               "nativeQueryRef": "Responsável",
               "displayName": "Responsável"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "TechnicalWorkItems"
-                    }
-                  },
-                  "Property": "Blocked"
-                }
-              },
-              "queryRef": "TechnicalWorkItems.Blocked",
-              "nativeQueryRef": "Bloqueado?",
-              "displayName": "Bloqueado?"
             },
             {
               "field": {
@@ -179,7 +179,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "7L"
+                  "Value": "5L"
                 }
               }
             },
@@ -194,10 +194,28 @@
                 }
               }
             },
-            "horizontalGrid": {
+            "gridHorizontal": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8E6EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridHorizontalWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -219,7 +237,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#3F3C45'"
+                      "Value": "'#34313B'"
                     }
                   }
                 }
@@ -229,6 +247,31 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E9E6EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fixedWidth'"
                 }
               }
             }
@@ -255,7 +298,92 @@
                   }
                 }
               }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F3F2F5'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
+          }
+        },
+        {
+          "properties": {
+            "webURL": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_UX_UI"
+                    }
+                  },
+                  "Property": "Link do card técnico no DevOps"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "TechnicalWorkItems.WorkItemId"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_UX_UI"
+                        }
+                      },
+                      "Property": "TT Cor aging"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_MedidasTorres.TT Idade do card (dias)"
           }
         }
       ],
@@ -269,6 +397,134 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TechnicalWorkItems.WorkItemId"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "345D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TechnicalWorkItems.Title"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_MedidasTorres.TT Idade do card (dias)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "180D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DimTorreTecnica.Torre técnica"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_UX_UI.TT Bloqueio exibido"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TechnicalWorkItems.WorkItemType"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "210D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TechnicalWorkItems.AssignedToUserName"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "230D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_MedidasTorres.TT IDs de propostas relacionadas"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "245D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_MedidasTorres.TT Clientes das propostas"
           }
         }
       ]
@@ -493,6 +749,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
                 }
               }
             }

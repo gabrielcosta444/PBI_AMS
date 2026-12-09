@@ -42,11 +42,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Propostas abertas"
+                  "Property": "Propostas em andamento"
                 }
               },
-              "queryRef": "_Medidas.Propostas abertas",
-              "nativeQueryRef": "Propostas abertas"
+              "queryRef": "_Medidas.Propostas em andamento",
+              "nativeQueryRef": "Em andamento",
+              "displayName": "Em andamento"
             }
           ]
         }
@@ -61,7 +62,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "Propostas abertas"
+                "Property": "Propostas em andamento"
               }
             },
             "direction": "Descending"
@@ -306,7 +307,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Carteira por responsável'"
+                  "Value": "'Carteira em andamento por responsável'"
                 }
               }
             },
@@ -405,7 +406,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Propostas abertas por pessoa'"
+                  "Value": "'Next, Triage, Planning e Build'"
                 }
               }
             },
@@ -446,5 +447,83 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c8e1cc8840414b71a5ab",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Proposals"
+              }
+            },
+            "Property": "State"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "Proposals",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "State"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Next'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Triage'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Planning'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Build'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

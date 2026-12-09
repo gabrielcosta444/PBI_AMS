@@ -31,6 +31,41 @@ table _UX_UI
 		displayFolder: 'UX UI'
 		lineageTag: 02b7df0f-7335-45d4-b42f-f2e0c348c321
 
+	/// Destaque visual da permanência; não altera a regra do filtro rápido.
+	measure 'CG Cor dias no State' =
+			VAR Dias = '_Medidas'[Dias no State atual]
+			RETURN SWITCH(TRUE(), ISBLANK(Dias), "#74717A", Dias > 60, "#B12F36", Dias > 30, "#B85A16", "#34313B")
+		displayFolder: 'UX UI\Tabelas'
+		lineageTag: bc996b4d-9201-4d72-939e-05a6443abb9c
+
+	/// Mesmas etapas e prazo de sete dias que o filtro rápido operacional.
+	measure 'CG Situação do prazo' =
+			VAR Prazo = SELECTEDVALUE('Proposals'[TargetDate])
+			VAR Etapa = SELECTEDVALUE('Proposals'[State])
+			RETURN SWITCH(TRUE(), NOT HASONEVALUE('Proposals'[WorkItemId]), BLANK(), ISBLANK(Prazo), "Não informado", NOT (Etapa IN {"New", "Next", "Triage", "Planning", "Build"}), "Não aplicável", DATEVALUE(Prazo) < TODAY(), "Vencido", DATEVALUE(Prazo) <= TODAY() + 7, "Próximo", "No prazo")
+		displayFolder: 'UX UI\Tabelas'
+		lineageTag: c34888f2-cc8d-4118-9d44-783e3a037c53
+
+	/// Formatação por situação; não altera os dados.
+	measure 'CG Cor prazo' =
+			SWITCH([CG Situação do prazo], "Vencido", "#B12F36", "Próximo", "#B85A16", "#74717A")
+		displayFolder: 'UX UI\Tabelas'
+		lineageTag: 71f34801-b3f3-41d5-a824-cd246cce4332
+
+	/// Preserva bloqueio desconhecido como distinto de falso.
+	measure 'TT Bloqueio exibido' =
+			VAR Bloqueado = SELECTEDVALUE('TechnicalWorkItems'[Blocked])
+			RETURN IF(HASONEVALUE('TechnicalWorkItems'[WorkItemId]), IF(ISBLANK(Bloqueado), "Não informado", IF(Bloqueado, "Sim", "Não")), BLANK())
+		displayFolder: 'UX UI\Tabelas'
+		lineageTag: 1beb35e0-ca1e-4ce5-8468-fc18995af7af
+
+	/// Usa o aging comercial já existente, com faixas visuais de atenção.
+	measure 'TT Cor aging' =
+			VAR Dias = '_MedidasTorres'[TT Idade do card (dias)]
+			RETURN SWITCH(TRUE(), ISBLANK(Dias), "#74717A", Dias > 60, "#B12F36", Dias > 30, "#B85A16", "#34313B")
+		displayFolder: 'UX UI\Tabelas'
+		lineageTag: 46383f45-ad6a-415f-bf06-365bbdadaaa9
+
 	column Auxiliar
 		dataType: int64
 		formatString: 0

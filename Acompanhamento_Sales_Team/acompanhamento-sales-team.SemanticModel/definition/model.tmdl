@@ -36,5 +36,7 @@ ref table LimiteSemAvanco
 
 ref table _UX_UI
 
+ref table ModoPermanencia
+
 ref cultureInfo pt-BR
 

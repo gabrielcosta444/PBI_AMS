@@ -10,7 +10,7 @@
     "tabOrder": 8000
   },
   "visual": {
-    "visualType": "hundredPercentStackedBarChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -39,70 +39,75 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "ModoPermanencia"
                     }
                   },
-                  "Property": "State 0-7 dias"
+                  "Property": "CG Faixa 1"
                 }
               },
-              "queryRef": "_Medidas.State 0-7 dias",
-              "nativeQueryRef": "State 0-7 dias"
+              "queryRef": "ModoPermanencia.CG Faixa 1",
+              "nativeQueryRef": "0–7d",
+              "displayName": "0–7d"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "ModoPermanencia"
                     }
                   },
-                  "Property": "State 8-15 dias"
+                  "Property": "CG Faixa 2"
                 }
               },
-              "queryRef": "_Medidas.State 8-15 dias",
-              "nativeQueryRef": "State 8-15 dias"
+              "queryRef": "ModoPermanencia.CG Faixa 2",
+              "nativeQueryRef": "8–15d",
+              "displayName": "8–15d"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "ModoPermanencia"
                     }
                   },
-                  "Property": "State 16-30 dias"
+                  "Property": "CG Faixa 3"
                 }
               },
-              "queryRef": "_Medidas.State 16-30 dias",
-              "nativeQueryRef": "State 16-30 dias"
+              "queryRef": "ModoPermanencia.CG Faixa 3",
+              "nativeQueryRef": "16–30d",
+              "displayName": "16–30d"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "ModoPermanencia"
                     }
                   },
-                  "Property": "State 31-60 dias"
+                  "Property": "CG Faixa 4"
                 }
               },
-              "queryRef": "_Medidas.State 31-60 dias",
-              "nativeQueryRef": "State 31-60 dias"
+              "queryRef": "ModoPermanencia.CG Faixa 4",
+              "nativeQueryRef": "31–60d",
+              "displayName": "31–60d"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "ModoPermanencia"
                     }
                   },
-                  "Property": "State >60 dias"
+                  "Property": "CG Faixa 5"
                 }
               },
-              "queryRef": "_Medidas.State >60 dias",
-              "nativeQueryRef": "State >60 dias"
+              "queryRef": "ModoPermanencia.CG Faixa 5",
+              "nativeQueryRef": ">60d",
+              "displayName": ">60d"
             }
           ]
         },
@@ -197,6 +202,81 @@
               "queryRef": "Min(Proposals.OrdemState)",
               "nativeQueryRef": "Ordem da etapa",
               "displayName": "Ordem da etapa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "State 0-7 dias"
+                }
+              },
+              "queryRef": "_Medidas.State 0-7 dias",
+              "nativeQueryRef": "0–7d · qtd.",
+              "displayName": "0–7d · qtd."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "State 8-15 dias"
+                }
+              },
+              "queryRef": "_Medidas.State 8-15 dias",
+              "nativeQueryRef": "8–15d · qtd.",
+              "displayName": "8–15d · qtd."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "State 16-30 dias"
+                }
+              },
+              "queryRef": "_Medidas.State 16-30 dias",
+              "nativeQueryRef": "16–30d · qtd.",
+              "displayName": "16–30d · qtd."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "State 31-60 dias"
+                }
+              },
+              "queryRef": "_Medidas.State 31-60 dias",
+              "nativeQueryRef": "31–60d · qtd.",
+              "displayName": "31–60d · qtd."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "State >60 dias"
+                }
+              },
+              "queryRef": "_Medidas.State >60 dias",
+              "nativeQueryRef": ">60d · qtd.",
+              "displayName": ">60d · qtd."
             }
           ]
         }
@@ -219,7 +299,7 @@
                 "Function": 3
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -269,7 +349,7 @@
             "gridlineShow": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -288,6 +368,24 @@
                       "Value": "'#6E6D73'"
                     }
                   }
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6E4E8'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -367,7 +465,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#551177'"
+                      "Value": "'#E6D8EF'"
                     }
                   }
                 }
@@ -375,7 +473,7 @@
             }
           },
           "selector": {
-            "metadata": "_Medidas.State 0-7 dias"
+            "metadata": "ModoPermanencia.CG Faixa 1"
           }
         },
         {
@@ -385,7 +483,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#822A9C'"
+                      "Value": "'#C5A3D6'"
                     }
                   }
                 }
@@ -393,7 +491,7 @@
             }
           },
           "selector": {
-            "metadata": "_Medidas.State 8-15 dias"
+            "metadata": "ModoPermanencia.CG Faixa 2"
           }
         },
         {
@@ -403,7 +501,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#AC5EB9'"
+                      "Value": "'#9951AE'"
                     }
                   }
                 }
@@ -411,7 +509,7 @@
             }
           },
           "selector": {
-            "metadata": "_Medidas.State 16-30 dias"
+            "metadata": "ModoPermanencia.CG Faixa 3"
           }
         },
         {
@@ -421,7 +519,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D8B0DE'"
+                      "Value": "'#6C087F'"
                     }
                   }
                 }
@@ -429,7 +527,7 @@
             }
           },
           "selector": {
-            "metadata": "_Medidas.State 31-60 dias"
+            "metadata": "ModoPermanencia.CG Faixa 4"
           }
         },
         {
@@ -439,7 +537,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EF7A2E'"
+                      "Value": "'#F47A28'"
                     }
                   }
                 }
@@ -447,7 +545,7 @@
             }
           },
           "selector": {
-            "metadata": "_Medidas.State >60 dias"
+            "metadata": "ModoPermanencia.CG Faixa 5"
           }
         }
       ]
@@ -535,7 +633,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Idade das propostas por State'"
+                  "Value": "'Permanência por State'"
                 }
               }
             },
@@ -633,8 +731,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Distribuição de dias no State atual'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModoPermanencia"
+                    }
+                  },
+                  "Property": "CG Unidade permanência"
                 }
               }
             },

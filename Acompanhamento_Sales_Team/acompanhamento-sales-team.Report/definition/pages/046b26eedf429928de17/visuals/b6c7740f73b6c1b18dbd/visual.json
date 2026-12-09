@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "_Medidas.Solicitações recebidas",
-              "nativeQueryRef": "Solicitações recebidas"
+              "nativeQueryRef": "Recebidas",
+              "displayName": "Recebidas"
             },
             {
               "field": {
@@ -60,7 +61,8 @@
                 }
               },
               "queryRef": "_Medidas.Propostas submetidas",
-              "nativeQueryRef": "Propostas submetidas"
+              "nativeQueryRef": "Submetidas",
+              "displayName": "Submetidas"
             },
             {
               "field": {
@@ -74,7 +76,8 @@
                 }
               },
               "queryRef": "_Medidas.Propostas aceitas",
-              "nativeQueryRef": "Propostas aceitas"
+              "nativeQueryRef": "Aceitas",
+              "displayName": "Aceitas"
             }
           ]
         }

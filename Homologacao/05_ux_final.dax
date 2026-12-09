@@ -1,0 +1,15 @@
+// Consultas independentes: execute uma por vez na Exibição de Consulta DAX.
+EVALUATE
+SUMMARIZECOLUMNS('Proposals'[State], "Em andamento", '_Medidas'[Propostas em andamento], "Carteira aberta", '_Medidas'[Propostas abertas])
+
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS('Proposals'[State], "Total faixas", 'ModoPermanencia'[CG Total faixas permanência], "Soma percentual", 'ModoPermanencia'[CG Faixa 1] + 'ModoPermanencia'[CG Faixa 2] + 'ModoPermanencia'[CG Faixa 3] + 'ModoPermanencia'[CG Faixa 4] + 'ModoPermanencia'[CG Faixa 5]),
+    'ModoPermanencia'[Modo] = "%"
+)
+
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS('Proposals'[State], "Total faixas", 'ModoPermanencia'[CG Total faixas permanência], "Soma quantidade", 'ModoPermanencia'[CG Faixa 1] + 'ModoPermanencia'[CG Faixa 2] + 'ModoPermanencia'[CG Faixa 3] + 'ModoPermanencia'[CG Faixa 4] + 'ModoPermanencia'[CG Faixa 5]),
+    'ModoPermanencia'[Modo] = "Qtd."
+)
