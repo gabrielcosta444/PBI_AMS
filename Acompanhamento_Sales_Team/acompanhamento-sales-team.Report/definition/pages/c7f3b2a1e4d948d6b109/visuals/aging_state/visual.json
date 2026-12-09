@@ -177,40 +177,6 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Propostas acima de 60 dias no State atual"
-                }
-              },
-              "queryRef": "_Medidas.Propostas acima de 60 dias no State atual",
-              "nativeQueryRef": "Propostas acima de 60 dias no State atual"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Proposals"
-                        }
-                      },
-                      "Property": "OrdemState"
-                    }
-                  },
-                  "Function": 3
-                }
-              },
-              "queryRef": "Min(Proposals.OrdemState)",
-              "nativeQueryRef": "Ordem da etapa",
-              "displayName": "Ordem da etapa"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
                   "Property": "State 0-7 dias"
                 }
               },
