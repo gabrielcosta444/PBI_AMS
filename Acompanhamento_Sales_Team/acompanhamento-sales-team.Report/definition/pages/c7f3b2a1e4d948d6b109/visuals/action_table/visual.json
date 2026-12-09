@@ -38,6 +38,21 @@
                       "Entity": "Proposals"
                     }
                   },
+                  "Property": "DevOpsUrl"
+                }
+              },
+              "queryRef": "Proposals.DevOpsUrl",
+              "nativeQueryRef": "DevOps",
+              "displayName": "DevOps"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Proposals"
+                    }
+                  },
                   "Property": "Title"
                 }
               },
@@ -378,33 +393,14 @@
                   "Value": "false"
                 }
               }
-            }
-          }
-        },
-        {
-          "properties": {
-            "webURL": {
+            },
+            "urlIcon": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_UX_UI"
-                    }
-                  },
-                  "Property": "Link da proposta no DevOps"
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "Proposals.WorkItemId"
           }
         },
         {
@@ -678,6 +674,20 @@
           },
           "selector": {
             "metadata": "Proposals.InternalBlock"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "65D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Proposals.DevOpsUrl"
           }
         }
       ]

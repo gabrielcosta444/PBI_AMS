@@ -38,6 +38,21 @@
                       "Entity": "TechnicalWorkItems"
                     }
                   },
+                  "Property": "DevOpsUrl"
+                }
+              },
+              "queryRef": "TechnicalWorkItems.DevOpsUrl",
+              "nativeQueryRef": "DevOps",
+              "displayName": "DevOps"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TechnicalWorkItems"
+                    }
+                  },
                   "Property": "Title"
                 }
               },
@@ -334,33 +349,14 @@
                   "Value": "false"
                 }
               }
-            }
-          }
-        },
-        {
-          "properties": {
-            "webURL": {
+            },
+            "urlIcon": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_UX_UI"
-                    }
-                  },
-                  "Property": "Link do card técnico no DevOps"
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "TechnicalWorkItems.WorkItemId"
           }
         },
         {
@@ -532,6 +528,20 @@
           },
           "selector": {
             "metadata": "_MedidasTorres.TT Clientes das propostas"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "65D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TechnicalWorkItems.DevOpsUrl"
           }
         }
       ]

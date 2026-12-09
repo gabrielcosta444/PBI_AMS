@@ -378,6 +378,12 @@ table Proposals
 		lineageTag: 95efa4a7-c286-502b-bc9b-6baf2aa02ce6
 		summarizeBy: none
 
+	column DevOpsUrl = IF(ISBLANK([WorkItemId]), BLANK(), "https://dev.azure.com/tfsams/ArcelorMittal%20Sistemas/_workitems/edit/" & FORMAT([WorkItemId], "0", "en-US"))
+		dataType: string
+		dataCategory: WebUrl
+		lineageTag: 6b862c4e-0b09-4f6b-b5ea-6cc3bc99b2f5
+		summarizeBy: none
+
 	partition Proposals = m
 		mode: import
 		source =
