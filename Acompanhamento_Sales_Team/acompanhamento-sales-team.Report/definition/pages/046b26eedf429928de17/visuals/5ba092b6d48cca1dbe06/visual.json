@@ -23,11 +23,11 @@
                       "Entity": "Proposals"
                     }
                   },
-                  "Property": "ReasonforDiscarded"
+                  "Property": "Motivo de recusa"
                 }
               },
-              "queryRef": "Proposals.ReasonforDiscarded",
-              "nativeQueryRef": "ReasonforDiscarded",
+              "queryRef": "Proposals.Motivo de recusa",
+              "nativeQueryRef": "Motivo de recusa",
               "active": true
             }
           ]

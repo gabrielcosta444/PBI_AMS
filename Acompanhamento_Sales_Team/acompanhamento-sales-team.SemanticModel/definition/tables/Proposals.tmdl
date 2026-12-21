@@ -386,6 +386,24 @@ table Proposals
 		dataCategory: WebUrl
 		summarizeBy: none
 
+	/// Motivo de recusa com sinonimos agrupados; o campo original ReasonforDiscarded fica inalterado.
+	column 'Motivo de recusa' =
+			SWITCH(
+			    TRIM('Proposals'[ReasonforDiscarded] & ""),
+			    "Work No Longer Needed", "Customer - Project No Longer Needed",
+			    "Customer - High Cost", "Customer - High Cost / Budget Constraints",
+			    "Customer - Budget Constraints", "Customer - High Cost / Budget Constraints",
+			    "Customer - Response Time Exceeded", "Customer - No Answer / Response Time Exceeded",
+			    "Customer - No Answer After Proposal Expired", "Customer - No Answer / Response Time Exceeded",
+			    'Proposals'[ReasonforDiscarded]
+			)
+		dataType: string
+		displayFolder: 'Visão Geral'
+		lineageTag: c7409edd-f5d7-4d30-bcf0-3627c80f4cca
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
 	partition Proposals = m
 		mode: import
 		source =
@@ -400,9 +418,16 @@ table Proposals
 				        Proposals, "OrdemState",
 				        each if [State] = null then 99 else Record.FieldOrDefault(OrdemPorState, Text.Upper(Text.From([State]), "en-US"), 99),
 				        Int64.Type
-				    )
+				    ),
+				    // Fallback de ausencia: slicers, eixos e tabelas nao exibem valor em branco.
+				    ComFallback = Table.TransformColumns(ComOrdemState, {
+				        {"AssignedToUserName", each if _ = null or Text.Trim(Text.From(_)) = "" then "Não atribuído" else _, type text},
+				        {"AMSClient", each if _ = null or Text.Trim(Text.From(_)) = "" then "Não informado" else _, type text},
+				        {"ProjectWorkTypes", each if _ = null or Text.Trim(Text.From(_)) = "" then "Não informado" else _, type text},
+				        {"ProjectType", each if _ = null or Text.Trim(Text.From(_)) = "" then "Não informado" else _, type text}
+				    })
 				in
-				    ComOrdemState
+				    ComFallback
 
 	annotation PBI_ResultType = Table
 

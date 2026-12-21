@@ -250,7 +250,7 @@ table _MedidasTorres
 			KEEPFILTERS('DimTorreTecnica'[Status mapeamento] <> "Não técnica")
 			)
 			VAR Clientes = CALCULATETABLE(
-			    FILTER(VALUES('Proposals'[AMSClient]), NOT ISBLANK('Proposals'[AMSClient])),
+			    FILTER(VALUES('Proposals'[AMSClient]), NOT ISBLANK('Proposals'[AMSClient]) && 'Proposals'[AMSClient] <> "Não informado"),
 			    KEEPFILTERS(TREATAS(IdsPropostas, 'Proposals'[WorkItemId]))
 			)
 			RETURN IF(HASONEVALUE('TechnicalWorkItems'[WorkItemId]),

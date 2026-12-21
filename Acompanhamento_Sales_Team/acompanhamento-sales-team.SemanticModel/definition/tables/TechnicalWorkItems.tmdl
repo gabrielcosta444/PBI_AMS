@@ -324,6 +324,14 @@ table TechnicalWorkItems
 		dataCategory: WebUrl
 		summarizeBy: none
 
+	/// Exibicao do bloqueio para o slicer; vazio nao e tratado como "Não".
+	column Bloqueado = IF(ISBLANK('TechnicalWorkItems'[Blocked]), "Não informado", IF('TechnicalWorkItems'[Blocked], "Sim", "Não"))
+		dataType: string
+		lineageTag: 4a99d6f1-07fc-4f1b-8ea7-8dfe8f8721b5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
 	partition TechnicalWorkItems = m
 		mode: import
 		source =
@@ -332,9 +340,13 @@ table TechnicalWorkItems
 				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
 				    Workspace = Workspaces{[workspaceId="ee4dc9af-9392-4a69-b183-bc4d97f16312"]}[Data],
 				    Dataflow = Workspace{[dataflowId="f64af376-3174-4dc4-90a4-afc3ec72cd16"]}[Data],
-				    TechnicalWorkItems = Dataflow{[entity="TechnicalWorkItems", version=""]}[Data]
+				    TechnicalWorkItems = Dataflow{[entity="TechnicalWorkItems", version=""]}[Data],
+				    // Fallback de ausencia: slicers e tabelas nao exibem valor em branco.
+				    ComFallback = Table.TransformColumns(TechnicalWorkItems, {
+				        {"AssignedToUserName", each if _ = null or Text.Trim(Text.From(_)) = "" then "Não atribuído" else _, type text}
+				    })
 				in
-				    TechnicalWorkItems
+				    ComFallback
 
 	annotation PBI_NavigationStepName = Navegação
 

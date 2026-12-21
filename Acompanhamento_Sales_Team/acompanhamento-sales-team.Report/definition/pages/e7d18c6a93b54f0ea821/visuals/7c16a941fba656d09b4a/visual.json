@@ -23,11 +23,11 @@
                       "Entity": "TechnicalWorkItems"
                     }
                   },
-                  "Property": "Blocked"
+                  "Property": "Bloqueado"
                 }
               },
-              "queryRef": "TechnicalWorkItems.Blocked",
-              "nativeQueryRef": "Blocked",
+              "queryRef": "TechnicalWorkItems.Bloqueado",
+              "nativeQueryRef": "Bloqueado",
               "active": true
             }
           ]
