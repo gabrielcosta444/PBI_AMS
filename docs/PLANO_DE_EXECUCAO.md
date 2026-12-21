@@ -55,15 +55,15 @@ PBI_AMS/
 | Indicador | Definição | Referência temporal | Observações |
 |---|---|---|---|
 | Solicitações recebidas | `DISTINCTCOUNT(Proposals.WorkItemId)` válidas | `CreatedDate` | Excluir Duplicate Proposal e Incorrect Demand Creation |
-| Propostas submetidas | Propostas distintas cuja **primeira** entrada em Approval ocorreu no período | `ProposalStateHistory.DataEntrada` | Não usar o valor atual de State, nem ApprovalDate como proxy |
-| Propostas aceitas | Closed, Discarded=false | `ClosedDate` | Não contar no mês de criação se foi encerrada depois |
-| Propostas recusadas | Closed, Discarded=true e recusa comercial válida | `ClosedDate` | Excluir duplicidade, criação incorreta e transferência ao suporte |
-| Taxa de aceite | Aceitas / (Aceitas + Recusadas) | eventos de decisão | Só decisões comerciais válidas |
-| Carteira atual | Propostas abertas na data atual | situação atual, sem relação com período selecionado | Excluir duplicidade/criação indevida; respeitar filtros de dimensão |
+| Propostas submetidas | Propostas criadas no período que já entraram em Approval (histórico) | `CreatedDate` | Reentradas contam uma vez; não usar ApprovalDate como proxy |
+| Propostas aceitas | Closed, Discarded=false | `CreatedDate` | Conta no mês de criação, mesmo se encerrada depois |
+| Propostas recusadas | Closed, Discarded=true e recusa comercial válida | `CreatedDate` | Excluir duplicidade, criação incorreta e transferência ao suporte |
+| Taxa de aceite | Aceitas / (Aceitas + Recusadas) | `CreatedDate` (coorte) | Só decisões comerciais válidas |
+| Carteira atual | Propostas abertas na data atual | `CreatedDate` (criadas no período selecionado) | Excluir duplicidade/criação indevida; respeitar filtros de dimensão |
 
 Motivos conhecidos em `ReasonforDiscarded`: `Duplicate Proposal`, `Incorrect Demand Creation`, `Transferred to Support Team`, `Work No Longer Needed`, `Customer - ...`, `AMS Refusal - ...`. As três primeiras categorias recebem tratamento especial conforme tabela. **Não incluir `Duplicate Proposal` num gráfico de recusas comerciais.**
 
-**Atenção ao calendário:** `Calendario` está ligado ativamente a `Proposals.CreatedDate`, e inativamente a `Proposals.ClosedDate` e `ProposalStateHistory.DataEntrada`. A maioria dos KPIs usa evento diferente de criação. Revisar DAX com casos de teste de proposta criada em setembro e aceita em novembro. Respeitar `dateTime` versus `date`.
+**Atenção ao calendário:** `Calendario` está ligado ativamente a `Proposals.CreatedDate`, e inativamente a `Proposals.ClosedDate` e `ProposalStateHistory.DataEntrada`. Por decisão do Sales Team (dez/2026), todos os KPIs da Visão Geral usam `CreatedDate`: proposta criada em setembro e aceita em novembro conta em setembro. As relações inativas não são usadas. Respeitar `dateTime` versus `date`.
 
 **Cuidados com filtro:** sempre documentar se o filtro de período opera em eventos, criação ou foto de carteira; números agregados por datas diferentes não formam necessariamente um funil de coorte. Não usar rótulo “taxa de conversão” para métricas com denominador diferente sem validar.
 

@@ -27,13 +27,13 @@
 
 **Seis tabelas do Dataflow:** `Proposals`, `ProposalStateHistory`, `TechnicalWorkItems`, `ProposalTechnicalLinks`, `ProposalDependencyTypes`, `CardFields`. Outras tabelas no modelo: `Calendario` e `_Medidas`.
 
-- Datas: `Calendario[Date]` -> `Proposals[CreatedDate]` ativo; -> `Proposals[ClosedDate]` inativo; -> `ProposalStateHistory[DataEntrada]` inativo. As medidas por **evento** precisam tratar explicitamente a data de evento e neutralizar o filtro da data de criação quando necessário. Datas são `dateTime`, relações usam `joinOnDateBehavior: datePartOnly`.
+- Datas: `Calendario[Date]` -> `Proposals[CreatedDate]` ativo; -> `Proposals[ClosedDate]` inativo; -> `ProposalStateHistory[DataEntrada]` inativo (não usados pelas medidas). **Todo o período é pela `CreatedDate` (coorte de criação)**: nenhuma medida da Visão Geral usa data de evento. Datas são `dateTime`, relações usam `joinOnDateBehavior: datePartOnly`.
 - **Solicitações recebidas:** contagem por criação, excluindo `ReasonforDiscarded` em `Duplicate Proposal` ou `Incorrect Demand Creation`.
-- **Propostas submetidas:** primeira entrada histórica no State `Approval`, por data dessa entrada (não usar simplesmente `ApprovalDate`).
-- **Propostas aceitas:** `Closed` + `Discarded = FALSE`, por `ClosedDate`.
-- **Propostas recusadas:** `Closed` + `Discarded = TRUE`, por `ClosedDate`, excluindo `Duplicate Proposal`, `Incorrect Demand Creation` e `Transferred to Support Team`. Demais motivos como `Customer - ...`, `AMS Refusal - ...` e `Work No Longer Needed` são recusas, conforme classificação acordada; revisar com a equipe se a regra mudar.
+- **Propostas submetidas:** propostas criadas no período que já entraram em `Approval` pelo histórico (reentradas contam uma vez; não usar `ApprovalDate`).
+- **Propostas aceitas:** `Closed` + `Discarded = FALSE`, por `CreatedDate`.
+- **Propostas recusadas:** `Closed` + `Discarded = TRUE`, por `CreatedDate`, excluindo `Duplicate Proposal`, `Incorrect Demand Creation` e `Transferred to Support Team`. Demais motivos como `Customer - ...`, `AMS Refusal - ...` e `Work No Longer Needed` são recusas, conforme classificação acordada; revisar com a equipe se a regra mudar.
 - **Taxa de aceite:** aceitas / (aceitas + recusadas). **Não** usar submetidas como denominador.
-- **Carteira atual:** propostas abertas agora (não `Closed`), excluindo solicitações administrativas inválidas; é uma foto do estado atual, **não deve variar com o filtro de período**. Respeitar responsável, cliente, torre e projeto, conforme os filtros permitirem.
+- **Carteira atual:** propostas abertas agora (não `Closed`), excluindo solicitações administrativas inválidas; é o State atual das propostas **criadas no período selecionado** (CreatedDate). Respeitar responsável, cliente, torre e projeto, conforme os filtros permitirem.
 - `Proposals[ProjectWorkTypes]`: torre **associada comercialmente** à Proposal. `TechnicalWorkItems[AreaPath]`: área da **torre técnica proprietária** do card. Não misture essas dimensões.
 - Relacionamento de cartas técnicas: `Proposals[WorkItemId]` -> `ProposalTechnicalLinks[ProposalId]` <- `TechnicalWorkItems[WorkItemId]` por `ProposalTechnicalLinks[TechnicalWorkItemId]`. Relacionamento N:N mediado pela ponte; usar `DISTINCTCOUNT` e tratamentos explícitos de contexto, evitando duplicação.
 - Os cards técnicos extraídos representam **somente aqueles vinculados às Proposals coletadas**; não representam automaticamente toda a carteira técnica da empresa.

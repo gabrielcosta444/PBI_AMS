@@ -22,60 +22,27 @@ table _Medidas
 		displayFolder: Visão Geral
 		lineageTag: b527080e-61da-4335-a707-77cb776fa7e7
 
-	/// Primeira entrada da proposta em Approval no intervalo do calendario.
+	/// Propostas criadas no periodo (CreatedDate) que ja entraram em Approval; reentradas contam uma vez.
 	measure 'Propostas submetidas' =
-			VAR DatasSelecionadas = VALUES('Calendario'[Date])
-			RETURN
-			    COALESCE(
-			        CALCULATE(
-			            COUNTROWS(
-			                FILTER(
-			                    SUMMARIZE(
-			                        FILTER(
-			                            'ProposalStateHistory',
-			                            'ProposalStateHistory'[State] = "Approval"
-			                        ),
-			                        'ProposalStateHistory'[WorkItemId],
-			                        "@PrimeiraEntrada",
-			                        MIN('ProposalStateHistory'[DataEntrada])
-			                    ),
-			                    NOT ISBLANK([@PrimeiraEntrada])
-			                        && CONTAINS(
-			                            DatasSelecionadas,
-			                            'Calendario'[Date],
-			                            INT([@PrimeiraEntrada])
-			                        )
-			                )
-			            ),
-			            CROSSFILTER(
-			                'Proposals'[CreatedDate],
-			                'Calendario'[Date],
-			                NONE
-			            )
-			        ),
-			        0
-			    )
+			COALESCE(
+			    CALCULATE(
+			        DISTINCTCOUNT('ProposalStateHistory'[WorkItemId]),
+			        'ProposalStateHistory'[State] = "Approval"
+			    ),
+			    0
+			)
 		formatString: #,0
 		displayFolder: Visão Geral
 		lineageTag: d30cc91f-0017-4f1c-a833-db9f774f3664
 
-	/// Closed e Discarded igual a FALSE, considerando ClosedDate.
+	/// Closed e Discarded igual a FALSE; periodo pela CreatedDate (coorte de criacao).
 	measure 'Propostas aceitas' =
 			COALESCE(
 			    CALCULATE(
 			        DISTINCTCOUNT('Proposals'[WorkItemId]),
 			        'Proposals'[State] = "Closed",
 			        'Proposals'[Discarded] == FALSE(),
-			        NOT ISBLANK('Proposals'[ClosedDate]),
-			        CROSSFILTER(
-			            'Proposals'[CreatedDate],
-			            'Calendario'[Date],
-			            NONE
-			        ),
-			        USERELATIONSHIP(
-			            'Proposals'[ClosedDate],
-			            'Calendario'[Date]
-			        )
+			        NOT ISBLANK('Proposals'[ClosedDate])
 			    ),
 			    0
 			)
@@ -83,7 +50,7 @@ table _Medidas
 		displayFolder: Visão Geral
 		lineageTag: 05c5969d-5843-46fc-a2da-ad2712e5be6a
 
-	/// Closed, Discarded=TRUE e ClosedDate no periodo; nao conta duplicidades, criacoes indevidas nem transferencias ao suporte.
+	/// Closed e Discarded=TRUE, criadas no periodo (CreatedDate); nao conta duplicidades, criacoes indevidas nem transferencias ao suporte.
 	measure 'Propostas recusadas' =
 			COALESCE(
 			    CALCULATE(
@@ -99,15 +66,6 @@ table _Medidas
 			                    "Transferred to Support Team"
 			                }
 			            )
-			        ),
-			        CROSSFILTER(
-			            'Proposals'[CreatedDate],
-			            'Calendario'[Date],
-			            NONE
-			        ),
-			        USERELATIONSHIP(
-			            'Proposals'[ClosedDate],
-			            'Calendario'[Date]
 			        )
 			    ),
 			    0
@@ -196,7 +154,7 @@ table _Medidas
 		displayFolder: Validação
 		lineageTag: 0613ef72-70d6-4d23-955c-bc058c6f1c57
 
-	/// Quantidade atual de propostas em States nao fechados; independe do periodo, mas respeita os demais filtros.
+	/// Propostas em States nao fechados, criadas no periodo selecionado (CreatedDate); respeita os demais filtros.
 	measure 'Carteira atual' =
 			COALESCE(
 			    CALCULATE(
@@ -211,8 +169,7 @@ table _Medidas
 			                    "Incorrect Demand Creation"
 			                }
 			            )
-			        ),
-			        REMOVEFILTERS('Calendario')
+			        )
 			    ),
 			    0
 			)
