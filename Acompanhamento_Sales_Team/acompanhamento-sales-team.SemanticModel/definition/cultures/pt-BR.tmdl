@@ -756,17 +756,17 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "table_medidas.propostas_submetidas": {
+			    "table_medidas.propostas_enviadas": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Medidas",
-			          "ConceptualProperty": "Propostas submetidas"
+			          "ConceptualProperty": "Propostas enviadas"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Submetidas": {
+			          "Enviadas": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

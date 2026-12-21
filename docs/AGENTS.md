@@ -29,10 +29,10 @@
 
 - Datas: `Calendario[Date]` -> `Proposals[CreatedDate]` ativo; -> `Proposals[ClosedDate]` inativo; -> `ProposalStateHistory[DataEntrada]` inativo (não usados pelas medidas). **Todo o período é pela `CreatedDate` (coorte de criação)**: nenhuma medida da Visão Geral usa data de evento. Datas são `dateTime`, relações usam `joinOnDateBehavior: datePartOnly`.
 - **Solicitações recebidas:** contagem por criação, excluindo `ReasonforDiscarded` em `Duplicate Proposal` ou `Incorrect Demand Creation`.
-- **Propostas submetidas:** propostas criadas no período que já entraram em `Approval` pelo histórico (reentradas contam uma vez; não usar `ApprovalDate`).
+- **Propostas enviadas:** propostas criadas no período que já entraram em `Approval` pelo histórico (reentradas contam uma vez; não usar `ApprovalDate`).
 - **Propostas aceitas:** `Closed` + `Discarded = FALSE`, por `CreatedDate`.
 - **Propostas recusadas:** `Closed` + `Discarded = TRUE`, por `CreatedDate`, excluindo `Duplicate Proposal`, `Incorrect Demand Creation` e `Transferred to Support Team`. Demais motivos como `Customer - ...`, `AMS Refusal - ...` e `Work No Longer Needed` são recusas, conforme classificação acordada; revisar com a equipe se a regra mudar.
-- **Taxa de aceite:** aceitas / (aceitas + recusadas). **Não** usar submetidas como denominador.
+- **Taxa de aceite:** aceitas / (aceitas + recusadas). **Não** usar enviadas como denominador.
 - **Carteira atual:** propostas abertas agora (não `Closed`), excluindo solicitações administrativas inválidas; é o State atual das propostas **criadas no período selecionado** (CreatedDate). Respeitar responsável, cliente, torre e projeto, conforme os filtros permitirem.
 - **Período nas páginas Carteira e Gargalos e Torres Técnicas:** slicer `Calendario[Ano]` filtra pela `CreatedDate` da proposta (em Torres, a proposta vinculada ao card). Só as medidas `Validação - ...` mantêm `REMOVEFILTERS('Calendario')`.
 - **Motivo de recusa (agrupado):** coluna `Proposals[Motivo de recusa]` agrupa sinônimos (`Work No Longer Needed` → `Customer - Project No Longer Needed`; `High Cost` + `Budget Constraints`; `Response Time Exceeded` + `No Answer After Proposal Expired`). Usar no gráfico; regras de exclusão continuam em `ReasonforDiscarded`.

@@ -55,7 +55,7 @@ PBI_AMS/
 | Indicador | Definição | Referência temporal | Observações |
 |---|---|---|---|
 | Solicitações recebidas | `DISTINCTCOUNT(Proposals.WorkItemId)` válidas | `CreatedDate` | Excluir Duplicate Proposal e Incorrect Demand Creation |
-| Propostas submetidas | Propostas criadas no período que já entraram em Approval (histórico) | `CreatedDate` | Reentradas contam uma vez; não usar ApprovalDate como proxy |
+| Propostas enviadas | Propostas criadas no período que já entraram em Approval (histórico) | `CreatedDate` | Reentradas contam uma vez; não usar ApprovalDate como proxy |
 | Propostas aceitas | Closed, Discarded=false | `CreatedDate` | Conta no mês de criação, mesmo se encerrada depois |
 | Propostas recusadas | Closed, Discarded=true e recusa comercial válida | `CreatedDate` | Excluir duplicidade, criação incorreta e transferência ao suporte |
 | Taxa de aceite | Aceitas / (Aceitas + Recusadas) | `CreatedDate` (coorte) | Só decisões comerciais válidas |
@@ -98,10 +98,10 @@ Padrão de implementação atual: fundo gráfico registrado e **visuais nativos 
 
 **Objetivo:** finalizar a página 1 antes de criar as seguintes.
 
-- Manter 5 KPIs: Recebidas, Submetidas, Aceitas, Recusadas, Taxa de aceite.
+- Manter 5 KPIs: Recebidas, Enviadas, Aceitas, Recusadas, Taxa de aceite.
 - Manter 4 gráficos, sem acrescentar mais: **Carteira atual por State**, **Evolução mensal**, **Resultados por responsável** (aceitas e recusadas; verificar se o visual de fato usa barras empilhadas), **Motivos de recusa**.
 - **Carteira atual por State:** excluir Closed; verificar ordem operacional `New → Next → Triage → Planning → Build → Approval`, contemplando states adicionais do conjunto real se necessários. Não criar dependência circular `State` ↔ `OrdemState`. Se usar ordenação alternativa, testar com dados.
-- **Evolução mensal:** legenda compreensível, escala adequada, datas em ordem cronológica, intervalo inicial inteligível, propostas recebidas/submetidas/aceitas por suas datas corretas. Não usar dados fictícios.
+- **Evolução mensal:** colunas agrupadas por mês (`Calendario[MesInicioEvolucao]`, eixo categórico) com apenas **Recebidas** e **Enviadas**, ambas pela `CreatedDate`. Janela pelo seletor 3M/6M/12M/Tudo.
 - **Resultados por responsável:** comparar aceitas e recusadas com a mesma regra de datas e dimensões, sem confundir responsável do card técnico com responsável da Proposal.
 - **Motivos de recusa:** mostrar apenas motivos comerciais, evitar excesso de categorias e duplicidades, não mostrar `Duplicate Proposal`, `Incorrect Demand Creation` ou `Transferred to Support Team` como recusa.
 - Conferir correspondência entre valor do gráfico e cartões sob filtros equivalentes, tooltips, números por extenso vs abreviados, textos e nomes de eixos. Verificar `15` medidas no modelo (ou mais, caso novas medidas tenham sido adicionadas intencionalmente), sem recriar duplicatas.

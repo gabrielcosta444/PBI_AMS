@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Propostas submetidas"
+                  "Property": "Propostas enviadas"
                 }
               },
-              "queryRef": "_Medidas.Propostas submetidas",
-              "nativeQueryRef": "Propostas submetidas"
+              "queryRef": "_Medidas.Propostas enviadas",
+              "nativeQueryRef": "Propostas enviadas"
             }
           ]
         }
@@ -216,7 +216,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Propostas submetidas'"
+                  "Value": "'Propostas enviadas'"
                 }
               }
             },

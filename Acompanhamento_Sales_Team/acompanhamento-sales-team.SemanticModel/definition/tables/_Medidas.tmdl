@@ -23,7 +23,7 @@ table _Medidas
 		lineageTag: b527080e-61da-4335-a707-77cb776fa7e7
 
 	/// Propostas criadas no periodo (CreatedDate) que ja entraram em Approval; reentradas contam uma vez.
-	measure 'Propostas submetidas' =
+	measure 'Propostas enviadas' =
 			COALESCE(
 			    CALCULATE(
 			        DISTINCTCOUNT('ProposalStateHistory'[WorkItemId]),
