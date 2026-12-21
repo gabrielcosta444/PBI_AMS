@@ -88,11 +88,11 @@ Padrão de implementação atual: fundo gráfico registrado e **visuais nativos 
 - **Não adicionar State nem Blocked na página executiva.** Isso distorceria alguns indicadores e duplicaria a página 2.
 - Implementar segmentadores/slicers nativos PBIR, posicionados nos campos visuais existentes; ocultar ou retirar apenas a parte decorativa do fundo que conflitar, sem destruir o layout.
 - **Limpar filtros:** configurar botão/bookmark/reset funcional; especificar exatamente o estado restaurado. Não basta desenhar um retângulo “Limpar filtros”.
-- Verificar interações com KPI e gráficos. `Carteira atual` intencionalmente **ignora o período**, mas respeita os demais filtros de dimensão.
+- Verificar interações com KPI e gráficos. `Carteira atual` respeita o período (propostas criadas no período), mas respeita os demais filtros de dimensão.
 - O gráfico de Evolução mensal atualmente exibe muitos meses; restringir a **janela visível inicial** (por exemplo, últimos 12 meses ou ano corrente) sem impedir que o usuário amplie a análise. Preferir estado padrão de filtro/segmentador, não recortar definitivamente os dados.
 - Se o Desktop não aceitar um tipo de slicer/botão criado por JSON, usar visual PBIR conhecido ou adaptar mediante exemplo gerado no Desktop; nunca publicar propriedades de schema inventadas.
 
-**Aceitação:** os cinco slicers aparecem e funcionam; usuário seleciona um responsável e os KPIs/gráficos respondem de maneira coerente; período muda os KPIs de evento mas não o estoque atual; limpar filtros funciona; layout permanece limpo; PBIP abre sem erros.
+**Aceitação:** os cinco slicers aparecem e funcionam; usuário seleciona um responsável e os KPIs/gráficos respondem de maneira coerente; período (CreatedDate) muda todos os KPIs, inclusive a carteira; limpar filtros funciona; layout permanece limpo; PBIP abre sem erros.
 
 ## 4. Etapa 06 — Refinamento e QA da Visão Geral
 
@@ -130,7 +130,7 @@ Padrão de implementação atual: fundo gráfico registrado e **visuais nativos 
 
 **Tabela operacional:** `Propostas que exigem ação`, com WorkItemId, Título, Cliente, State, Responsável, Idade total, Dias no State atual, Bloqueado?, Prazo (`TargetDate`) e Dependência/Tipo de dependência. Usar formatação condicional discreta para bloqueio, vencimento e idade. Se criar botões `Todas`, `Bloqueadas`, `Atrasadas`, `Sem movimentação`, `Vencimento próximo`, especificar critério e fazer esses botões filtrarem de verdade. **Não inventar “alta prioridade” se não existir campo de prioridade na fonte.**
 
-**Temporalidade:** página operacional retrata o **estoque atual**. Decidir de forma explícita se haverá Período: se houver, definir se seleciona coorte por criação ou só indicadores de fluxo. Não permitir que o usuário acredite que vê uma fotografia histórica da carteira sem snapshots. Uma opção é omitir período nesta página e manter filtros de responsável, torre, cliente, State, Bloqueado e tipo de projeto.
+**Temporalidade:** decidido (dez/2026): a página tem filtro de **Período** (`Calendario[Ano]`) no lugar do filtro de Cliente. O período seleciona a coorte de propostas pela `CreatedDate`; as medidas da página não usam `REMOVEFILTERS('Calendario')`.
 
 **Aceitação:** KPIs, quatro gráficos e tabela com casos reais; sinais de atraso, bloqueio e inatividade reproduzíveis em amostras de WorkItemId; sem repetição da contagem simples por State da página 1.
 
@@ -147,7 +147,7 @@ Padrão de implementação atual: fundo gráfico registrado e **visuais nativos 
 - Não usar `BlockedTimeInMinutes` como tempo bloqueado no State. O modelo não possui histórico completo de intervalos de bloqueio; essa métrica fica como melhoria futura e não deve ser inferida de `ProposalStateHistory`.
 - A tabela **Propostas que exigem ação** deve conter `WorkItemId`, `Title`, `AMSClient`, `State`, `AssignedToUserName`, idade total, dias no State atual, `Blocked` (externo), `InternalBlock` (interno), `TargetDate` e `DependencyType`. A medida `Exibir proposta na tabela` mantém somente propostas abertas válidas e aplica o filtro rápido selecionado.
 - Filtros rápidos funcionais, mutuamente exclusivos e limitados à tabela: **Todas**, **Bloqueio externo**, **Bloqueio interno**, **Atrasadas**, **Sem movimentação** e **Vencimento próximo**. As categorias podem se sobrepor nos dados; suas contagens devem ignorar a seleção rápida atual e respeitar os filtros gerais. Remover Alta prioridade.
-- Filtros gerais: Responsável, State, Torre associada (`ProjectWorkTypes`), Cliente, Tipo de projeto e Tipo de dependência (`ProposalDependencyTypes[DependencyType]`). Omitir Período por padrão, pois a página representa o estoque atual e não possui snapshots históricos.
+- Filtros gerais: Responsável, State, Torre associada (`ProjectWorkTypes`), Período (`Calendario[Ano]`, CreatedDate da proposta), Tipo de projeto, Tipo de dependência (`ProposalDependencyTypes[DependencyType]`) e Torre técnica vinculada. Cliente foi removido da página.
 - Adicionar medidas e filtros da Etapa 07 aos visuais. A identidade usa o mesmo sidebar escuro, cabeçalho laranja–magenta–roxo, cartões brancos e roxo principal da Visão Geral; os visuais nativos ficam transparentes sobre o layout, sem duplicar molduras. Conferir sorting, formatos, labels, acessibilidade, responsividade em `FitToPage` e tooltips sem números fictícios.
 - Não usar números fixos do protótipo. Validar casos reais por `WorkItemId` no Desktop e registrar a captura aprovada pelo usuário.
 
@@ -186,7 +186,7 @@ Padrão de implementação atual: fundo gráfico registrado e **visuais nativos 
 
 - Criar terceira página PBIR com ID distinto, atualizar `pages.json` mantendo ordem 1 → 2 → 3.
 - Mesma identidade visual das páginas anteriores, com cinco KPIs e quatro gráficos, mais tabela de cards.
-- Sidebar sugerida: Período (de criação do card, se usar), Torre técnica, State técnico, Responsável técnico, Tipo de card (Enabler/Demand), Bloqueado. Não confundir nome do filtro com os campos comerciais.
+- Sidebar: Período (`Calendario[Ano]`, pela **CreatedDate da proposta vinculada**, não do card), Torre técnica, State técnico, Responsável técnico, Tipo de card (Enabler/Demand), Bloqueado. Não confundir nome do filtro com os campos comerciais.
 - Implementar os visuais reais e, caso haja página de detalhe, navegação que efetivamente funcione, não apenas rótulos de imagem.
 - Testar filtragem entre torre, card técnico, proposta e cliente; um card pode estar ligado a várias propostas.
 

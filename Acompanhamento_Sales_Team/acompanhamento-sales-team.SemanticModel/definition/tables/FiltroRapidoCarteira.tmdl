@@ -75,8 +75,7 @@ table FiltroRapidoCarteira
 			        SUMX(
 			            VALUES('Proposals'[WorkItemId]),
 			            [CG Exibir proposta na tabela]
-			        ),
-			        REMOVEFILTERS('Calendario')
+			        )
 			    ),
 			    0
 			)

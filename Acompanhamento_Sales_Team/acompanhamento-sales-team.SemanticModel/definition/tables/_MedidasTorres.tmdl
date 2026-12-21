@@ -6,7 +6,6 @@ table _MedidasTorres
 			COALESCE(
 			    CALCULATE(
 			        DISTINCTCOUNT('ProposalTechnicalLinks'[TechnicalWorkItemId]),
-			        REMOVEFILTERS('Calendario'),
 			        KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			        KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
 			        KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"}),
@@ -24,7 +23,6 @@ table _MedidasTorres
 			COALESCE(
 			    CALCULATE(
 			        DISTINCTCOUNT('ProposalTechnicalLinks'[ProposalId]),
-			        REMOVEFILTERS('Calendario'),
 			        KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			        KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
 			        KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"}),
@@ -111,7 +109,6 @@ table _MedidasTorres
 	measure 'TT Idade do card (dias)' =
 			VAR IdsPropostas = CALCULATETABLE(
 			    FILTER(VALUES('ProposalTechnicalLinks'[ProposalId]), NOT ISBLANK('ProposalTechnicalLinks'[ProposalId])),
-			    REMOVEFILTERS('Calendario'),
 			    KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			    KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
 			    KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"}),
@@ -123,7 +120,6 @@ table _MedidasTorres
 			VAR DataMaisAntiga =
 			    CALCULATE(
 			        MIN('Proposals'[DataEntradaTechnicalProposal]),
-			        REMOVEFILTERS('Calendario'),
 			        KEEPFILTERS(TREATAS(IdsPropostas, 'Proposals'[WorkItemId])),
 			        KEEPFILTERS(NOT ISBLANK('Proposals'[DataEntradaTechnicalProposal])),
 			        KEEPFILTERS('Proposals'[DataEntradaTechnicalProposal] < TODAY() + 1)
@@ -144,8 +140,7 @@ table _MedidasTorres
 			            [TT Cards técnicos ativos] > 0
 			        ),
 			        [TT Idade do card (dias)]
-			    ),
-			    REMOVEFILTERS('Calendario')
+			    )
 			)
 		formatString: 0.0
 		displayFolder: 'Indicadores'
@@ -160,8 +155,7 @@ table _MedidasTorres
 			            [TT Cards técnicos ativos] > 0 && NOT ISBLANK([TT Idade do card (dias)])
 			        ),
 			        [TT Idade do card (dias)]
-			    ),
-			    REMOVEFILTERS('Calendario')
+			    )
 			)
 		formatString: 0.0
 		displayFolder: 'Gráficos'
@@ -229,7 +223,6 @@ table _MedidasTorres
 	measure 'TT IDs de propostas relacionadas' =
 			VAR IdsPropostas = CALCULATETABLE(
 			    FILTER(VALUES('ProposalTechnicalLinks'[ProposalId]), NOT ISBLANK('ProposalTechnicalLinks'[ProposalId])),
-			    REMOVEFILTERS('Calendario'),
 			    KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			    KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
 			    KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"}),
@@ -248,7 +241,6 @@ table _MedidasTorres
 	measure 'TT Clientes das propostas' =
 			VAR IdsPropostas = CALCULATETABLE(
 			    FILTER(VALUES('ProposalTechnicalLinks'[ProposalId]), NOT ISBLANK('ProposalTechnicalLinks'[ProposalId])),
-			    REMOVEFILTERS('Calendario'),
 			    KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			    KEEPFILTERS(NOT ('Proposals'[ReasonforDiscarded] IN {"Duplicate Proposal", "Incorrect Demand Creation"})),
 			    KEEPFILTERS('TechnicalWorkItems'[WorkItemType] IN {"Enabler", "Demanda", "Demand"}),
@@ -259,7 +251,6 @@ table _MedidasTorres
 			)
 			VAR Clientes = CALCULATETABLE(
 			    FILTER(VALUES('Proposals'[AMSClient]), NOT ISBLANK('Proposals'[AMSClient])),
-			    REMOVEFILTERS('Calendario'),
 			    KEEPFILTERS(TREATAS(IdsPropostas, 'Proposals'[WorkItemId]))
 			)
 			RETURN IF(HASONEVALUE('TechnicalWorkItems'[WorkItemId]),
@@ -306,8 +297,7 @@ table _MedidasTorres
 			                    DATEDIFF(INT(DataEntrada), Hoje, DAY),
 			                    BLANK()
 			                )
-			        ),
-			        REMOVEFILTERS('Calendario')
+			        )
 			    )
 		formatString: 0.0
 		displayFolder: 'Gráficos'

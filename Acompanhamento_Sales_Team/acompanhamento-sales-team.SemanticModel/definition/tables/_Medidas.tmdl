@@ -301,8 +301,7 @@ table _Medidas
 			            KEEPFILTERS(
 			                FILTER(
 			                    CALCULATETABLE(
-			                        VALUES('Proposals'[TargetDate]),
-			                        REMOVEFILTERS('Calendario')
+			                        VALUES('Proposals'[TargetDate])
 			                    ),
 			                    NOT ISBLANK('Proposals'[TargetDate])
 			                        && DATEVALUE('Proposals'[TargetDate]) < Hoje
@@ -325,8 +324,7 @@ table _Medidas
 			            KEEPFILTERS(
 			                FILTER(
 			                    CALCULATETABLE(
-			                        VALUES('Proposals'[ChangedDate]),
-			                        REMOVEFILTERS('Calendario')
+			                        VALUES('Proposals'[ChangedDate])
 			                    ),
 			                    NOT ISBLANK('Proposals'[ChangedDate])
 			                        && DATEVALUE('Proposals'[ChangedDate]) < Hoje - 15
@@ -346,7 +344,6 @@ table _Medidas
 			    FILTER(
 			        CALCULATETABLE(
 			            'Proposals',
-			            REMOVEFILTERS('Calendario'),
 			            KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			            KEEPFILTERS('Proposals'[State] <> "Closed"),
 			            KEEPFILTERS(NOT ISBLANK('Proposals'[State])),
@@ -377,8 +374,7 @@ table _Medidas
 	measure 'Idade proposta (dias)' =
 			VAR DataCriacao =
 			    CALCULATE(
-			        MIN('Proposals'[CreatedDate]),
-			        REMOVEFILTERS('Calendario')
+			        MIN('Proposals'[CreatedDate])
 			    )
 			RETURN
 			    IF(
@@ -394,8 +390,7 @@ table _Medidas
 	measure 'Dias no State atual' =
 			VAR DataState =
 			    CALCULATE(
-			        MIN('Proposals'[StateChangeDate]),
-			        REMOVEFILTERS('Calendario')
+			        MIN('Proposals'[StateChangeDate])
 			    )
 			RETURN
 			    IF(
@@ -414,7 +409,6 @@ table _Medidas
 			    FILTER(
 			        CALCULATETABLE(
 			            'Proposals',
-			            REMOVEFILTERS('Calendario'),
 			            KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			            KEEPFILTERS('Proposals'[State] <> "Closed"),
 			            KEEPFILTERS(NOT ISBLANK('Proposals'[State])),
@@ -448,8 +442,7 @@ table _Medidas
 			            KEEPFILTERS(
 			                FILTER(
 			                    CALCULATETABLE(
-			                        VALUES('Proposals'[CreatedDate]),
-			                        REMOVEFILTERS('Calendario')
+			                        VALUES('Proposals'[CreatedDate])
 			                    ),
 			                    NOT ISBLANK('Proposals'[CreatedDate])
 			                        && DATEVALUE('Proposals'[CreatedDate]) >= Hoje - 7
@@ -472,8 +465,7 @@ table _Medidas
 			            KEEPFILTERS(
 			                FILTER(
 			                    CALCULATETABLE(
-			                        VALUES('Proposals'[CreatedDate]),
-			                        REMOVEFILTERS('Calendario')
+			                        VALUES('Proposals'[CreatedDate])
 			                    ),
 			                    DATEVALUE('Proposals'[CreatedDate]) >= Hoje - 15
 			                        && DATEVALUE('Proposals'[CreatedDate]) < Hoje - 7
@@ -495,8 +487,7 @@ table _Medidas
 			            KEEPFILTERS(
 			                FILTER(
 			                    CALCULATETABLE(
-			                        VALUES('Proposals'[CreatedDate]),
-			                        REMOVEFILTERS('Calendario')
+			                        VALUES('Proposals'[CreatedDate])
 			                    ),
 			                    DATEVALUE('Proposals'[CreatedDate]) >= Hoje - 30
 			                        && DATEVALUE('Proposals'[CreatedDate]) < Hoje - 15
@@ -518,8 +509,7 @@ table _Medidas
 			            KEEPFILTERS(
 			                FILTER(
 			                    CALCULATETABLE(
-			                        VALUES('Proposals'[CreatedDate]),
-			                        REMOVEFILTERS('Calendario')
+			                        VALUES('Proposals'[CreatedDate])
 			                    ),
 			                    NOT ISBLANK('Proposals'[CreatedDate])
 			                        && DATEVALUE('Proposals'[CreatedDate]) < Hoje - 30
@@ -540,8 +530,7 @@ table _Medidas
 			        KEEPFILTERS(
 			            FILTER(
 			                CALCULATETABLE(
-			                    VALUES('Proposals'[BlockedReason]),
-			                    REMOVEFILTERS('Calendario')
+			                    VALUES('Proposals'[BlockedReason])
 			                ),
 			                LEN(TRIM('Proposals'[BlockedReason] & "")) = 0
 			            )
@@ -580,7 +569,6 @@ table _Medidas
 			    FILTER(
 			        CALCULATETABLE(
 			            'Proposals',
-			            REMOVEFILTERS('Calendario'),
 			            KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			            KEEPFILTERS('Proposals'[State] <> "Closed"),
 			            KEEPFILTERS(NOT ISBLANK('Proposals'[State])),
@@ -611,7 +599,6 @@ table _Medidas
 			    FILTER(
 			        CALCULATETABLE(
 			            'Proposals',
-			            REMOVEFILTERS('Calendario'),
 			            KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			            KEEPFILTERS('Proposals'[State] <> "Closed"),
 			            KEEPFILTERS(NOT ISBLANK('Proposals'[State])),
@@ -645,8 +632,7 @@ table _Medidas
 			            KEEPFILTERS(
 			                FILTER(
 			                    CALCULATETABLE(
-			                        VALUES('Proposals'[StateChangeDate]),
-			                        REMOVEFILTERS('Calendario')
+			                        VALUES('Proposals'[StateChangeDate])
 			                    ),
 			                    NOT ISBLANK('Proposals'[StateChangeDate])
 			                        && DATEVALUE('Proposals'[StateChangeDate]) >= Hoje - 7
@@ -670,8 +656,7 @@ table _Medidas
 			            KEEPFILTERS(
 			                FILTER(
 			                    CALCULATETABLE(
-			                        VALUES('Proposals'[StateChangeDate]),
-			                        REMOVEFILTERS('Calendario')
+			                        VALUES('Proposals'[StateChangeDate])
 			                    ),
 			                    DATEVALUE('Proposals'[StateChangeDate]) >= Hoje - 15
 			                        && DATEVALUE('Proposals'[StateChangeDate]) < Hoje - 7
@@ -694,8 +679,7 @@ table _Medidas
 			            KEEPFILTERS(
 			                FILTER(
 			                    CALCULATETABLE(
-			                        VALUES('Proposals'[StateChangeDate]),
-			                        REMOVEFILTERS('Calendario')
+			                        VALUES('Proposals'[StateChangeDate])
 			                    ),
 			                    DATEVALUE('Proposals'[StateChangeDate]) >= Hoje - 30
 			                        && DATEVALUE('Proposals'[StateChangeDate]) < Hoje - 15
@@ -718,8 +702,7 @@ table _Medidas
 			            KEEPFILTERS(
 			                FILTER(
 			                    CALCULATETABLE(
-			                        VALUES('Proposals'[StateChangeDate]),
-			                        REMOVEFILTERS('Calendario')
+			                        VALUES('Proposals'[StateChangeDate])
 			                    ),
 			                    DATEVALUE('Proposals'[StateChangeDate]) >= Hoje - 60
 			                        && DATEVALUE('Proposals'[StateChangeDate]) < Hoje - 30
@@ -742,8 +725,7 @@ table _Medidas
 			            KEEPFILTERS(
 			                FILTER(
 			                    CALCULATETABLE(
-			                        VALUES('Proposals'[StateChangeDate]),
-			                        REMOVEFILTERS('Calendario')
+			                        VALUES('Proposals'[StateChangeDate])
 			                    ),
 			                    NOT ISBLANK('Proposals'[StateChangeDate])
 			                        && DATEVALUE('Proposals'[StateChangeDate]) < Hoje - 60
@@ -833,8 +815,7 @@ table _Medidas
 			            KEEPFILTERS(
 			                FILTER(
 			                    CALCULATETABLE(
-			                        VALUES('Proposals'[TargetDate]),
-			                        REMOVEFILTERS('Calendario')
+			                        VALUES('Proposals'[TargetDate])
 			                    ),
 			                    NOT ISBLANK('Proposals'[TargetDate])
 			                        && DATEVALUE('Proposals'[TargetDate]) >= Hoje
