@@ -138,6 +138,22 @@ table _Medidas
 		displayFolder: Validação
 		lineageTag: c98072ab-8e43-4335-af8e-db9988e7c7fe
 
+	/// Propostas abertas com Discarded verdadeiro: saem da carteira e devem ser fechadas no DevOps. Ignora o periodo.
+	measure 'Validação - abertas marcadas como descartadas' =
+			COALESCE(
+			    CALCULATE(
+			        DISTINCTCOUNT('Proposals'[WorkItemId]),
+			        'Proposals'[State] <> "Closed",
+			        NOT ISBLANK('Proposals'[State]),
+			        'Proposals'[Discarded] == TRUE(),
+			        REMOVEFILTERS('Calendario')
+			    ),
+			    0
+			)
+		formatString: #,0
+		displayFolder: Validação
+		lineageTag: 6c37e2ce-8b9e-4a20-8448-812ed093072f
+
 	/// Contagem historica dos encaminhamentos ao suporte, que nao sao recusas comerciais.
 	measure 'Validação - transferidas ao suporte' =
 			COALESCE(
@@ -154,7 +170,7 @@ table _Medidas
 		displayFolder: Validação
 		lineageTag: 0613ef72-70d6-4d23-955c-bc058c6f1c57
 
-	/// Propostas em States nao fechados, criadas no periodo selecionado (CreatedDate); respeita os demais filtros.
+	/// Propostas em States nao fechados e nao descartadas, criadas no periodo selecionado (CreatedDate); respeita os demais filtros.
 	measure 'Carteira atual' =
 			COALESCE(
 			    CALCULATE(
@@ -162,6 +178,7 @@ table _Medidas
 			        KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			        KEEPFILTERS('Proposals'[State] <> "Closed"),
 			        KEEPFILTERS(NOT ISBLANK('Proposals'[State])),
+			        KEEPFILTERS(NOT ('Proposals'[Discarded] == TRUE())),
 			        KEEPFILTERS(
 			            NOT (
 			                'Proposals'[ReasonforDiscarded] IN {
@@ -347,6 +364,7 @@ table _Medidas
 			            KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			            KEEPFILTERS('Proposals'[State] <> "Closed"),
 			            KEEPFILTERS(NOT ISBLANK('Proposals'[State])),
+			            KEEPFILTERS(NOT ('Proposals'[Discarded] == TRUE())),
 			            KEEPFILTERS(
 			                NOT (
 			                    'Proposals'[ReasonforDiscarded] IN {
@@ -412,6 +430,7 @@ table _Medidas
 			            KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			            KEEPFILTERS('Proposals'[State] <> "Closed"),
 			            KEEPFILTERS(NOT ISBLANK('Proposals'[State])),
+			            KEEPFILTERS(NOT ('Proposals'[Discarded] == TRUE())),
 			            KEEPFILTERS(
 			                NOT (
 			                    'Proposals'[ReasonforDiscarded] IN {
@@ -572,6 +591,7 @@ table _Medidas
 			            KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			            KEEPFILTERS('Proposals'[State] <> "Closed"),
 			            KEEPFILTERS(NOT ISBLANK('Proposals'[State])),
+			            KEEPFILTERS(NOT ('Proposals'[Discarded] == TRUE())),
 			            KEEPFILTERS(
 			                NOT (
 			                    'Proposals'[ReasonforDiscarded] IN {
@@ -602,6 +622,7 @@ table _Medidas
 			            KEEPFILTERS('Proposals'[WorkItemType] = "Proposal"),
 			            KEEPFILTERS('Proposals'[State] <> "Closed"),
 			            KEEPFILTERS(NOT ISBLANK('Proposals'[State])),
+			            KEEPFILTERS(NOT ('Proposals'[Discarded] == TRUE())),
 			            KEEPFILTERS(
 			                NOT (
 			                    'Proposals'[ReasonforDiscarded] IN {
