@@ -138,22 +138,6 @@ table _Medidas
 		displayFolder: Validação
 		lineageTag: c98072ab-8e43-4335-af8e-db9988e7c7fe
 
-	/// Propostas abertas com Discarded verdadeiro: saem da carteira e devem ser fechadas no DevOps. Ignora o periodo.
-	measure 'Validação - abertas marcadas como descartadas' =
-			COALESCE(
-			    CALCULATE(
-			        DISTINCTCOUNT('Proposals'[WorkItemId]),
-			        'Proposals'[State] <> "Closed",
-			        NOT ISBLANK('Proposals'[State]),
-			        'Proposals'[Discarded] == TRUE(),
-			        REMOVEFILTERS('Calendario')
-			    ),
-			    0
-			)
-		formatString: #,0
-		displayFolder: Validação
-		lineageTag: 6c37e2ce-8b9e-4a20-8448-812ed093072f
-
 	/// Contagem historica dos encaminhamentos ao suporte, que nao sao recusas comerciais.
 	measure 'Validação - transferidas ao suporte' =
 			COALESCE(
@@ -878,6 +862,22 @@ table _Medidas
 		formatString: 0
 		displayFolder: 'Carteira e Gargalos\Tabela'
 		lineageTag: f0e13d90-c0ad-4763-a4e7-4d1b355791ea
+
+	/// Propostas abertas com Discarded verdadeiro: saem da carteira e devem ser fechadas no DevOps. Ignora o periodo.
+	measure 'Validação - abertas marcadas como descartadas' =
+			COALESCE(
+			    CALCULATE(
+			        DISTINCTCOUNT('Proposals'[WorkItemId]),
+			        'Proposals'[State] <> "Closed",
+			        NOT ISBLANK('Proposals'[State]),
+			        'Proposals'[Discarded] == TRUE(),
+			        REMOVEFILTERS('Calendario')
+			    ),
+			    0
+			)
+		formatString: #,0
+		displayFolder: Validação
+		lineageTag: 6c37e2ce-8b9e-4a20-8448-812ed093072f
 
 	column Placeholder
 		dataType: string

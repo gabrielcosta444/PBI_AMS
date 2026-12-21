@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "clear_filters",
   "position": {
-    "x": 22,
-    "y": 891,
+    "x": 23.940886699507388,
+    "y": 954.97536945812806,
     "z": 26000,
     "height": 57,
     "width": 240,
