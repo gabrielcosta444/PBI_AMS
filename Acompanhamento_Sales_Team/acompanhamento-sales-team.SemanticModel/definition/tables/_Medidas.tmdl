@@ -882,6 +882,24 @@ table _Medidas
 
 		annotation SummarizationSetBy = User
 
+	/// Filtro do grafico Resultados por responsavel: oculta quem nao tem resultado no periodo.
+	measure 'RP Exibir responsável' = IF([Propostas aceitas] + [Propostas recusadas] > 0, 1, 0)
+		formatString: 0
+		displayFolder: 'Apoio\Exibição'
+		lineageTag: 3b7a1d8e-2aa6-41f3-84b4-7a12006d45db
+
+	/// Filtro do grafico Carteira em andamento por responsavel: oculta quem tem 0.
+	measure 'CG Exibir responsável em andamento' = IF([Propostas em andamento] > 0, 1, 0)
+		formatString: 0
+		displayFolder: 'Apoio\Exibição'
+		lineageTag: cebdc42c-8179-49f6-b539-dbfb266cdaca
+
+	/// Filtro do grafico Dependencias nas propostas bloqueadas: oculta tipos sem bloqueio.
+	measure 'CG Exibir dependência' = IF([Propostas com bloqueio interno por dependência] + [Propostas com bloqueio externo por dependência] > 0, 1, 0)
+		formatString: 0
+		displayFolder: 'Apoio\Exibição'
+		lineageTag: 489b6ee3-c022-483d-a16e-d9349bd4ea74
+
 	partition _Medidas = calculated
 		mode: import
 		source = DATATABLE("Placeholder", STRING, {{""}})

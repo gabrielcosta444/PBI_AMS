@@ -351,6 +351,30 @@ table _MedidasTorres
 		summarizeBy: none
 		sourceColumn: [Placeholder]
 
+	/// Filtro do grafico Bloqueios por torre: oculta torres sem cards ativos.
+	measure 'TT Exibir torre (bloqueios)' = IF([TT Cards não bloqueados] + [TT Cards bloqueados] + [TT Cards sem status de bloqueio] > 0, 1, 0)
+		formatString: 0
+		displayFolder: 'Apoio'
+		lineageTag: d47f47d6-a486-4545-af13-fdecb6873979
+
+	/// Filtro do grafico Propostas vinculadas por torre: oculta torres com 0.
+	measure 'TT Exibir torre (propostas)' = IF([TT Propostas impactadas] > 0, 1, 0)
+		formatString: 0
+		displayFolder: 'Apoio'
+		lineageTag: e656c1d4-ae9e-43ae-9831-ff13707aa273
+
+	/// Filtro do grafico de cards acima do limite de aging: oculta torres com 0.
+	measure 'TT Exibir torre (acima do limite)' = IF([TT Cards acima do limite] > 0, 1, 0)
+		formatString: 0
+		displayFolder: 'Apoio'
+		lineageTag: 95a6a1a5-4e20-4649-afe6-ff55f34600e2
+
+	/// Filtro do grafico Aging medio por torre: oculta torres sem cards com aging.
+	measure 'TT Exibir torre (aging)' = IF([TT Cards técnicos ativos] > 0 && NOT ISBLANK([TT Aging médio (dias)]), 1, 0)
+		formatString: 0
+		displayFolder: 'Apoio'
+		lineageTag: 2ff3af94-deea-4123-9976-720b6acf8969
+
 	partition _MedidasTorres = calculated
 		mode: import
 		source = DATATABLE("Placeholder", STRING, {{""}})

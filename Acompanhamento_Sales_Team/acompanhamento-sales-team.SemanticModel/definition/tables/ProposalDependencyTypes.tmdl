@@ -28,9 +28,16 @@ table ProposalDependencyTypes
 				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
 				    Workspace = Workspaces{[workspaceId="ee4dc9af-9392-4a69-b183-bc4d97f16312"]}[Data],
 				    Dataflow = Workspace{[dataflowId="f64af376-3174-4dc4-90a4-afc3ec72cd16"]}[Data],
-				    ProposalDependencyTypes = Dataflow{[entity="ProposalDependencyTypes", version=""]}[Data]
+				    ProposalDependencyTypes = Dataflow{[entity="ProposalDependencyTypes", version=""]}[Data],
+				    // Fallback: propostas sem tipo de dependencia aparecem como "Sem dependência informada" no grafico e no slicer.
+				    Proposals = Dataflow{[entity="Proposals", version=""]}[Data],
+				    ComTipo = List.Buffer(List.Distinct(ProposalDependencyTypes[WorkItemId])),
+				    SemTipo = Table.SelectRows(Table.SelectColumns(Proposals, {"WorkItemId"}),
+				        each [WorkItemId] <> null and not List.Contains(ComTipo, [WorkItemId])),
+				    Fallback = Table.AddColumn(SemTipo, "DependencyType", each "Sem dependência informada", type text),
+				    Resultado = Table.TransformColumnTypes(Table.Combine({ProposalDependencyTypes, Fallback}), {{"WorkItemId", Int64.Type}, {"DependencyType", type text}})
 				in
-				    ProposalDependencyTypes
+				    Resultado
 
 	annotation PBI_NavigationStepName = Navegação
 
