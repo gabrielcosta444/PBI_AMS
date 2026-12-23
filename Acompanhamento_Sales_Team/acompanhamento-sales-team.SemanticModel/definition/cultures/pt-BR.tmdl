@@ -919,19 +919,7 @@ cultureInfo pt-BR
 			          "ConceptualProperty": "Última atualização do relatório"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Referência dos dados": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_ux_ui.cg_situação_do_prazo": {
 			      "Definition": {

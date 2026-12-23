@@ -105,6 +105,13 @@
                   "Value": "64L"
                 }
               }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "25L"
+                }
+              }
             }
           }
         }

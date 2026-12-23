@@ -137,6 +137,13 @@
                   "Value": "55L"
                 }
               }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "25L"
+                }
+              }
             }
           }
         }
@@ -277,7 +284,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11L"
+                  "Value": "10D"
                 }
               }
             },

@@ -30,11 +30,11 @@ table Proposals
 
 	column State
 		dataType: string
-		sortByColumn: OrdemState
 		displayFolder: 'Visão Geral'
 		lineageTag: f69bb2a6-8a6e-4050-877d-49b51dfb4a20
 		summarizeBy: none
 		sourceColumn: State
+		sortByColumn: OrdemState
 
 		annotation SummarizationSetBy = Automatic
 
@@ -339,16 +339,6 @@ table Proposals
 
 		annotation SummarizationSetBy = Automatic
 
-	column OrdemState
-		dataType: int64
-		isHidden
-		formatString: 0
-		lineageTag: 3db75a45-8a19-440f-8f0e-703899b42df4
-		summarizeBy: none
-		sourceColumn: OrdemState
-
-		annotation SummarizationSetBy = User
-
 	column BlockedReasonDisplay = IF([Blocked] = TRUE() && LEN(TRIM([BlockedReason] & "")) = 0, "(Sem motivo)", [BlockedReason])
 		dataType: string
 		displayFolder: 'Carteira e Gargalos'
@@ -385,6 +375,16 @@ table Proposals
 		lineageTag: 6b862c4e-0b09-4f6b-b5ea-6cc3bc99b2f5
 		dataCategory: WebUrl
 		summarizeBy: none
+
+	column OrdemState
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3db75a45-8a19-440f-8f0e-703899b42df4
+		summarizeBy: none
+		sourceColumn: OrdemState
+
+		annotation SummarizationSetBy = User
 
 	/// Motivo de recusa com sinonimos agrupados e fallback Sem motivo informado; ReasonforDiscarded fica inalterado.
 	column 'Motivo de recusa' =

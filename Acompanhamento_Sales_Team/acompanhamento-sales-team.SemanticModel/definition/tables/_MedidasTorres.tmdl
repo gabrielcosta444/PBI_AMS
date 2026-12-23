@@ -344,13 +344,6 @@ table _MedidasTorres
 		displayFolder: 'Tabela'
 		lineageTag: e9f4035c-5e2f-5ef8-851a-4918f62cb2f6
 
-	column Placeholder
-		dataType: string
-		isHidden
-		lineageTag: 7bd1952d-dc41-5e77-b3f6-ed0805bd6efc
-		summarizeBy: none
-		sourceColumn: [Placeholder]
-
 	/// Filtro do grafico Bloqueios por torre: oculta torres sem cards ativos.
 	measure 'TT Exibir torre (bloqueios)' = IF([TT Cards não bloqueados] + [TT Cards bloqueados] + [TT Cards sem status de bloqueio] > 0, 1, 0)
 		formatString: 0
@@ -374,6 +367,13 @@ table _MedidasTorres
 		formatString: 0
 		displayFolder: 'Apoio'
 		lineageTag: 2ff3af94-deea-4123-9976-720b6acf8969
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 7bd1952d-dc41-5e77-b3f6-ed0805bd6efc
+		summarizeBy: none
+		sourceColumn: [Placeholder]
 
 	partition _MedidasTorres = calculated
 		mode: import

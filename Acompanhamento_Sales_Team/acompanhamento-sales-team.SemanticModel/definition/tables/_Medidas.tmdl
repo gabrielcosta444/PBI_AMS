@@ -138,22 +138,6 @@ table _Medidas
 		displayFolder: Validação
 		lineageTag: c98072ab-8e43-4335-af8e-db9988e7c7fe
 
-	/// Propostas abertas com Discarded verdadeiro: saem da carteira e devem ser fechadas no DevOps. Ignora o periodo.
-	measure 'Validação - abertas marcadas como descartadas' =
-			COALESCE(
-			    CALCULATE(
-			        DISTINCTCOUNT('Proposals'[WorkItemId]),
-			        'Proposals'[State] <> "Closed",
-			        NOT ISBLANK('Proposals'[State]),
-			        'Proposals'[Discarded] == TRUE(),
-			        REMOVEFILTERS('Calendario')
-			    ),
-			    0
-			)
-		formatString: #,0
-		displayFolder: Validação
-		lineageTag: 6c37e2ce-8b9e-4a20-8448-812ed093072f
-
 	/// Contagem historica dos encaminhamentos ao suporte, que nao sao recusas comerciais.
 	measure 'Validação - transferidas ao suporte' =
 			COALESCE(
@@ -873,14 +857,21 @@ table _Medidas
 		displayFolder: 'Carteira e Gargalos\Tabela'
 		lineageTag: f0e13d90-c0ad-4763-a4e7-4d1b355791ea
 
-	column Placeholder
-		dataType: string
-		isHidden
-		lineageTag: 4ca94cc2-280c-4bbf-b2f8-af4505874d80
-		summarizeBy: none
-		sourceColumn: [Placeholder]
-
-		annotation SummarizationSetBy = User
+	/// Propostas abertas com Discarded verdadeiro: saem da carteira e devem ser fechadas no DevOps. Ignora o periodo.
+	measure 'Validação - abertas marcadas como descartadas' =
+			COALESCE(
+			    CALCULATE(
+			        DISTINCTCOUNT('Proposals'[WorkItemId]),
+			        'Proposals'[State] <> "Closed",
+			        NOT ISBLANK('Proposals'[State]),
+			        'Proposals'[Discarded] == TRUE(),
+			        REMOVEFILTERS('Calendario')
+			    ),
+			    0
+			)
+		formatString: #,0
+		displayFolder: Validação
+		lineageTag: 6c37e2ce-8b9e-4a20-8448-812ed093072f
 
 	/// Filtro do grafico Resultados por responsavel: oculta quem nao tem resultado no periodo.
 	measure 'RP Exibir responsável' = IF([Propostas aceitas] + [Propostas recusadas] > 0, 1, 0)
@@ -899,6 +890,15 @@ table _Medidas
 		formatString: 0
 		displayFolder: 'Apoio\Exibição'
 		lineageTag: 489b6ee3-c022-483d-a16e-d9349bd4ea74
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 4ca94cc2-280c-4bbf-b2f8-af4505874d80
+		summarizeBy: none
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = User
 
 	partition _Medidas = calculated
 		mode: import
