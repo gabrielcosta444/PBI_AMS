@@ -138,6 +138,22 @@ table _Medidas
 		displayFolder: Validação
 		lineageTag: c98072ab-8e43-4335-af8e-db9988e7c7fe
 
+	/// Propostas abertas com Discarded verdadeiro: saem da carteira e devem ser fechadas no DevOps. Ignora o periodo.
+	measure 'Validação - abertas marcadas como descartadas' =
+			COALESCE(
+			    CALCULATE(
+			        DISTINCTCOUNT('Proposals'[WorkItemId]),
+			        'Proposals'[State] <> "Closed",
+			        NOT ISBLANK('Proposals'[State]),
+			        'Proposals'[Discarded] == TRUE(),
+			        REMOVEFILTERS('Calendario')
+			    ),
+			    0
+			)
+		formatString: #,0
+		displayFolder: Validação
+		lineageTag: 6c37e2ce-8b9e-4a20-8448-812ed093072f
+
 	/// Contagem historica dos encaminhamentos ao suporte, que nao sao recusas comerciais.
 	measure 'Validação - transferidas ao suporte' =
 			COALESCE(
@@ -202,17 +218,11 @@ table _Medidas
 		lineageTag: ad71cc21-8135-4a59-b1c9-1354050c891d
 
 	/// Recusas comerciais com ReasonforDiscarded preenchido (sem nulos, vazios ou so espacos).
-	/// As exclusoes administrativas e o periodo de fechamento ja estao na medida base Propostas recusadas.
-	measure 'Recusas com motivo informado' =
-			CALCULATE(
-			    [Propostas recusadas],
-			    KEEPFILTERS(
-			        FILTER(
-			            VALUES('Proposals'[ReasonforDiscarded]),
-			            LEN(TRIM('Proposals'[ReasonforDiscarded] & "")) > 0
-			        )
-			    )
-			)
+	/// Recusas comerciais por motivo; inclui descartadas sem motivo (rotulo Sem motivo informado).
+	measure 'Recusas por motivo' =
+			VAR Recusas = [Propostas recusadas]
+			// Vazio em vez de 0: o grafico oculta motivos sem recusa e as linhas de propostas nao descartadas.
+			RETURN IF(Recusas > 0, Recusas)
 		formatString: #,0
 		displayFolder: 'Visão Geral\Gráficos'
 		lineageTag: bf334d7f-f4d7-4fdb-b4af-5613e53a2dd4
@@ -862,22 +872,6 @@ table _Medidas
 		formatString: 0
 		displayFolder: 'Carteira e Gargalos\Tabela'
 		lineageTag: f0e13d90-c0ad-4763-a4e7-4d1b355791ea
-
-	/// Propostas abertas com Discarded verdadeiro: saem da carteira e devem ser fechadas no DevOps. Ignora o periodo.
-	measure 'Validação - abertas marcadas como descartadas' =
-			COALESCE(
-			    CALCULATE(
-			        DISTINCTCOUNT('Proposals'[WorkItemId]),
-			        'Proposals'[State] <> "Closed",
-			        NOT ISBLANK('Proposals'[State]),
-			        'Proposals'[Discarded] == TRUE(),
-			        REMOVEFILTERS('Calendario')
-			    ),
-			    0
-			)
-		formatString: #,0
-		displayFolder: Validação
-		lineageTag: 6c37e2ce-8b9e-4a20-8448-812ed093072f
 
 	column Placeholder
 		dataType: string

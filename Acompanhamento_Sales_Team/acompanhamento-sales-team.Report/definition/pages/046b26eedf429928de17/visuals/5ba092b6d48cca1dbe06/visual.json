@@ -42,11 +42,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Recusas com motivo informado"
+                  "Property": "Recusas por motivo"
                 }
               },
-              "queryRef": "_Medidas.Recusas com motivo informado",
-              "nativeQueryRef": "Recusas com motivo informado"
+              "queryRef": "_Medidas.Recusas por motivo",
+              "nativeQueryRef": "Recusas por motivo"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "Recusas com motivo informado"
+                "Property": "Recusas por motivo"
               }
             },
             "direction": "Descending"
